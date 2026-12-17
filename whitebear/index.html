@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>백곰이의 통장일기 · @whitebear_log</title>
-<meta name="description" content="직장인 백곰이의 월급·소비·생존 일기 🐻‍❄️ 백곰이의 통장일기 무지출 가계부 PDF 6쪽 미리보기를 한눈에 만나 보세요.">
+<meta name="description" content="직장인 백곰이의 월급·소비·생존 일기 🐻‍❄️ 백곰이의 통장일기 무지출 가계부 PDF 6쪽 · $3 · Gumroad 판매 중! 미리보기를 한눈에 만나 보세요.">
 <meta name="theme-color" content="#FFF9F0">
 <meta name="robots" content="index, follow">
 
 <!-- 공유 카드 -->
 <meta property="og:type" content="profile">
 <meta property="og:title" content="백곰이의 통장일기 · @whitebear_log">
-<meta property="og:description" content="직장인 백곰이의 월급·소비·생존 일기 🐻‍❄️ 무지출 가계부 PDF 6쪽 미리보기">
+<meta property="og:description" content="직장인 백곰이의 월급·소비·생존 일기 🐻‍❄️ 무지출 가계부 PDF 6쪽 · $3 · Gumroad 판매 중">
 <meta property="og:url" content="https://jaejae-art.github.io/whitebear/">
 
 <meta property="og:image" content="https://jaejae-art.github.io/whitebear/pfp.png">
@@ -263,6 +263,14 @@
     padding-left:2px;
   }
 
+  .buy-note{
+    margin:7px 0 0;
+    text-align:center;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+
   /* 준비 중 카드 살짝 톤 다운 */
   .card.soon{background:linear-gradient(180deg,#FFFDF9 0%, #FFFCF5 100%);}
 
@@ -298,6 +306,7 @@
 
   .pill.open{background:#DDF1E4;color:#2E7358;border:1px solid rgba(46,115,88,.14);}
   .pill.soon{background:var(--butter);color:#8A6520;border:1px solid rgba(216,168,82,.35);}
+  .pill.buy{background:var(--lavender);color:#5C5378;border:1px solid rgba(92,83,120,.18);font-weight:700;}
 
   .feature-visual{
     position:relative;
@@ -685,11 +694,11 @@
       <span class="arrow" aria-hidden="true">›</span>
     </a>
 
-    <!-- 2. 무지출 가계부 PDF 미리보기 — 탭하면 6쪽을 크게 넘겨 볼 수 있어요. 판매 링크가 생기면 아래 LINKS.budget 에 URL만 넣으면 모달 안에 구매 버튼이 바로 나타납니다 -->
+    <!-- 2. 무지출 가계부 PDF 미리보기 — 탭하면 6쪽을 크게 넘겨 볼 수 있어요. Gumroad 판매가 열려서 아래 LINKS.budget 에 판매 URL이 들어가 있고, 모달 아래에 구매 버튼이 붙습니다 -->
     <button type="button" class="card book feature" data-preview="budget" aria-haspopup="dialog" aria-controls="budgetModal">
       <span class="feature-eyebrow">
         <span class="pill open">📒 미리보기 6쪽 공개</span>
-        <span class="pill soon">🛍️ Gumroad 출시 준비 중</span>
+        <span class="pill buy">🛍️ Gumroad 판매 중 · $3</span>
       </span>
       <span class="feature-visual">
         <img src="assets/budget-v2-preview.webp" alt="백곰이의 통장일기 무지출 가계부 PDF 6쪽 미리보기 — 표지, 월 예산표, 무지출 스탬프 31일, 주간 지출표, 구독 점검표, 한 달 회고" width="1200" height="1118" loading="lazy" decoding="async">
@@ -700,7 +709,7 @@
         <span class="sub">표지 · 월 예산표 · 무지출 스탬프 31일 · 주간 지출표 · 구독 점검표 · 한 달 회고</span>
       </span>
       <span class="feature-cta">
-        <span>6쪽 미리보기 크게 보기</span>
+        <span>$3 · 6쪽 미리보기 보고 바로 구매</span>
         <span class="arrow" aria-hidden="true">›</span>
       </span>
     </button>
@@ -794,7 +803,7 @@
      비어 있으면 지금처럼 "안내 토스트"가 뜹니다.
      ────────────────────────────────────────────── */
   const LINKS = {
-    budget: "",   // 가계부 PDF 판매 링크 (예: "https://whitebear.gumroad.com/l/...") — 비어 있으면 "Gumroad 출시 준비 중"으로 보여요
+    budget: "https://baksally.gumroad.com/l/whitebear-budget",   // 가계부 PDF 판매 링크 (Gumroad · $3) — 비어 있으면 "Gumroad 출시 준비 중"으로 보여요
     picks:  ""    // 예: "https://link.coupang.com/a/..."     (짠테크·절약 추천템)
   };
 
@@ -905,7 +914,8 @@
   function renderBudgetFoot(){
     if (LINKS.budget){
       footWrap.innerHTML =
-        '<a class="buy-btn" href="' + LINKS.budget.replace(/"/g, "&quot;") + '" target="_blank" rel="noopener noreferrer">🛍️ Gumroad에서 구매하기 <span aria-hidden="true">›</span></a>';
+        '<a class="buy-btn" href="' + LINKS.budget.replace(/"/g, "&quot;") + '" target="_blank" rel="noopener noreferrer">🛍️ Gumroad에서 구매하기 · $3 <span aria-hidden="true">›</span></a>' +
+        '<p class="buy-note">결제하면 6쪽 PDF(5.8 MB)를 바로 받아요 · 굿노트·태블릿 필기·A4 출력용 🐻‍❄️</p>';
     } else {
       footWrap.innerHTML =
         '<div class="foot-soon">' +

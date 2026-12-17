@@ -334,6 +334,8 @@
   }
   .pipe .ptop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .pipe .pn{font-size:13.5px;font-weight:800;color:#4f4266;letter-spacing:-.01em}
+  .pipe .pn a{color:#5a3fb0;text-decoration:none;border-bottom:1px solid rgba(138,99,216,.4)}
+  .pipe .pn a:hover{border-bottom-color:#8a63d8}
   .pipe .pd{font-size:11.5px;color:#8d7ca8;margin-top:4px;line-height:1.55}
   .pipe .pnext{
     font-size:11.5px;color:#63537f;margin-top:8px;line-height:1.55;
@@ -1017,7 +1019,7 @@
       return '<div class="pipe t-' + esc(p.tone || "lilac") + '">' +
         '<div class="pe" aria-hidden="true">' + esc(p.emoji) + "</div>" +
         "<div>" +
-          '<div class="ptop"><div class="pn">' + esc(p.name) + "</div>" +
+          '<div class="ptop"><div class="pn">' + (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">' + esc(p.name) + " ↗</a>" : esc(p.name)) + "</div>" +
             '<span class="pstage' + (kind ? " " + kind : "") + '">' + esc(p.stage) + "</span></div>" +
           '<div class="pd">' + esc(p.detail) + "</div>" +
           (p.next ? '<div class="pnext"><b>다음 단계</b> · ' + esc(p.next) + "</div>" : "") +
