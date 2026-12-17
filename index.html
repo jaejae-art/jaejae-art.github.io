@@ -353,7 +353,7 @@
     <div class="dash-top">
       <h2>비서 재재가 3개 팀을 맡고 있어요</h2>
       <div class="dash-tools">
-        <span class="hint">자동 새로고침 30초</span>
+        <span class="hint" id="refreshHint">자동 새로고침 15초</span>
         <button class="btn-refresh" id="refreshBtn" type="button" aria-label="현황 새로고침">
           <span class="ico" aria-hidden="true">🔄</span> 새로고침
         </button>
@@ -393,7 +393,7 @@
         <div class="hash" aria-hidden="true">#</div>
         <div>
           <div class="n">지해-스튜디오</div>
-          <div class="d">대표 지해 · 비서 재재 · 3개 팀</div>
+          <div class="d">대표 지해 · 비서 재재 · 3개 팀 · <span id="dbState">공용 DB 확인 중…</span></div>
         </div>
       </div>
 
@@ -410,7 +410,7 @@
           <input id="memoInput" type="text" maxlength="200" placeholder="선택한 팀·대표 이름으로 협업 메모를 남기세요" aria-label="협업 메모" />
           <button class="send" type="submit">올리기</button>
         </form>
-        <p class="memo-note" id="memoNote">메모는 이 브라우저(localStorage)에만 저장돼요 · 재재에게 전하려면 채팅으로 말해 주세요</p>
+        <p class="memo-note" id="memoNote">메모는 공용 DB에 저장돼요 · 재재에게 전하려면 채팅으로 말해 주세요</p>
       </div>
     </section>
 
@@ -471,12 +471,27 @@
 (function () {
   "use strict";
 
+  /* ============================================================
+     공용 DB (Firebase Realtime Database)
+     - 아래 DB_URL 한 줄만 바꾸면 바로 연결됩니다.
+     - 비어 있으면 자동으로 이 브라우저(localStorage) 저장 모드로 동작해요.
+     - 경로: {DB_URL}/memos  (협업 메모, push 목록)
+             {DB_URL}/agents (팀·에이전트 상태)
+     ============================================================ */
+  var DB_URL = "https://jihae-studio-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var DB_ON = /^https?:\/\/[a-z0-9.-]+$/i.test(DB_URL);
+  var POLL_MS = 15000;
+  var CACHE_KEY = "jihae-studio-db-cache-v1";
+
   var DATA_URL = "data/office.json";
   var MEMO_KEY = "jihae-studio-memos-v1";
   var TZ = "Asia/Seoul";
   var DAYS = ["일", "월", "화", "수", "목", "금", "토"];
   var data = null;
-  var memos = loadMemos();
+  var memos = loadMemos();          // 이 브라우저의 메모(오프라인 보관함)
+  var remoteMemos = [];             // 공용 DB에서 읽어온 메모
+  var dbAgents = [];                // 공용 DB의 agents
+  var dbState = { ok: null };
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var esc = function (v) {
@@ -500,6 +515,121 @@
     return key === dayKey(new Date()) ? "오늘 · " + base : base;
   }
 
+  /* ---------- 공용 DB (Firebase REST) ---------- */
+  function dbPath(path) {
+    return DB_URL.replace(/\/+$/, "") + "/" + path + ".json";
+  }
+  function dbGet(path) {
+    if (!DB_ON) return Promise.reject(new Error("DB_URL 미설정"));
+    return fetch(dbPath(path), { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    });
+  }
+  function dbPost(path, obj) {
+    if (!DB_ON) return Promise.reject(new Error("DB_URL 미설정"));
+    return fetch(dbPath(path), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(obj)
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    });
+  }
+  function atIso(v) {
+    if (typeof v === "number") { try { return new Date(v).toISOString(); } catch (e) { return new Date().toISOString(); } }
+    if (v) {
+      var d = new Date(v);
+      if (!isNaN(d.getTime())) return d.toISOString();
+    }
+    return new Date().toISOString();
+  }
+  /* {pushKey: {..}} 또는 [..] 를 메모 배열로 정규화 (다른 AI가 어떤 형태로 써도 읽히게) */
+  function dbMemos(value) {
+    if (!value) return [];
+    var rows = Array.isArray(value) ? value : Object.keys(value).map(function (k) {
+      var v = value[k];
+      return typeof v === "string" ? { text: v, id: k } : Object.assign({ id: k }, v || {});
+    });
+    return rows.map(function (m, i) {
+      var text = m.text != null ? m.text : (m.message != null ? m.message : (m.memo != null ? m.memo : ""));
+      var agent = m.agent || m.who || m.name || m.author || "재재";
+      return {
+        id: m.id || "db" + i,
+        at: atIso(m.at || m.time || m.createdAt || m.ts),
+        text: String(text == null ? "" : text),
+        agent: String(agent),
+        team: m.team || m.role || "비서",
+        tone: m.tone || "lilac",
+        me: m.me === true || /^(지해|대표|jihae)$/i.test(String(agent)),
+        source: "db"
+      };
+    }).filter(function (m) { return m.text.trim(); });
+  }
+  function saveCache(list) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(list.slice(-120))); } catch (e) {}
+  }
+  function loadCache() {
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function setDbState(ok) {
+    if (dbState.ok === ok) return;
+    dbState.ok = ok;
+    var el = $("#dbState");
+    if (el) {
+      if (!DB_ON) { el.textContent = "로컬 저장 모드"; el.style.color = "#a294bb"; }
+      else if (ok) { el.textContent = "🟢 공용 DB 연결 · 15초 갱신"; el.style.color = "#2f8f74"; }
+      else { el.textContent = "🟠 DB 연결 재시도 중"; el.style.color = "#b07a4f"; }
+    }
+    var hint = $("#refreshHint");
+    if (hint) hint.textContent = DB_ON ? "자동 새로고침 15초 · 공용 DB" : "자동 새로고침 30초";
+  }
+  function syncMemos() {
+    if (!DB_ON) { setDbState(false); renderTimeline(); renderStats(); return Promise.resolve(); }
+    return dbGet("memos")
+      .then(function (val) {
+        remoteMemos = dbMemos(val);
+        saveCache(remoteMemos);
+        setDbState(true);
+        renderTimeline();
+        renderStats();
+      })
+      .catch(function () {
+        remoteMemos = loadCache();
+        setDbState(false);
+        renderTimeline();
+        renderStats();
+      });
+  }
+  function syncAgents() {
+    if (!DB_ON) return Promise.resolve();
+    return dbGet("agents").then(function (val) {
+      var list = [];
+      if (val && typeof val === "object") {
+        Object.keys(val).forEach(function (k) {
+          var a = val[k];
+          if (typeof a === "string") a = { name: a };
+          a = a || {};
+          var name = a.name || a.agent || k;
+          if (!name) return;
+          list.push({
+            name: String(name),
+            team: a.team || a.role || "공용",
+            status: a.status || "대기",
+            tone: a.tone || "mint"
+          });
+        });
+      }
+      dbAgents = list;
+      if (data) renderAgents();
+    }).catch(function () {});
+  }
+
   /* ---------- memos ---------- */
   function loadMemos() {
     try {
@@ -511,14 +641,34 @@
   function saveMemos() {
     try { localStorage.setItem(MEMO_KEY, JSON.stringify(memos.slice(-80))); } catch (e) {}
   }
+  /* 화면에 그릴 메모: 공용 DB 메모 + 아직 DB에 못 올린 내 메모(또는 DB가 없을 때 로컬 전부) */
+  function allMemos() {
+    var local = memos.filter(function (m) { return !DB_ON || m.pending; });
+    return remoteMemos.concat(local);
+  }
   function addMemo(text) {
     var t = String(text || "").trim();
     if (!t) return;
-    memos.push({ id: "m" + Date.now(), at: new Date().toISOString(), text: t });
+    var item = {
+      id: "loc-" + Date.now(), at: new Date().toISOString(), text: t,
+      agent: "지해", team: "대표", tone: "lilac", me: true, pending: DB_ON
+    };
+    memos.push(item);
     saveMemos();
     renderTimeline();
     renderStats();
-    toast("협업 메모를 남겼어요 🌸");
+    if (DB_ON) {
+      dbPost("memos", { agent: "지해", team: "대표", tone: "lilac", text: t, at: item.at, source: "web" })
+        .then(function (res) {
+          item.pending = false;
+          if (res && res.name) item.id = res.name;
+          saveMemos();
+          setDbState(true);
+          return syncMemos();
+        })
+        .catch(function () { setDbState(false); });
+    }
+    toast(DB_ON ? "공용 DB에 메모를 올렸어요 🌸" : "메모를 남겼어요 🌸 (이 브라우저에만 저장)");
     var tl = $("#timeline");
     if (tl) tl.scrollIntoView({ behavior: "smooth", block: "end" });
   }
@@ -587,13 +737,13 @@
   }
 
   function renderStats() {
-    var sm = data.summary || {};
-    var msgCount = (data.messages || []).length;
-    var total = msgCount + memos.length;
+    var sm = (data && data.summary) || {};
+    var msgCount = ((data && data.messages) || []).length;
+    var total = msgCount + allMemos().length;
     var cells = [
       { v: (sm.working || {}).value || "0/0", l: "일하는 중" },
       { v: (sm.assignedToday || {}).value || "0", l: "오늘 맡긴 일" },
-      { v: String((data.userTurn || []).length), l: "내 차례" },
+      { v: String(((data && data.userTurn) || []).length), l: "내 차례" },
       { v: String(total), l: "협업 메모" }
     ];
     $("#stats").innerHTML = cells.map(function (c) {
@@ -601,8 +751,19 @@
     }).join("");
   }
 
+  function mergeAgents(base) {
+    var out = [], seen = {};
+    (dbAgents || []).concat(base).forEach(function (a) {
+      if (!a || !a.name) return;
+      var key = String(a.name) + "|" + String(a.team || "");
+      if (seen[key]) return;
+      seen[key] = 1;
+      out.push(a);
+    });
+    return out;
+  }
   function renderAgents() {
-    var list = data.agents || [];
+    var list = mergeAgents(data.agents || []);
     $("#agentChips").innerHTML = list.map(function (a) {
       return '<span class="chip t-' + esc(a.tone || "lilac") + '"><span class="cdot"></span>' +
         "<b>" + esc(a.name) + " · " + esc(a.team) + "</b> · " + esc(a.status) + "</span>";
@@ -639,11 +800,14 @@
   }
 
   function renderTimeline() {
-    if (!data) return;
-    var items = (data.messages || []).map(function (m) {
+    var baseMsgs = (data && data.messages) || [];
+    var items = baseMsgs.map(function (m) {
       return { at: new Date(m.at), agent: m.agent, team: m.team, tone: m.tone, text: m.text, me: false };
-    }).concat(memos.map(function (m) {
-      return { at: new Date(m.at), agent: "지해", team: "대표", tone: "lilac", text: m.text, me: true };
+    }).concat(allMemos().map(function (m) {
+      return {
+        at: new Date(m.at), agent: m.agent || "지해", team: m.team || "대표",
+        tone: m.tone || "lilac", text: m.text, me: m.me === true
+      };
     })).sort(function (a, b) { return a.at - b.at; });
 
     var html = "", lastDay = "";
@@ -664,7 +828,14 @@
     });
     $("#timeline").innerHTML = html || '<p class="note">아직 기록이 없어요.</p>';
     var note = $("#memoNote");
-    if (note) note.textContent = "메모 " + memos.length + "개 남김 · 이 브라우저(localStorage)에만 저장돼요";
+    if (note) {
+      var n = allMemos().length;
+      note.textContent = !DB_ON
+        ? "메모 " + n + "개 · 이 브라우저(localStorage)에만 저장돼요"
+        : (dbState.ok
+            ? "메모 " + n + "개 · 공용 DB에 저장돼 다른 AI·기기와 함께 봐요 (15초마다 갱신)"
+            : "메모 " + n + "개 · DB 연결을 다시 시도하는 중이에요 (새 메모는 이 브라우저에 보관)");
+    }
   }
 
   function renderContent() {
@@ -821,8 +992,15 @@
     if (h) activate(h);
   });
   loadData(false);
+  syncMemos();
+  syncAgents();
+  setDbState(DB_ON ? null : false);
+  setInterval(function () { if (!document.hidden) syncMemos(); }, POLL_MS);
   setInterval(function () { if (!document.hidden) loadData(false); }, 30000);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) loadData(false); });
+  setInterval(function () { if (!document.hidden) syncAgents(); }, 60000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) { loadData(false); syncMemos(); }
+  });
 })();
 </script>
 </body>
