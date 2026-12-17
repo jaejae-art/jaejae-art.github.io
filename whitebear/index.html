@@ -354,8 +354,9 @@
     position:fixed;
     inset:0;
     z-index:60;
-    display:grid;
-    place-items:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
     padding:14px;
   }
 
@@ -372,7 +373,8 @@
   .sheet{
     position:relative;
     z-index:1;
-    width:min(430px, 100%);
+    width:100%;
+    max-width:430px;
     max-height:calc(100dvh - 28px);
     display:flex;
     flex-direction:column;
