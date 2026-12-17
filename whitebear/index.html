@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>백곰이의 통장일기 · @whitebear_log</title>
+<meta name="description" content="직장인 백곰이의 월급·소비·생존 일기 🐻‍❄️ 무지출 가계부와 짠테크 추천템을 준비하고 있어요.">
+<meta name="theme-color" content="#FFF9F0">
+<meta name="robots" content="index, follow">
+
+<!-- 공유 카드 -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="백곰이의 통장일기 · @whitebear_log">
+<meta property="og:description" content="직장인 백곰이의 월급·소비·생존 일기 🐻‍❄️">
+<meta property="og:url" content="https://jaejae-art.github.io/whitebear/">
+
+<meta property="og:image" content="https://jaejae-art.github.io/whitebear/pfp.png">
+<meta property="og:image:alt" content="동전을 쥔 하얀 곰 백곰이">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://jaejae-art.github.io/whitebear/pfp.png">
+
+<link rel="icon" type="image/png" href="pfp.png">
+<link rel="apple-touch-icon" href="pfp.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --cream:#FFF9F0;
+    --butter:#FFF1C9;
+    --butter-deep:#F7DE9B;
+    --lavender:#EAE4FA;
+    --lavender-deep:#CFC4EE;
+    --ink:#3A3330;
+    --ink-soft:#7A6F68;
+    --card:#FFFDF9;
+    --line:rgba(58,51,48,.08);
+    --shadow:0 10px 24px rgba(146,120,84,.10), 0 2px 6px rgba(146,120,84,.06);
+    --radius:24px;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+  html,body{margin:0;padding:0;}
+
+  body{
+    min-height:100dvh;
+    font-family:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    background-image:
+      radial-gradient(560px 420px at 12% -6%, #FFF3D6 0%, rgba(255,243,214,0) 62%),
+      radial-gradient(520px 460px at 96% 12%, #EDE7FB 0%, rgba(237,231,251,0) 58%),
+      radial-gradient(620px 520px at 50% 108%, #FFF0EE 0%, rgba(255,240,238,0) 60%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    line-height:1.55;
+    word-break:keep-all;
+    overflow-x:hidden;
+  }
+
+  /* 배경 점선 패턴 */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:radial-gradient(rgba(58,51,48,.055) 1px, transparent 1px);
+    background-size:22px 22px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0) 78%);
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0) 78%);
+    z-index:0;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:440px;
+    margin:0 auto;
+    padding:28px 20px calc(34px + env(safe-area-inset-bottom));
+    padding-top:calc(28px + env(safe-area-inset-top));
+  }
+
+  /* ── 프로필 ── */
+  .profile{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding:6px 0 4px;
+  }
+
+  .avatar{
+    position:relative;
+    width:112px;
+    height:112px;
+    flex:0 0 auto;
+    animation:float 6s ease-in-out infinite;
+  }
+
+  .avatar::before{
+    content:"";
+    position:absolute;
+    inset:-9px;
+    border-radius:50%;
+    background:linear-gradient(140deg, var(--butter) 0%, #FFF7E4 45%, var(--lavender) 100%);
+    box-shadow:0 12px 26px rgba(146,120,84,.16);
+  }
+
+  .avatar img{
+    position:absolute;
+    inset:0;
+    width:112px;
+    height:112px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #FFFDF9;
+    background:#FFFDF9;
+    display:block;
+  }
+
+  @keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+  }
+
+  .badge{
+    margin-top:18px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 13px 6px;
+    border-radius:999px;
+    background:rgba(255,255,255,.82);
+    border:1.5px solid var(--lavender-deep);
+    color:#5C5378;
+    font-size:13px;
+    letter-spacing:.2px;
+    box-shadow:0 2px 8px rgba(160,143,199,.14);
+  }
+
+  .badge .dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#7ED0A8;
+    box-shadow:0 0 0 3px rgba(126,208,168,.22);
+  }
+
+  h1{
+    font-family:"Jua","Gowun Dodum","Apple SD Gothic Neo",system-ui,sans-serif;
+    font-size:29px;
+    line-height:1.28;
+    font-weight:400;
+    margin:12px 0 0;
+    letter-spacing:-.4px;
+  }
+
+  .bio{
+    margin:8px 0 0;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    line-height:1.62;
+  }
+
+  /* ── 링크 목록 ── */
+  .links{
+    margin:26px 0 0;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .card{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    width:100%;
+    padding:15px 15px;
+    border:1.5px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--card);
+    box-shadow:var(--shadow);
+    font:inherit;
+    color:inherit;
+    text-align:left;
+    text-decoration:none;
+    cursor:pointer;
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+
+  .card:active{
+    transform:translateY(2px) scale(.994);
+    box-shadow:0 4px 12px rgba(146,120,84,.12);
+  }
+
+  .card:hover{border-color:rgba(58,51,48,.14);}
+
+  .card:focus-visible{
+    outline:3px solid #B9A6EA;
+    outline-offset:3px;
+  }
+
+  .ic{
+    flex:0 0 auto;
+    width:46px;
+    height:46px;
+    display:grid;
+    place-items:center;
+    border-radius:16px;
+    font-size:22px;
+    line-height:1;
+    background:var(--butter);
+  }
+
+  .card.ig .ic{background:var(--butter);}
+  .card.book .ic{background:var(--lavender);}
+  .card.pick .ic{background:#DDF1E4;}
+  .card.mail .ic{background:#FFE2E6;}
+
+  .tx{flex:1 1 auto;min-width:0;}
+
+  .title{
+    display:block;
+    font-size:15.5px;
+    font-weight:700;
+    letter-spacing:-.2px;
+    line-height:1.35;
+  }
+
+  .sub{
+    display:block;
+    margin-top:3px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.4;
+  }
+
+  .chip{
+    flex:0 0 auto;
+    align-self:center;
+    padding:4px 9px;
+    border-radius:999px;
+    background:#F5F1E8;
+    border:1px solid rgba(58,51,48,.07);
+    color:#8B8078;
+    font-size:11px;
+    letter-spacing:.1px;
+    white-space:nowrap;
+  }
+
+  .arrow{
+    flex:0 0 auto;
+    color:#B9AFA7;
+    font-size:15px;
+    line-height:1;
+    padding-left:2px;
+  }
+
+  /* 준비 중 카드 살짝 톤 다운 */
+  .card.soon{background:linear-gradient(180deg,#FFFDF9 0%, #FFFCF5 100%);}
+
+  /* ── 푸터 ── */
+  .foot{
+    margin-top:26px;
+    text-align:center;
+    font-size:11.5px;
+    color:#A79C94;
+    line-height:1.7;
+  }
+
+  .foot .heart{color:#F2A9B4;}
+
+  /* ── 토스트 ── */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 18px);
+    z-index:50;
+    width:min(400px, calc(100vw - 36px));
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    padding:13px 15px;
+    border-radius:18px;
+    background:rgba(58,51,48,.94);
+    color:#FFF9F0;
+    font-size:13.5px;
+    line-height:1.5;
+    box-shadow:0 14px 30px rgba(58,51,48,.26);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .22s ease, transform .28s cubic-bezier(.2,.8,.3,1), visibility .22s;
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+  }
+
+  .toast.show{
+    opacity:1;
+    visibility:visible;
+    transform:translate(-50%, 0);
+  }
+
+  .toast .em{flex:0 0 auto;font-size:15px;line-height:1.4;}
+
+  @media (prefers-reduced-motion: reduce){
+    .avatar{animation:none;}
+    .card,.toast{transition:none;}
+  }
+
+  @media (max-width:360px){
+    h1{font-size:25px;}
+    .title{font-size:14.5px;}
+    .ic{width:42px;height:42px;font-size:20px;}
+    .chip{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <header class="profile">
+    <div class="avatar">
+      <img src="pfp.png" alt="동전을 쥐고 웃는 백곰이" width="112" height="112" decoding="async">
+    </div>
+    <span class="badge"><span class="dot" aria-hidden="true"></span>@whitebear_log</span>
+    <h1>백곰이의 통장일기</h1>
+    <p class="bio">직장인 백곰이의 월급·소비·생존 일기 🐻‍❄️</p>
+  </header>
+
+  <nav class="links" aria-label="백곰이 링크">
+
+    <!-- 1. 인스타그램 -->
+    <a class="card ig" href="https://www.instagram.com/whitebear_log/" target="_blank" rel="noopener noreferrer">
+      <span class="ic" aria-hidden="true">📸</span>
+      <span class="tx">
+        <span class="title">인스타그램 @whitebear_log</span>
+        <span class="sub">매일 올라오는 백곰이 릴스 보러 가기</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <!-- 2. 무지출 가계부 PDF — 링크가 생기면 아래 LINKS.budget 에 URL만 넣으면 바로 연결됩니다 -->
+    <button type="button" class="card book soon" data-open="budget">
+      <span class="ic" aria-hidden="true">📒</span>
+      <span class="tx">
+        <span class="title">백곰이 무지출 가계부 PDF</span>
+        <span class="sub">무지출 도장판 · 지출 기록 템플릿</span>
+      </span>
+      <span class="chip">준비 중</span>
+    </button>
+
+    <!-- 3. 짠테크·절약 추천템 — 링크가 생기면 LINKS.picks 에 URL만 넣으면 바로 연결됩니다 -->
+    <button type="button" class="card pick soon" data-open="picks">
+      <span class="ic" aria-hidden="true">🛒</span>
+      <span class="tx">
+        <span class="title">백곰이 짠테크·절약 추천템</span>
+        <span class="sub">써 보고 남는 것만 모은 리스트</span>
+      </span>
+      <span class="chip">준비 중</span>
+    </button>
+
+    <!-- 4. 협업 · 기타 문의 -->
+    <button type="button" class="card mail" data-open="mail">
+      <span class="ic" aria-hidden="true">💌</span>
+      <span class="tx">
+        <span class="title">협업 · 기타 문의</span>
+        <span class="sub">인스타 DM으로 편하게 연락 주세요</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </button>
+
+  </nav>
+
+  <footer class="foot">
+    <p>백곰이의 통장일기 <span class="heart" aria-hidden="true">🐻‍❄️</span> @whitebear_log</p>
+    <p>© 2026 whitebear_log</p>
+  </footer>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <span class="em" id="toastEm" aria-hidden="true">🐻‍❄️</span>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+  /* ──────────────────────────────────────────────
+     나중에 링크만 채우면 카드가 바로 실제 링크로 바뀝니다.
+     비어 있으면 지금처럼 "안내 토스트"가 뜹니다.
+     ────────────────────────────────────────────── */
+  const LINKS = {
+    budget: "",   // 예: "https://smartstore.naver.com/..."  (무지출 가계부 PDF)
+    picks:  ""    // 예: "https://link.coupang.com/a/..."     (짠테크·절약 추천템)
+  };
+
+  const MESSAGES = {
+    budget: { em: "🐻‍❄️", text: "곧 오픈 예정이에요! 인스타 팔로우하고 기다려 주세요 🐻‍❄️" },
+    picks:  { em: "🛒",  text: "추천템 리스트 정리 중이에요!" },
+    mail:   { em: "💌",  text: "협업·기타 문의는 인스타 DM @whitebear_log 로 보내 주세요!" }
+  };
+
+  const toast    = document.getElementById("toast");
+  const toastMsg = document.getElementById("toastMsg");
+  const toastEm  = document.getElementById("toastEm");
+  let hideTimer  = null;
+
+  function showToast(em, text){
+    toastEm.textContent = em;
+    toastMsg.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hideToast, 2800);
+  }
+
+  function hideToast(){
+    toast.classList.remove("show");
+    clearTimeout(hideTimer);
+  }
+
+  toast.addEventListener("click", hideToast);
+
+  document.querySelectorAll("[data-open]").forEach(function(el){
+    el.addEventListener("click", function(){
+      const key = el.getAttribute("data-open");
+      const url = LINKS[key];
+
+      if (url){
+        window.open(url, "_blank", "noopener");
+        return;
+      }
+
+      const m = MESSAGES[key];
+      showToast(m.em, m.text);
+    });
+  });
+</script>
+
+</body>
+</html>
