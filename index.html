@@ -816,6 +816,10 @@
   /* ---------- boot ---------- */
   var initial = (location.hash || "").replace("#", "");
   if (initial) activate(initial);
+  window.addEventListener("hashchange", function () {
+    var h = (location.hash || "").replace("#", "");
+    if (h) activate(h);
+  });
   loadData(false);
   setInterval(function () { if (!document.hidden) loadData(false); }, 30000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) loadData(false); });
