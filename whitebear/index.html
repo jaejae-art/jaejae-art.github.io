@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>백곰이의 통장일기 · @whitebear_log</title>
-<meta name="description" content="직장인 백곰이의 월급·소비·생존 일기 🐻‍❄️ 무지출 가계부와 짠테크 추천템을 준비하고 있어요.">
+<meta name="description" content="직장인 백곰이의 월급·소비·생존 일기 🐻‍❄️ 백곰이의 통장일기 무지출 가계부 PDF 6쪽 미리보기를 한눈에 만나 보세요.">
 <meta name="theme-color" content="#FFF9F0">
 <meta name="robots" content="index, follow">
 
 <!-- 공유 카드 -->
 <meta property="og:type" content="profile">
 <meta property="og:title" content="백곰이의 통장일기 · @whitebear_log">
-<meta property="og:description" content="직장인 백곰이의 월급·소비·생존 일기 🐻‍❄️">
+<meta property="og:description" content="직장인 백곰이의 월급·소비·생존 일기 🐻‍❄️ 무지출 가계부 PDF 6쪽 미리보기">
 <meta property="og:url" content="https://jaejae-art.github.io/whitebear/">
 
 <meta property="og:image" content="https://jaejae-art.github.io/whitebear/pfp.png">
@@ -21,6 +21,7 @@
 
 <link rel="icon" type="image/png" href="pfp.png">
 <link rel="apple-touch-icon" href="pfp.png">
+<link rel="preload" as="image" href="assets/budget-v2/page-1.webp">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,6 +266,326 @@
   /* 준비 중 카드 살짝 톤 다운 */
   .card.soon{background:linear-gradient(180deg,#FFFDF9 0%, #FFFCF5 100%);}
 
+  /* ── 가계부 PDF 미리보기 카드 ── */
+  .card.feature{
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    padding:12px 12px 13px;
+    background:linear-gradient(180deg,#FFFDF9 0%, #FFF8EC 100%);
+    border:1.5px solid rgba(231,190,224,.55);
+    overflow:hidden;
+  }
+
+  .feature-eyebrow{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:2px 2px 10px;
+  }
+
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:4px 9px 5px;
+    border-radius:999px;
+    font-size:11px;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+
+  .pill.open{background:#DDF1E4;color:#2E7358;border:1px solid rgba(46,115,88,.14);}
+  .pill.soon{background:var(--butter);color:#8A6520;border:1px solid rgba(216,168,82,.35);}
+
+  .feature-visual{
+    position:relative;
+    display:block;
+    border-radius:18px;
+    overflow:hidden;
+    border:1.5px solid var(--line);
+    background:#FFF9F0;
+    box-shadow:0 6px 16px rgba(146,120,84,.10);
+  }
+
+  .feature-visual img{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+
+  .feature-count{
+    position:absolute;
+    right:8px;
+    bottom:8px;
+    padding:4px 9px 5px;
+    border-radius:999px;
+    background:rgba(58,51,48,.78);
+    color:#FFF9F0;
+    font-size:11px;
+    line-height:1.2;
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+  }
+
+  .feature-tx{display:block;margin:12px 3px 0;}
+  .feature-tx .title{font-size:16px;}
+
+  .feature-cta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:11px 3px 0;
+    padding:10px 12px;
+    border-radius:14px;
+    background:var(--lavender);
+    color:#5C5378;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:-.1px;
+  }
+
+  /* ── 가계부 PDF 미리보기 모달 ── */
+  body.modal-open{overflow:hidden;}
+  .modal[hidden]{display:none !important;}
+
+  .modal{
+    position:fixed;
+    inset:0;
+    z-index:60;
+    display:grid;
+    place-items:center;
+    padding:14px;
+  }
+
+  .modal-backdrop{
+    position:absolute;
+    inset:0;
+    background:rgba(58,51,48,.5);
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+    opacity:0;
+    transition:opacity .2s ease;
+  }
+
+  .sheet{
+    position:relative;
+    z-index:1;
+    width:min(430px, 100%);
+    max-height:calc(100dvh - 28px);
+    display:flex;
+    flex-direction:column;
+    padding:16px 14px calc(14px + env(safe-area-inset-bottom));
+    border-radius:26px;
+    background:var(--cream);
+    border:1.5px solid rgba(255,255,255,.9);
+    box-shadow:0 22px 50px rgba(58,51,48,.28);
+    transform:translateY(16px) scale(.98);
+    opacity:0;
+    transition:transform .22s cubic-bezier(.2,.8,.3,1), opacity .2s ease;
+  }
+
+  .modal.show .modal-backdrop{opacity:1;}
+  .modal.show .sheet{transform:none;opacity:1;}
+
+  .sheet-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+    padding:0 2px 10px;
+  }
+
+  .sheet-kicker{
+    margin:0;
+    font-size:11.5px;
+    color:#8A7B69;
+    letter-spacing:.2px;
+  }
+
+  .sheet-title{
+    margin:3px 0 0;
+    font-family:"Jua","Gowun Dodum",system-ui,sans-serif;
+    font-weight:400;
+    font-size:18px;
+    line-height:1.3;
+    letter-spacing:-.2px;
+  }
+
+  .sheet-close{
+    flex:0 0 auto;
+    width:36px;
+    height:36px;
+    display:grid;
+    place-items:center;
+    border:1.5px solid var(--line);
+    border-radius:50%;
+    background:#FFFDF9;
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1;
+    cursor:pointer;
+  }
+
+  .sheet-close:focus-visible,
+  .pager-btn:focus-visible,
+  .dot:focus-visible,
+  .buy-btn:focus-visible{
+    outline:3px solid #B9A6EA;
+    outline-offset:2px;
+  }
+
+  .track{
+    display:flex;
+    overflow-x:auto;
+    overscroll-behavior:contain;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    border-radius:18px;
+    background:rgba(255,241,201,.45);
+  }
+
+  .track::-webkit-scrollbar{display:none;}
+
+  .page{
+    flex:0 0 100%;
+    margin:0;
+    scroll-snap-align:center;
+    scroll-snap-stop:always;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:10px 12px 8px;
+  }
+
+  .page img{
+    display:block;
+    width:auto;
+    max-width:100%;
+    max-height:56dvh;
+    border-radius:12px;
+    border:1.5px solid var(--line);
+    background:#fff;
+    box-shadow:0 6px 16px rgba(146,120,84,.12);
+  }
+
+  .page figcaption{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+
+  .page figcaption b{
+    padding:2px 7px;
+    border-radius:999px;
+    background:#FFFDF9;
+    border:1px solid var(--line);
+    font-size:10.5px;
+    color:#8A7B69;
+    font-weight:700;
+  }
+
+  .pager{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:10px 0 4px;
+  }
+
+  .pager-btn{
+    width:38px;
+    height:38px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    border:1.5px solid var(--line);
+    background:#FFFDF9;
+    color:var(--ink);
+    font-size:20px;
+    line-height:1;
+    cursor:pointer;
+    transition:opacity .15s ease;
+  }
+
+  .pager-btn:disabled{opacity:.32;cursor:default;}
+
+  .dots{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+
+  .dot{
+    width:8px;
+    height:8px;
+    padding:0;
+    border:0;
+    border-radius:50%;
+    background:rgba(58,51,48,.18);
+    cursor:pointer;
+    transition:width .18s ease, background .18s ease;
+  }
+
+  .dot.on{
+    width:20px;
+    border-radius:999px;
+    background:#B9A6EA;
+  }
+
+  .sheet-foot{
+    padding:10px 2px 0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+
+  .foot-soon{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+    padding:10px 12px 11px;
+    border-radius:16px;
+    background:#FFF1C9;
+    border:1px solid rgba(216,168,82,.35);
+    text-align:center;
+  }
+
+  .foot-soon .pill.soon{background:#FFFDF9;}
+
+  .foot-note{
+    margin:0;
+    font-size:12px;
+    color:#8A6520;
+    line-height:1.5;
+  }
+
+  .buy-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    width:100%;
+    padding:13px 16px;
+    border-radius:16px;
+    background:#5C5378;
+    color:#FFF9F0;
+    font:inherit;
+    font-size:14.5px;
+    font-weight:700;
+    text-decoration:none;
+    border:0;
+    cursor:pointer;
+    box-shadow:0 8px 18px rgba(92,83,120,.24);
+  }
+
   /* ── 푸터 ── */
   .foot{
     margin-top:26px;
@@ -312,7 +633,7 @@
 
   @media (prefers-reduced-motion: reduce){
     .avatar{animation:none;}
-    .card,.toast{transition:none;}
+    .card,.toast,.modal-backdrop,.sheet,.pager-btn,.dot{transition:none;}
   }
 
   @media (max-width:360px){
@@ -320,6 +641,8 @@
     .title{font-size:14.5px;}
     .ic{width:42px;height:42px;font-size:20px;}
     .chip{display:none;}
+    .feature-tx .title{font-size:15px;}
+    .sheet-title{font-size:16px;}
   }
 </style>
 </head>
@@ -348,14 +671,24 @@
       <span class="arrow" aria-hidden="true">›</span>
     </a>
 
-    <!-- 2. 무지출 가계부 PDF — 링크가 생기면 아래 LINKS.budget 에 URL만 넣으면 바로 연결됩니다 -->
-    <button type="button" class="card book soon" data-open="budget">
-      <span class="ic" aria-hidden="true">📒</span>
-      <span class="tx">
-        <span class="title">백곰이 무지출 가계부 PDF</span>
-        <span class="sub">무지출 도장판 · 지출 기록 템플릿</span>
+    <!-- 2. 무지출 가계부 PDF 미리보기 — 탭하면 6쪽을 크게 넘겨 볼 수 있어요. 판매 링크가 생기면 아래 LINKS.budget 에 URL만 넣으면 모달 안에 구매 버튼이 바로 나타납니다 -->
+    <button type="button" class="card book feature" data-preview="budget" aria-haspopup="dialog" aria-controls="budgetModal">
+      <span class="feature-eyebrow">
+        <span class="pill open">📒 미리보기 6쪽 공개</span>
+        <span class="pill soon">🛍️ Gumroad 출시 준비 중</span>
       </span>
-      <span class="chip">준비 중</span>
+      <span class="feature-visual">
+        <img src="assets/budget-v2-preview.webp" alt="백곰이의 통장일기 무지출 가계부 PDF 6쪽 미리보기 — 표지, 월 예산표, 무지출 스탬프 31일, 주간 지출표, 구독 점검표, 한 달 회고" width="1200" height="1118" loading="lazy" decoding="async">
+        <span class="feature-count">6쪽 한눈에 보기</span>
+      </span>
+      <span class="tx feature-tx">
+        <span class="title">백곰이의 통장일기 · 무지출 가계부 PDF</span>
+        <span class="sub">표지 · 월 예산표 · 무지출 스탬프 31일 · 주간 지출표 · 구독 점검표 · 한 달 회고</span>
+      </span>
+      <span class="feature-cta">
+        <span>6쪽 미리보기 크게 보기</span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </span>
     </button>
 
     <!-- 3. 짠테크·절약 추천템 — 링크가 생기면 LINKS.picks 에 URL만 넣으면 바로 연결됩니다 -->
@@ -392,18 +725,66 @@
   <span id="toastMsg"></span>
 </div>
 
+<!-- 가계부 PDF 6쪽 미리보기 모달 -->
+<div class="modal" id="budgetModal" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="sheet" role="document">
+    <div class="sheet-head">
+      <div>
+        <p class="sheet-kicker">📒 백곰이의 통장일기 · 미리보기</p>
+        <h2 class="sheet-title" id="budgetModalTitle">무지출 가계부 PDF <span aria-hidden="true">·</span> 6쪽</h2>
+      </div>
+      <button type="button" class="sheet-close" data-close-modal aria-label="미리보기 닫기">✕</button>
+    </div>
+
+    <div class="track" id="pageTrack" tabindex="0" aria-label="가계부 PDF 6쪽 미리보기. 좌우로 넘겨서 볼 수 있어요">
+      <figure class="page" data-label="표지">
+        <img src="assets/budget-v2/page-1.webp" width="840" height="1189" alt="1쪽 표지 — 오늘도 0원에 도전! 백곰이의 통장일기 무지출 챌린지 가계부" loading="lazy" decoding="async">
+        <figcaption><b>01</b>표지</figcaption>
+      </figure>
+      <figure class="page" data-label="월 예산표">
+        <img src="assets/budget-v2/page-2.webp" width="840" height="1189" alt="2쪽 월 예산표 — 수입, 고정지출, 변동지출, 저축, 남은 돈" loading="lazy" decoding="async">
+        <figcaption><b>02</b>월 예산표</figcaption>
+      </figure>
+      <figure class="page" data-label="무지출 스탬프 31일">
+        <img src="assets/budget-v2/page-3.webp" width="840" height="1189" alt="3쪽 무지출 스탬프 31일 — 1일부터 31일까지 무지출 도장판" loading="lazy" decoding="async">
+        <figcaption><b>03</b>무지출 스탬프 31일</figcaption>
+      </figure>
+      <figure class="page" data-label="주간 지출표">
+        <img src="assets/budget-v2/page-4.webp" width="840" height="1189" alt="4쪽 주간 지출표 — 월요일부터 일요일까지 지출과 무지출 체크" loading="lazy" decoding="async">
+        <figcaption><b>04</b>주간 지출표</figcaption>
+      </figure>
+      <figure class="page" data-label="구독 점검표">
+        <img src="assets/budget-v2/page-5.webp" width="840" height="1189" alt="5쪽 구독 점검표 — 구독 서비스 금액과 해지 체크" loading="lazy" decoding="async">
+        <figcaption><b>05</b>구독 점검표</figcaption>
+      </figure>
+      <figure class="page" data-label="한 달 회고">
+        <img src="assets/budget-v2/page-6.webp" width="840" height="1189" alt="6쪽 한 달 회고 — 이달의 절약 점수와 다음 달 목표" loading="lazy" decoding="async">
+        <figcaption><b>06</b>한 달 회고</figcaption>
+      </figure>
+    </div>
+
+    <div class="pager">
+      <button type="button" class="pager-btn" id="pagePrev" aria-label="이전 쪽">‹</button>
+      <div class="dots" id="pageDots"></div>
+      <button type="button" class="pager-btn" id="pageNext" aria-label="다음 쪽">›</button>
+    </div>
+
+    <div class="sheet-foot" id="budgetFoot"></div>
+  </div>
+</div>
+
 <script>
   /* ──────────────────────────────────────────────
      나중에 링크만 채우면 카드가 바로 실제 링크로 바뀝니다.
      비어 있으면 지금처럼 "안내 토스트"가 뜹니다.
      ────────────────────────────────────────────── */
   const LINKS = {
-    budget: "",   // 예: "https://smartstore.naver.com/..."  (무지출 가계부 PDF)
+    budget: "",   // 가계부 PDF 판매 링크 (예: "https://whitebear.gumroad.com/l/...") — 비어 있으면 "Gumroad 출시 준비 중"으로 보여요
     picks:  ""    // 예: "https://link.coupang.com/a/..."     (짠테크·절약 추천템)
   };
 
   const MESSAGES = {
-    budget: { em: "🐻‍❄️", text: "곧 오픈 예정이에요! 인스타 팔로우하고 기다려 주세요 🐻‍❄️" },
     picks:  { em: "🛒",  text: "추천템 리스트 정리 중이에요!" },
     mail:   { em: "💌",  text: "협업·기타 문의는 인스타 DM @whitebear_log 로 보내 주세요!" }
   };
@@ -441,6 +822,126 @@
       const m = MESSAGES[key];
       showToast(m.em, m.text);
     });
+  });
+
+  /* ──────────────────────────────────────────────
+     가계부 PDF 6쪽 미리보기 모달
+     ────────────────────────────────────────────── */
+  const modal      = document.getElementById("budgetModal");
+  const sheet      = modal.querySelector(".sheet");
+  const closeBtn   = modal.querySelector(".sheet-close");
+  const track      = document.getElementById("pageTrack");
+  const pages      = Array.prototype.slice.call(track.querySelectorAll(".page"));
+  const prevBtn    = document.getElementById("pagePrev");
+  const nextBtn    = document.getElementById("pageNext");
+  const dotsWrap   = document.getElementById("pageDots");
+  const footWrap   = document.getElementById("budgetFoot");
+  const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  let currentPage  = 0;
+  let lastFocused  = null;
+  let closeTimer   = null;
+
+  pages.forEach(function(p, i){
+    const label = p.getAttribute("data-label") || (i + 1) + "쪽";
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "dot";
+    b.setAttribute("aria-label", (i + 1) + "쪽 " + label + " 보기");
+    b.addEventListener("click", function(){ goToPage(i); });
+    dotsWrap.appendChild(b);
+  });
+  const dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function updatePager(){
+    dots.forEach(function(d, i){
+      d.classList.toggle("on", i === currentPage);
+      d.setAttribute("aria-current", i === currentPage ? "true" : "false");
+    });
+    prevBtn.disabled = currentPage === 0;
+    nextBtn.disabled = currentPage === pages.length - 1;
+  }
+
+  function goToPage(i){
+    currentPage = Math.max(0, Math.min(pages.length - 1, i));
+    track.scrollTo({ left: currentPage * track.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+    updatePager();
+  }
+
+  let scrollRaf = null;
+  track.addEventListener("scroll", function(){
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(function(){
+      scrollRaf = null;
+      const w = track.clientWidth || 1;
+      const idx = Math.round(track.scrollLeft / w);
+      if (idx !== currentPage){
+        currentPage = Math.max(0, Math.min(pages.length - 1, idx));
+        updatePager();
+      }
+    });
+  }, { passive: true });
+
+  prevBtn.addEventListener("click", function(){ goToPage(currentPage - 1); });
+  nextBtn.addEventListener("click", function(){ goToPage(currentPage + 1); });
+
+  window.addEventListener("resize", function(){
+    if (!modal.hidden) track.scrollLeft = currentPage * track.clientWidth;
+  });
+
+  function renderBudgetFoot(){
+    if (LINKS.budget){
+      footWrap.innerHTML =
+        '<a class="buy-btn" href="' + LINKS.budget.replace(/"/g, "&quot;") + '" target="_blank" rel="noopener noreferrer">🛍️ Gumroad에서 구매하기 <span aria-hidden="true">›</span></a>';
+    } else {
+      footWrap.innerHTML =
+        '<div class="foot-soon">' +
+          '<span class="pill soon">🛍️ Gumroad 출시 준비 중</span>' +
+          '<p class="foot-note">출시되면 이 페이지에서 바로 구매할 수 있어요 🐻‍❄️</p>' +
+        '</div>';
+    }
+  }
+  renderBudgetFoot();
+
+  function openBudgetModal(){
+    lastFocused = document.activeElement;
+    clearTimeout(closeTimer);
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    track.scrollLeft = 0;
+    currentPage = 0;
+    updatePager();
+    requestAnimationFrame(function(){ modal.classList.add("show"); });
+    closeBtn.focus();
+  }
+
+  function closeBudgetModal(){
+    modal.classList.remove("show");
+    document.body.classList.remove("modal-open");
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function(){ modal.hidden = true; }, reduceMotion ? 0 : 220);
+    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+  }
+
+  document.querySelectorAll("[data-preview]").forEach(function(el){
+    el.addEventListener("click", openBudgetModal);
+  });
+  modal.querySelectorAll("[data-close-modal]").forEach(function(el){
+    el.addEventListener("click", closeBudgetModal);
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (modal.hidden) return;
+    if (e.key === "Escape"){ e.preventDefault(); closeBudgetModal(); return; }
+    if (e.key === "ArrowLeft"){ e.preventDefault(); goToPage(currentPage - 1); return; }
+    if (e.key === "ArrowRight"){ e.preventDefault(); goToPage(currentPage + 1); return; }
+    if (e.key === "Tab"){
+      const focusables = sheet.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
   });
 </script>
 
