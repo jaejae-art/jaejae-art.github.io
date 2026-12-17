@@ -306,6 +306,58 @@
   .site:before{content:"✓ ";color:#2f8f74;font-weight:800}
   .done-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#2f8f74;background:rgba(95,195,164,.15);border:1px solid rgba(95,195,164,.32);padding:6px 12px;border-radius:999px}
 
+  /* revenue */
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:2px}
+  .rev-card{
+    position:relative;border-radius:20px;padding:16px 16px 15px;border:1px solid rgba(255,255,255,.95);
+    background:linear-gradient(150deg,var(--t1),var(--t2));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.75), 0 14px 30px -26px rgba(120,90,170,.95)
+  }
+  .rev-card .k{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#8d7ca8;font-weight:600}
+  .rev-pill{
+    font-size:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;padding:3px 9px;border-radius:999px;
+    background:rgba(255,255,255,.85);color:#8a63d8;border:1px solid rgba(255,255,255,.95)
+  }
+  .rev-card .v{font-size:27px;font-weight:800;letter-spacing:-.03em;color:#54426f;margin-top:6px;line-height:1.08}
+  .rev-card .v small{font-size:12.5px;font-weight:700;color:#8d7ca8;margin-left:5px;letter-spacing:0}
+  .rev-card .s{font-size:11.5px;color:#7b6a97;margin-top:9px;line-height:1.6}
+
+  .rev-pipe{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+  .pipe{
+    display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;padding:14px 15px;border-radius:18px;
+    background:linear-gradient(150deg,var(--t2),rgba(255,255,255,.72));border:1px solid rgba(255,255,255,.95);
+    box-shadow:0 12px 26px -26px rgba(120,90,170,.9)
+  }
+  .pipe .pe{
+    width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;
+    background:linear-gradient(150deg,var(--t1),#fff);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)
+  }
+  .pipe .ptop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .pipe .pn{font-size:13.5px;font-weight:800;color:#4f4266;letter-spacing:-.01em}
+  .pipe .pd{font-size:11.5px;color:#8d7ca8;margin-top:4px;line-height:1.55}
+  .pipe .pnext{
+    font-size:11.5px;color:#63537f;margin-top:8px;line-height:1.55;
+    background:rgba(255,255,255,.78);border:1px dashed rgba(190,165,235,.6);border-radius:12px;padding:8px 11px
+  }
+  .pipe .pnext b{color:#8a63d8;font-weight:800}
+  .pstage{
+    font-size:10.5px;font-weight:800;white-space:nowrap;padding:4px 10px;border-radius:999px;
+    background:rgba(95,195,164,.18);color:#2f8f74;border:1px solid rgba(95,195,164,.35)
+  }
+  .pstage.done{background:rgba(180,140,242,.16);color:#7a5cb0;border-color:rgba(180,140,242,.35)}
+  .pstage.plan{background:rgba(229,178,95,.2);color:#a4781f;border-color:rgba(229,178,95,.42)}
+
+  .rev-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .rev-role{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);border-radius:18px;padding:14px 15px}
+  .rev-role .rwho{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#4f4266;letter-spacing:-.01em}
+  .rev-role .rwho .e{
+    width:27px;height:27px;flex:0 0 27px;border-radius:9px;display:grid;place-items:center;font-size:14px;
+    background:linear-gradient(150deg,var(--t1),var(--t2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)
+  }
+  .rev-role ul{margin:9px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+  .rev-role li{font-size:11.5px;color:#63537f;line-height:1.5;display:flex;gap:6px}
+  .rev-role li:before{content:"·";color:#b48cf2;font-weight:800}
+
   footer{padding:8px 6px 0;text-align:center;font-size:11px;color:#b0a4c6;line-height:1.8}
   footer b{color:#9a8bb4}
   .err{
@@ -321,7 +373,8 @@
     .logo{width:52px;height:52px;flex-basis:52px;font-size:26px}
     .stats{grid-template-columns:repeat(2,1fr)}
     .floor{grid-template-columns:1fr}
-    .fin,.two,.mini{grid-template-columns:1fr}
+    .fin,.two,.mini,.rev-grid,.rev-roles{grid-template-columns:1fr}
+    .rev-card .v{font-size:24px}
     .card{padding:18px 16px 16px}
     .msg .body{max-width:84%}
     .ceo-room{grid-template-columns:1fr}
@@ -367,6 +420,7 @@
   <!-- ================= TABS ================= -->
   <nav class="tabs" role="tablist" aria-label="스튜디오 탭">
     <button class="tab" role="tab" data-tab="floor" aria-selected="true">전체 평면도</button>
+    <button class="tab" role="tab" data-tab="revenue" aria-selected="false">💰 수익 대시보드</button>
     <button class="tab" role="tab" data-tab="chat" aria-selected="false">사내 채팅방</button>
     <button class="tab" role="tab" data-tab="content" aria-selected="false">백곰이 콘텐츠팀</button>
     <button class="tab" role="tab" data-tab="finance" aria-selected="false">재무·적립금팀</button>
@@ -385,6 +439,24 @@
       </div>
       <div class="corridor">복도</div>
       <div class="floor" id="floor"></div>
+    </section>
+
+    <!-- ---------- REVENUE ---------- -->
+    <section class="glass card panel" id="panel-revenue" role="tabpanel" aria-label="수익 대시보드">
+      <div class="section-head">
+        <div>
+          <h3>💰 수익 대시보드</h3>
+          <p class="sub">실제로 들어온 돈과 준비 중인 파이프라인을 한눈에</p>
+        </div>
+        <span class="badge">🧾 정직한 현황</span>
+      </div>
+      <div class="rev-grid" id="revSummary"></div>
+      <p class="note" id="revNote"></p>
+      <div class="corridor" style="margin-top:16px">수익 파이프라인</div>
+      <div class="rev-pipe" id="revPipes"></div>
+      <div class="corridor" style="margin-top:16px">역할 분담</div>
+      <div class="rev-roles" id="revRoles"></div>
+      <div class="banner" id="revFoot" style="margin-top:14px;background:linear-gradient(135deg,rgba(232,220,255,.85),rgba(255,236,205,.85))"></div>
     </section>
 
     <!-- ---------- CHAT ---------- -->
@@ -725,6 +797,7 @@
     renderContent();
     renderFinance();
     renderLife();
+    renderRevenue();
   }
 
   function renderHero() {
@@ -924,6 +997,42 @@
         "</div>" +
         '<div class="bs" style="margin-top:10px">' + esc(ro.note) + "</div>" +
       "</div>";
+  }
+
+  function renderRevenue() {
+    var rv = data.revenue || {};
+
+    $("#revSummary").innerHTML = (rv.summary || []).map(function (c) {
+      return '<div class="rev-card t-' + esc(c.tone || "lilac") + '">' +
+        '<div class="k"><span>' + esc(c.k) + "</span>" +
+          (c.tag ? '<span class="rev-pill">' + esc(c.tag) + "</span>" : "") + "</div>" +
+        '<div class="v">' + esc(c.value) + (c.valueNote ? "<small>" + esc(c.valueNote) + "</small>" : "") + "</div>" +
+        '<div class="s">' + esc(c.sub) + "</div>" +
+        "</div>";
+    }).join("");
+    $("#revNote").textContent = rv.note || "";
+
+    $("#revPipes").innerHTML = (rv.pipelines || []).map(function (p) {
+      var kind = p.stageKind === "done" ? "done" : (p.stageKind === "plan" ? "plan" : "");
+      return '<div class="pipe t-' + esc(p.tone || "lilac") + '">' +
+        '<div class="pe" aria-hidden="true">' + esc(p.emoji) + "</div>" +
+        "<div>" +
+          '<div class="ptop"><div class="pn">' + esc(p.name) + "</div>" +
+            '<span class="pstage' + (kind ? " " + kind : "") + '">' + esc(p.stage) + "</span></div>" +
+          '<div class="pd">' + esc(p.detail) + "</div>" +
+          (p.next ? '<div class="pnext"><b>다음 단계</b> · ' + esc(p.next) + "</div>" : "") +
+        "</div></div>";
+    }).join("");
+
+    $("#revRoles").innerHTML = (rv.roles || []).map(function (r) {
+      return '<div class="rev-role t-' + esc(r.tone || "lilac") + '">' +
+        '<div class="rwho"><span class="e" aria-hidden="true">' + esc(r.emoji) + "</span>" + esc(r.name) + "</div>" +
+        "<ul>" + (r.duties || []).map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>" +
+        "</div>";
+    }).join("");
+
+    var f = rv.footnote || {};
+    $("#revFoot").innerHTML = '<div class="bt">' + esc(f.title) + '</div><div class="bs">' + esc(f.text) + "</div>";
   }
 
   /* ---------- updated stamp ---------- */
