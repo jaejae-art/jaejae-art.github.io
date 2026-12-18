@@ -2467,6 +2467,12 @@
     var last = items[items.length - 1];
     saveReadPos(last.key, last.atMs);
     renderTimeline(true);
+    var sc = $("#chatScroll");
+    if (sc) {
+      autoReadBlockedUntil = Date.now() + 2000;
+      scrollChatTo(sc.scrollHeight, "auto");
+      syncJumpBtn();
+    }
   }
   function markReadAtBottom() {
     if (Date.now() < autoReadBlockedUntil) return;
