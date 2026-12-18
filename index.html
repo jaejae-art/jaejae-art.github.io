@@ -7,6 +7,9 @@
 <meta name="description" content="지해의 1인 AI 오피스 — 비서 재재가 콘텐츠팀·재무/적립금팀·생활비서팀을 맡아 일하고 있어요." />
 <meta name="theme-color" content="#f4eeff" />
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🐻‍❄️</text></svg>' />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet" />
 <style>
   :root{
     --ink:#4b3f5e;
@@ -415,6 +418,131 @@
   }
   .err.on{display:block}
 
+  /* ---------- 곰돌이 오피스 (전체 평면도) ---------- */
+  .office{
+    --o-surface:#fffaf0;--o-surface-alt:#fdf3df;--o-text:#4a3628;--o-dim:#8a7460;
+    --o-border:#e6d6bd;--o-accent:#8a63d8;--o-chip:#4a3628;--o-chip-text:#ffe9c9;
+    color:var(--o-text);margin-bottom:6px
+  }
+  .off-dodum{font-family:"Gowun Dodum",var(--font)}
+  .office button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .office-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 0 10px}
+  .off-pill{
+    background:var(--o-surface);border:1px solid var(--o-border);border-radius:999px;padding:6px 13px;
+    font-size:12.5px;color:var(--o-text);box-shadow:0 1px 2px rgba(74,54,40,.08);white-space:nowrap
+  }
+  .off-zones{display:flex;background:var(--o-surface);border:1px solid var(--o-border);border-radius:999px;padding:3px;box-shadow:0 1px 2px rgba(74,54,40,.08)}
+  .off-zones button{border-radius:999px;padding:5px 14px;font-size:12.5px;color:var(--o-dim);min-height:34px;transition:background .15s,color .15s}
+  .off-zones button:hover{color:var(--o-text)}
+  .off-zones button[aria-pressed="true"]{background:var(--o-chip);color:var(--o-chip-text)}
+  .off-refresh{
+    margin-left:auto;background:var(--o-surface)!important;border:1px solid var(--o-border)!important;
+    border-radius:999px;padding:6px 13px;font-size:12.5px;box-shadow:0 1px 2px rgba(74,54,40,.08);transition:.15s
+  }
+  .off-refresh:hover{background:#fff!important}
+  .off-refresh:disabled{opacity:.55;cursor:default}
+  .off-notice{margin:0 0 8px;font-size:12.5px;color:var(--o-dim)}
+  .off-notice[hidden]{display:none}
+
+  .off-layout{display:grid;gap:14px}
+  @media (min-width:900px){.off-layout{grid-template-columns:minmax(0,1fr) 310px}}
+  .off-main{min-width:0}
+
+  .off-stage{
+    position:relative;overflow:hidden;border-radius:24px;background:#fbf3e2;
+    border:1px solid var(--o-border);box-shadow:0 10px 30px -24px rgba(74,54,40,.45)
+  }
+  .off-scene{position:relative;aspect-ratio:900/640;width:100%;transition:transform .7s ease-out}
+  .off-scene>svg{position:absolute;inset:0;width:100%;height:100%}
+  .off-hint{
+    position:absolute;left:10px;bottom:8px;margin:0;border-radius:999px;background:rgba(74,54,40,.85);
+    color:#ffe9c9;padding:4px 11px;font-size:11px;z-index:20;max-width:calc(100% - 20px);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+  }
+
+  .off-char{
+    position:absolute;z-index:10;transform:translate(-50%,-92%);min-height:0;padding:0;
+    transition:left 2.6s ease-in-out,top 2.6s ease-in-out,width .5s ease;background:none;border:0
+  }
+  .off-char .off-bear{display:block}
+  .off-char .off-nametag{
+    display:block;width:fit-content;margin:-.65rem auto 0;white-space:nowrap;
+    border-radius:999px;padding:1px 9px;font-size:11px;color:#4a3628;border:1px solid;
+    box-shadow:0 1px 2px rgba(74,54,40,.15)
+  }
+  .off-bubble{
+    position:absolute;bottom:100%;left:50%;transform:translateX(-50%);
+    width:10rem;max-width:42vw;margin-bottom:.3rem;border-radius:16px;
+    background:rgba(255,255,255,.96);color:#4a3628;border:1px solid #e3d3ba;
+    padding:6px 9px;text-align:center;font-size:11.5px;line-height:1.35;
+    box-shadow:0 4px 10px rgba(74,54,40,.15);animation:off-bubblepop .35s ease-out;pointer-events:none
+  }
+  @media (min-width:640px){.off-bubble{font-size:12.5px}}
+  .off-bubble::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:rgba(255,255,255,.96)}
+  .off-bubble.off-edge-l{left:-6px;transform:none;animation:off-bubblepop2 .35s ease-out}
+  .off-bubble.off-edge-l::after{left:34px;transform:none}
+  .off-bubble.off-edge-r{left:auto;right:-6px;transform:none;animation:off-bubblepop2 .35s ease-out}
+  .off-bubble.off-edge-r::after{left:auto;right:28px;transform:none}
+  .off-bubble.off-hide{display:none}
+  @media (min-width:640px){.off-bubble.off-hide{display:block}}
+
+  .off-card{margin-top:12px;background:var(--o-surface);border:1px solid var(--o-border);border-radius:22px;padding:16px;box-shadow:0 1px 3px rgba(74,54,40,.08)}
+  .off-card-head{display:flex;align-items:flex-start;gap:14px}
+  .off-avatar{width:84px;flex-shrink:0;border-radius:22px;padding:4px}
+  .off-avatar svg{width:100%;height:auto;display:block}
+  .off-card h2{margin:0;font-size:22px;font-weight:400;line-height:1.25;color:var(--o-text)}
+  .off-card h2 span{font-size:13.5px;color:var(--o-dim)}
+  .off-desc{margin:5px 0 0;font-size:13px;line-height:1.6;color:var(--o-text);word-break:keep-all}
+  .off-meta-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:11.5px}
+  .off-meta-chips span{border:1px solid var(--o-border);border-radius:999px;padding:4px 10px;background:#fff}
+  .off-meta-chips a{border:1px solid var(--o-border);border-radius:999px;padding:5px 10px;color:var(--o-accent);text-decoration:none;display:inline-flex;align-items:center;background:#fff}
+  .off-meta-chips a:hover{border-color:#c9aef0}
+  .off-recent{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+  .off-recent li{background:var(--o-surface-alt);border-radius:14px;padding:9px 13px;font-size:12.5px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .off-recent time{display:block;margin-top:2px;font-size:11px;color:var(--o-dim)}
+  .off-picker{display:flex;gap:6px;margin-top:12px}
+  .off-picker button{flex:1;border:1px solid var(--o-border)!important;border-radius:999px;padding:7px 0;font-size:12.5px;min-height:36px;transition:.15s}
+  .off-picker button:hover{background:#fff!important}
+
+  .off-board{background:var(--o-surface);border:1px solid var(--o-border);border-radius:22px;padding:16px;box-shadow:0 1px 3px rgba(74,54,40,.08);min-width:0}
+  .off-board-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .off-board h2{margin:0;font-size:19px;font-weight:400;color:var(--o-text)}
+  .off-board-link{color:var(--o-accent)!important;font-size:11.5px;white-space:nowrap;padding:4px 2px}
+  .off-board-link:hover{text-decoration:underline}
+  .off-board-meta{margin:2px 0 0;font-size:11.5px;color:var(--o-dim);line-height:1.5}
+  .off-filters{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .off-filters button{border:1px solid var(--o-border)!important;border-radius:999px;padding:4px 11px;font-size:11.5px;color:var(--o-dim);min-height:30px}
+  .off-filters button[aria-pressed="true"]{background:var(--o-chip)!important;color:var(--o-chip-text)!important}
+  .off-memos{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+  @media (min-width:900px){.off-memos{max-height:552px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(180,160,130,.5) transparent}}
+  .off-memos li{background:var(--o-surface-alt);border-radius:14px;padding:9px 12px}
+  .off-memo-top{display:flex;align-items:center;gap:7px;margin:0;font-size:11px}
+  .off-who{border-radius:999px;padding:1px 8px;font-size:11px;color:#4a3628}
+  .off-team{color:var(--o-dim)}
+  .off-memo-top time{margin-left:auto;flex-shrink:0;color:var(--o-dim);font-size:10.5px}
+  .off-memo-text{margin:5px 0 0;font-size:12.5px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .off-empty{margin-top:12px;font-size:12.5px;color:var(--o-dim)}
+
+  @keyframes off-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes off-walkbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+  @keyframes off-bubblepop{from{opacity:0;transform:translate(-50%,4px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+  @keyframes off-bubblepop2{from{opacity:0;transform:translateY(4px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes off-twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+  @keyframes off-steam{0%{opacity:0;transform:translateY(0)}40%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+  .off-bear-bob{animation:off-bob 2.2s ease-in-out infinite}
+  .off-bear-walk{animation:off-walkbob .55s ease-in-out infinite}
+  @media (max-width:720px){
+    .off-card{padding:14px}
+    .off-board{padding:14px}
+    .off-card-head{gap:12px}
+    .off-avatar{width:68px;border-radius:18px}
+    .off-card h2{font-size:19px}
+    .off-refresh{margin-left:0}
+    .off-hint{font-size:10.5px;padding:3px 9px}
+    .off-zones button{min-height:32px;padding:5px 11px;font-size:12px}
+    .off-pill{font-size:11.5px;padding:5px 11px}
+  }
+
   @media (max-width:720px){
     .wrap{padding:18px 12px 44px;gap:13px}
     .hero{padding:20px 18px}
@@ -488,10 +616,151 @@
       <div class="section-head">
         <div>
           <h3>전체 평면도</h3>
-          <p class="sub">방을 누르면 그 팀의 방으로 들어가요</p>
+          <p class="sub">곰을 누르면 상태를 보고, 공간 버튼으로 후다닥 옮겨 다니고, 아래 방 카드로 팀 방에 들어가요</p>
         </div>
         <span class="badge">🪴 🖨️ ☕ 🌸</span>
       </div>
+
+      <!-- 곰돌이 오피스 (뽀송이 프로토타입 통합 · 공용 DB 연동) -->
+      <div class="office" id="office">
+        <div class="office-top">
+          <span class="off-pill off-dodum" id="offClock">🐻 --:-- KST</span>
+          <nav class="off-zones" aria-label="오피스 공간 이동" id="offZones"></nav>
+          <button type="button" class="off-refresh off-dodum" id="offRefresh">↻ 게시판 새로고침</button>
+        </div>
+        <p class="off-notice off-dodum" id="offNotice" role="status" hidden></p>
+        <div class="off-layout">
+          <div class="off-main">
+            <div class="off-stage">
+              <div class="off-scene" id="offScene">
+                <svg viewBox="0 0 900 640" aria-hidden="true">
+                  <defs>
+                    <clipPath id="offFloorClip"><polygon points="450,170 860,390 450,610 40,390"/></clipPath>
+                  </defs>
+                  <ellipse cx="450" cy="600" rx="400" ry="34" fill="#000" opacity="0.08"/>
+                  <polygon points="40,390 450,170 450,50 40,270" fill="#f3e4cb" stroke="#d9c39c" stroke-width="3"/>
+                  <polygon points="450,170 860,390 860,270 450,50" fill="#ead9bd" stroke="#d9c39c" stroke-width="3"/>
+                  <g>
+                    <polygon points="95,322 191,270 191,204 95,256" fill="#bfe3f2" stroke="#8a7460" stroke-width="4"/>
+                    <path d="M143 296 v-66 M95 289 l96 -52" stroke="#8a7460" stroke-width="3"/>
+                    <circle cx="165" cy="234" r="9" fill="#ffd66e" opacity="0.9"/>
+                  </g>
+                  <g>
+                    <polygon points="245,242 341,190 341,124 245,176" fill="#bfe3f2" stroke="#8a7460" stroke-width="4"/>
+                    <path d="M293 216 v-66 M245 209 l96 -52" stroke="#8a7460" stroke-width="3"/>
+                    <circle cx="315" cy="154" r="9" fill="#ffd66e" opacity="0.9"/>
+                  </g>
+                  <polygon points="640,268 752,328 752,262 640,202" fill="#bfe3f2" stroke="#8a7460" stroke-width="4"/>
+                  <path d="M696 298 v-66" stroke="#8a7460" stroke-width="3"/>
+                  <polygon points="478,178 596,242 596,168 478,104" fill="#ffffff" stroke="#8a7460" stroke-width="4"/>
+                  <path d="M492 150 l88 47 M492 168 l64 34 M492 186 l76 41" stroke="#b8a7e8" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="560" cy="160" r="10" fill="none" stroke="#f6a8b8" stroke-width="4"/>
+                  <circle cx="420" cy="118" r="17" fill="#fff" stroke="#8a7460" stroke-width="3"/>
+                  <path d="M420 118 v-10 M420 118 l7 4" stroke="#4a3628" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="352" y="66" width="196" height="34" rx="17" fill="#4a3628"/>
+                  <text x="450" y="89" text-anchor="middle" font-size="17" fill="#ffe9c9" font-family="'Gowun Dodum',sans-serif">지해 스튜디오</text>
+                  <path d="M70 262 Q450 130 830 262" fill="none" stroke="#c9a06b" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+                  <circle cx="150" cy="222" r="6" fill="#ffd66e" style="animation:off-twinkle 1.8s ease-in-out 0s infinite"/>
+                  <circle cx="280" cy="205" r="6" fill="#f6a8b8" style="animation:off-twinkle 1.8s ease-in-out .3s infinite"/>
+                  <circle cx="410" cy="222" r="6" fill="#7fd1b9" style="animation:off-twinkle 1.8s ease-in-out .6s infinite"/>
+                  <circle cx="540" cy="205" r="6" fill="#ffd66e" style="animation:off-twinkle 1.8s ease-in-out .9s infinite"/>
+                  <circle cx="670" cy="222" r="6" fill="#f6a8b8" style="animation:off-twinkle 1.8s ease-in-out 1.2s infinite"/>
+                  <circle cx="780" cy="205" r="6" fill="#7fd1b9" style="animation:off-twinkle 1.8s ease-in-out 1.5s infinite"/>
+                  <polygon points="450,170 860,390 450,610 40,390" fill="#eccfa3" stroke="#c9a06b" stroke-width="3"/>
+                  <g clip-path="url(#offFloorClip)" stroke="#dcb982" stroke-width="3" opacity="0.55" fill="none">
+                    <path d="M150 170 L560 390 M150 170 L-260 390"/>
+                    <path d="M250 170 L660 390 M250 170 L-160 390"/>
+                    <path d="M350 170 L760 390 M350 170 L-60 390"/>
+                    <path d="M450 170 L860 390 M450 170 L40 390"/>
+                    <path d="M550 170 L960 390 M550 170 L140 390"/>
+                    <path d="M650 170 L1060 390 M650 170 L240 390"/>
+                    <path d="M750 170 L1160 390 M750 170 L340 390"/>
+                  </g>
+                  <polygon points="620,300 860,390 720,520 560,420" fill="#cfe8dd" opacity="0.75" clip-path="url(#offFloorClip)"/>
+                  <polygon points="450,235 620,325 500,400 340,315" fill="#f6d9de" opacity="0.8"/>
+                  <polygon points="345,318 450,262 450,150 345,205" fill="#cfe9f5" opacity="0.35" stroke="#9fc6d8" stroke-width="3"/>
+                  <polygon points="450,262 625,355 625,245 450,150" fill="#cfe9f5" opacity="0.28" stroke="#9fc6d8" stroke-width="3"/>
+                  <polygon points="470,285 585,345 505,392 395,332" fill="#f7e3bd" stroke="#c9a06b" stroke-width="3"/>
+                  <path d="M420 345 v30 M560 358 v30 M505 392 v26" stroke="#a97e4f" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="490" cy="335" r="10" fill="#fff" stroke="#c9a06b" stroke-width="2"/>
+                  <g transform="translate(490 322) scale(0.55)">
+                    <path d="M-13 0 h26 l-4 22 h-18 z" fill="#c96f4a" stroke="#8a4a2f" stroke-width="2"/>
+                    <circle cx="0" cy="-16" r="15" fill="#5da873"/><circle cx="-13" cy="-7" r="10" fill="#6fbc86"/><circle cx="13" cy="-7" r="10" fill="#4c9663"/>
+                  </g>
+                  <ellipse cx="415" cy="300" rx="18" ry="10" fill="#5b6b7c" stroke="#3d4a58" stroke-width="2"/>
+                  <ellipse cx="565" cy="315" rx="18" ry="10" fill="#5b6b7c" stroke="#3d4a58" stroke-width="2"/>
+                  <ellipse cx="455" cy="395" rx="18" ry="10" fill="#5b6b7c" stroke="#3d4a58" stroke-width="2"/>
+                  <ellipse cx="545" cy="385" rx="18" ry="10" fill="#5b6b7c" stroke="#3d4a58" stroke-width="2"/>
+                  <!-- desks -->
+                  <g>
+                    <polygon points="185,375 259,397 225,417 151,395" fill="#f2d7ae" stroke="#c9a06b" stroke-width="2"/>
+                    <path d="M155 397 v26 M255 399 v26 M223 417 v26" stroke="#a97e4f" stroke-width="4" stroke-linecap="round"/>
+                    <polygon points="193,349 229,360 229,383 193,372" fill="#33333d"/>
+                    <polygon points="197,353 225,362 225,379 197,371" fill="#7fd1b9" opacity="0.85"/>
+                    <ellipse cx="179" cy="423" rx="17" ry="9" fill="#7fd1b9" stroke="#4a3628" stroke-width="2" opacity="0.9"/>
+                  </g>
+                  <g>
+                    <polygon points="300,435 374,457 340,477 266,455" fill="#f2d7ae" stroke="#c9a06b" stroke-width="2"/>
+                    <path d="M270 457 v26 M370 459 v26 M338 477 v26" stroke="#a97e4f" stroke-width="4" stroke-linecap="round"/>
+                    <polygon points="308,409 344,420 344,443 308,432" fill="#33333d"/>
+                    <polygon points="312,413 340,422 340,439 312,431" fill="#b8a7e8" opacity="0.85"/>
+                    <ellipse cx="294" cy="483" rx="17" ry="9" fill="#b8a7e8" stroke="#4a3628" stroke-width="2" opacity="0.9"/>
+                  </g>
+                  <g>
+                    <polygon points="165,465 239,487 205,507 131,485" fill="#f2d7ae" stroke="#c9a06b" stroke-width="2"/>
+                    <path d="M135 487 v26 M235 489 v26 M203 507 v26" stroke="#a97e4f" stroke-width="4" stroke-linecap="round"/>
+                    <polygon points="173,439 209,450 209,473 173,462" fill="#33333d"/>
+                    <polygon points="177,443 205,452 205,469 177,461" fill="#f6a8b8" opacity="0.85"/>
+                    <ellipse cx="159" cy="513" rx="17" ry="9" fill="#f6a8b8" stroke="#4a3628" stroke-width="2" opacity="0.9"/>
+                  </g>
+                  <!-- pantry -->
+                  <polygon points="655,345 790,415 745,452 615,382" fill="#fdf3df" stroke="#c9a06b" stroke-width="3"/>
+                  <polygon points="615,382 745,452 745,492 615,422" fill="#d9b98a" stroke="#c9a06b" stroke-width="2"/>
+                  <rect x="668" y="330" width="34" height="26" rx="5" fill="#d95f5f" stroke="#8a3b3b" stroke-width="2" transform="rotate(24 685 343)"/>
+                  <path d="M712 372 q4 -12 0 -20 M726 378 q4 -12 0 -20" stroke="#b9c9d4" stroke-width="3" fill="none" stroke-linecap="round" style="animation:off-steam 2.4s ease-in-out infinite"/>
+                  <circle cx="714" cy="380" r="7" fill="#fff" stroke="#8a7460" stroke-width="2"/>
+                  <circle cx="730" cy="388" r="7" fill="#fde3ea" stroke="#8a7460" stroke-width="2"/>
+                  <polygon points="600,485 720,545 680,578 565,520" fill="#7fae8e" stroke="#4c7a5c" stroke-width="3"/>
+                  <polygon points="600,485 720,545 720,515 600,455" fill="#93c2a2" stroke="#4c7a5c" stroke-width="3"/>
+                  <g transform="translate(105 385)">
+                    <path d="M-13 0 h26 l-4 22 h-18 z" fill="#c96f4a" stroke="#8a4a2f" stroke-width="2"/>
+                    <circle cx="0" cy="-16" r="15" fill="#5da873"/><circle cx="-13" cy="-7" r="10" fill="#6fbc86"/><circle cx="13" cy="-7" r="10" fill="#4c9663"/>
+                  </g>
+                  <g transform="translate(800 455) scale(0.9)">
+                    <path d="M-13 0 h26 l-4 22 h-18 z" fill="#c96f4a" stroke="#8a4a2f" stroke-width="2"/>
+                    <circle cx="0" cy="-16" r="15" fill="#5da873"/><circle cx="-13" cy="-7" r="10" fill="#6fbc86"/><circle cx="13" cy="-7" r="10" fill="#4c9663"/>
+                  </g>
+                  <g transform="translate(430 215) scale(0.8)">
+                    <path d="M-13 0 h26 l-4 22 h-18 z" fill="#c96f4a" stroke="#8a4a2f" stroke-width="2"/>
+                    <circle cx="0" cy="-16" r="15" fill="#5da873"/><circle cx="-13" cy="-7" r="10" fill="#6fbc86"/><circle cx="13" cy="-7" r="10" fill="#4c9663"/>
+                  </g>
+                  <g font-family="'Gowun Dodum',sans-serif" font-size="15" fill="#ffe9c9" text-anchor="middle">
+                    <rect x="197" y="528" width="76" height="28" rx="14" fill="#4a3628" opacity="0.82"/>
+                    <text x="235" y="548">업무석</text>
+                    <rect x="452" y="223" width="76" height="28" rx="14" fill="#4a3628" opacity="0.82"/>
+                    <text x="490" y="243">회의실</text>
+                    <rect x="697" y="303" width="76" height="28" rx="14" fill="#4a3628" opacity="0.82"/>
+                    <text x="735" y="323">탕비실</text>
+                  </g>
+                </svg>
+                <div id="offChars"></div>
+              </div>
+              <p class="off-hint off-dodum" id="offHint">곰을 눌러보세요 · 게시판 연결 전 기본 말풍선이에요</p>
+            </div>
+            <article class="off-card" id="offPanel" aria-live="polite"></article>
+          </div>
+          <aside class="off-board" aria-label="회의실 게시판">
+            <div class="off-board-head">
+              <h2 class="off-dodum">회의실 게시판</h2>
+              <button type="button" class="off-board-link off-dodum" id="offChatLink">채팅방에서 보기 ↗</button>
+            </div>
+            <p class="off-board-meta" id="offBoardMeta">게시판 불러오는 중…</p>
+            <div class="off-filters" id="offFilters" role="group" aria-label="게시판 글쓴이 필터"></div>
+            <div id="offBoardBody"><p class="off-empty">불러오는 중이에요…</p></div>
+          </aside>
+        </div>
+      </div>
+
       <div class="corridor">복도</div>
       <div class="floor" id="floor"></div>
     </section>
@@ -728,22 +997,31 @@
     if (hint) hint.textContent = DB_ON ? "자동 새로고침 15초 · 공용 DB" : "자동 새로고침 30초";
   }
   function syncMemos() {
-    if (!DB_ON) { setDbState(false); memosReady = true; renderTimeline(); renderStats(); return Promise.resolve(); }
+    if (!DB_ON) {
+      setDbState(false); memosReady = true; renderTimeline(); renderStats(); renderOfficeData();
+      return Promise.resolve();
+    }
     return dbGet("memos")
       .then(function (val) {
         remoteMemos = dbMemos(val);
         saveCache(remoteMemos);
         setDbState(true);
         memosReady = true;
+        officeMeta.fetchedAt = new Date().toISOString();
+        officeMeta.loadError = null;
         renderTimeline();
         renderStats();
+        renderOfficeData();
       })
-      .catch(function () {
+      .catch(function (err) {
         remoteMemos = loadCache();
         setDbState(false);
         memosReady = true;
+        officeMeta.loadError = (err && err.message && err.message !== "Failed to fetch")
+          ? err.message : "게시판에 연결하지 못했어요";
         renderTimeline();
         renderStats();
+        renderOfficeData();
       });
   }
   function syncAgents() {
@@ -767,6 +1045,7 @@
       }
       dbAgents = list;
       if (data) renderAgents();
+      renderOfficePanel();
     }).catch(function () {});
   }
 
@@ -1412,6 +1691,405 @@
   var _renderAll = renderAll;
   renderAll = function () { _renderAll(); renderUpdated(); };
 
+  /* ============================================================
+     곰돌이 오피스 (전체 평면도 · 뽀송이 프로토타입 통합)
+     - 뽀송이·재재·백곰이 업무석·회의실·탕비실을 오가요
+     - 말풍선·상태 카드·회의실 게시판은 공용 DB(/memos·/agents)와 연결
+     ============================================================ */
+  var OFF_CHARS = [
+    { id:"pposong", name:"뽀송이", role:"콘텐츠 제작", tag:"제작", color:"#2f8f76", soft:"#d9f2e7",
+      lines:["릴스 소재 만드는 중이에요","뽀야 표정 다듬는 중…"],
+      route:[{x:27,y:66,zone:"업무석"},{x:48,y:52,zone:"회의실"},{x:70,y:63,zone:"탕비실"},{x:37,y:78,zone:"업무석"}],
+      focus:{"업무석":{x:22,y:68},"회의실":{x:42,y:56},"탕비실":{x:64,y:63}} },
+    { id:"jaejae", name:"재재", role:"홍보 · 운영", tag:"운영", color:"#7a63c9", soft:"#e9e2fb",
+      lines:["대시보드 현황 정리 중이에요","링크 페이지 점검 중…"],
+      route:[{x:62,y:52,zone:"회의실"},{x:44,y:72,zone:"업무석"},{x:80,y:68,zone:"탕비실"},{x:56,y:45,zone:"회의실"}],
+      focus:{"업무석":{x:45,y:74},"회의실":{x:68,y:56},"탕비실":{x:84,y:70}} },
+    { id:"baekgom", name:"백곰", role:"백곰이의 통장일기 주인공", tag:"주인공", color:"#d95f7e", soft:"#fde3ea",
+      lines:["무지출 성공하면 스탬프 쾅!","통장일기 쓰는 중…","배달비 아끼면 가계부에 적어요","릴스 촬영 준비 중이에요"],
+      route:[{x:74,y:78,zone:"탕비실"},{x:19,y:78,zone:"업무석"},{x:54,y:60,zone:"회의실"},{x:63,y:83,zone:"탕비실"}],
+      focus:{"업무석":{x:33,y:86},"회의실":{x:55,y:66},"탕비실":{x:74,y:82}} }
+  ];
+  var OFF_ZONES = ["전체", "업무석", "회의실", "탕비실"];
+  var OFF_ZONE_ORIGIN = { "전체":"50% 55%", "업무석":"30% 70%", "회의실":"55% 45%", "탕비실":"76% 64%" };
+  var OFF_FILTERS = ["전체", "뽀송이", "재재", "지해"];
+  var offState = { zone:"전체", selected:"pposong", filter:"전체", tick:0, walking:false };
+  var officeMeta = { fetchedAt:null, loadError:null, loading:false };
+  var offCharBtns = {};
+  var offBoardSig = "";
+  var offWalkTimer = null;
+
+  function offShorten(text, max) {
+    max = max || 40;
+    var clean = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+    return clean.length > max ? clean.slice(0, max) + "…" : clean;
+  }
+  function offFmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var fmtDay = new Intl.DateTimeFormat("ko-KR", { timeZone: TZ, dateStyle: "short" });
+    var time = new Intl.DateTimeFormat("ko-KR", { timeZone: TZ, hour: "numeric", minute: "2-digit" }).format(d);
+    if (fmtDay.format(d) === fmtDay.format(new Date())) return "오늘 " + time;
+    var day = new Intl.DateTimeFormat("ko-KR", { timeZone: TZ, month: "long", day: "numeric" }).format(d);
+    return day + " " + time;
+  }
+
+  function offBearSVG(id) {
+    var fur = id === "jaejae" ? "#fdf6ee" : "#ffffff";
+    var earIn = id === "pposong" ? "#a8e0cd" : id === "jaejae" ? "#cdbdf2" : "#f6b8c6";
+    var cheek = id === "baekgom" ? "0.95" : "0.55";
+    var face, extra = "";
+    if (id === "pposong") {
+      face =
+        '<rect x="30" y="40" width="26" height="15" rx="7" fill="#2b2b33"/>' +
+        '<rect x="64" y="40" width="26" height="15" rx="7" fill="#2b2b33"/>' +
+        '<rect x="54" y="45" width="12" height="4" fill="#2b2b33"/>' +
+        '<path d="M36 43 l8 9 M70 43 l8 9" stroke="#9fd8ff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>' +
+        '<path d="M38 82 q22 10 44 0 l-3 11 q-19 8 -38 0 z" fill="#7fd1b9" stroke="#4a3628" stroke-width="2.6"/>';
+    } else {
+      face =
+        '<circle cx="46" cy="50" r="3.6" fill="#4a3628"/><circle cx="74" cy="50" r="3.6" fill="#4a3628"/>' +
+        '<circle cx="47.4" cy="48.6" r="1.2" fill="#fff"/><circle cx="75.4" cy="48.6" r="1.2" fill="#fff"/>';
+    }
+    if (id === "jaejae") {
+      extra =
+        '<path d="M84 18 l16 -8 -2 16 z M84 18 l-4 -15 14 7 z" fill="#b8a7e8" stroke="#4a3628" stroke-width="2.6" stroke-linejoin="round"/>' +
+        '<circle cx="85" cy="18" r="4.5" fill="#7a63c9" stroke="#4a3628" stroke-width="2.2"/>' +
+        '<rect x="72" y="82" width="26" height="20" rx="3" fill="#b8a7e8" stroke="#4a3628" stroke-width="2.6" transform="rotate(-8 85 92)"/>' +
+        '<path d="M77 89 h16 M77 95 h11" stroke="#fff" stroke-width="2.6" stroke-linecap="round" transform="rotate(-8 85 92)"/>';
+    }
+    if (id === "baekgom") {
+      extra =
+        '<rect x="70" y="80" width="30" height="21" rx="3" fill="#7fb3d9" stroke="#4a3628" stroke-width="2.6" transform="rotate(7 85 90)"/>' +
+        '<rect x="70" y="80" width="30" height="7" fill="#4a7fb5" transform="rotate(7 85 90)"/>' +
+        '<circle cx="85" cy="95" r="4.5" fill="#ffd66e" stroke="#4a3628" stroke-width="2"/>';
+    }
+    var rightArm = id === "pposong"
+      ? '<ellipse cx="88" cy="90" rx="8" ry="11" fill="' + fur + '" stroke="#4a3628" stroke-width="3" transform="rotate(-18 88 90)"/>'
+      : "";
+    return '<svg viewBox="0 0 120 120" aria-hidden="true" style="width:100%;height:auto;display:block">' +
+      '<ellipse cx="60" cy="112" rx="30" ry="6" fill="#000" opacity="0.12"/>' +
+      '<circle cx="34" cy="30" r="14" fill="' + fur + '" stroke="#4a3628" stroke-width="3"/>' +
+      '<circle cx="86" cy="30" r="14" fill="' + fur + '" stroke="#4a3628" stroke-width="3"/>' +
+      '<circle cx="34" cy="30" r="6.5" fill="' + earIn + '"/>' +
+      '<circle cx="86" cy="30" r="6.5" fill="' + earIn + '"/>' +
+      '<ellipse cx="60" cy="88" rx="30" ry="24" fill="' + fur + '" stroke="#4a3628" stroke-width="3"/>' +
+      '<ellipse cx="60" cy="92" rx="16" ry="13" fill="#fdf1e0"/>' +
+      '<circle cx="60" cy="52" r="34" fill="' + fur + '" stroke="#4a3628" stroke-width="3"/>' +
+      '<ellipse cx="38" cy="62" rx="8" ry="5.5" fill="#f6a8b8" opacity="' + cheek + '"/>' +
+      '<ellipse cx="82" cy="62" rx="8" ry="5.5" fill="#f6a8b8" opacity="' + cheek + '"/>' +
+      '<ellipse cx="60" cy="62" rx="11" ry="8" fill="#fdf1e0"/>' +
+      '<ellipse cx="60" cy="58" rx="4.5" ry="3.2" fill="#4a3628"/>' +
+      '<path d="M60 61 q0 4 -5 4 M60 61 q0 4 5 4" stroke="#4a3628" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+      face + extra +
+      '<ellipse cx="33" cy="90" rx="8" ry="11" fill="' + fur + '" stroke="#4a3628" stroke-width="3" transform="rotate(18 33 90)"/>' +
+      rightArm + "</svg>";
+  }
+
+  /* 공용 DB + 내 보관함을 합친 메모 (최신순 40개) */
+  function officeMemos() {
+    return allMemos().map(function (m) {
+      var d = new Date(m.at), ms = isNaN(d.getTime()) ? 0 : d.getTime();
+      return {
+        id: m.id || "", agent: String(m.agent || ""), team: m.team || "",
+        text: String(m.text == null ? "" : m.text), at: m.at || "", atMs: ms
+      };
+    }).filter(function (m) { return m.text.trim(); })
+      .sort(function (a, b) { return b.atMs - a.atMs; })
+      .slice(0, 40);
+  }
+
+  function offPosOf(c) {
+    if (offState.zone !== "전체") {
+      var f = c.focus[offState.zone];
+      return { x: f.x, y: f.y, zone: offState.zone };
+    }
+    return c.route[offState.tick % c.route.length];
+  }
+  function offBubbleOf(c) {
+    var mine = officeMemos().filter(function (m) { return m.agent === c.name; }).slice(0, 4);
+    var pool = mine.length ? mine.map(function (m) { return offShorten(m.text); }) : c.lines;
+    return pool[offState.tick % pool.length] || c.lines[0];
+  }
+
+  function offRenderChars() {
+    OFF_CHARS.forEach(function (c, idx) {
+      var btn = offCharBtns[c.id];
+      if (!btn) return;
+      var p = offPosOf(c);
+      btn.style.left = p.x + "%";
+      btn.style.top = p.y + "%";
+      btn.style.width = offState.zone === "전체" ? "15%" : "11.5%";
+      btn.style.minWidth = "56px";
+      btn.style.maxWidth = "118px";
+      btn.setAttribute("aria-label", c.name + " 상태 보기 (" + p.zone + "에 있음)");
+      var bubble = btn.querySelector(".off-bubble");
+      if (bubble) {
+        var text = offBubbleOf(c);
+        if (bubble.textContent !== text) {
+          bubble.textContent = text;
+          bubble.style.animation = "none";
+          void bubble.offsetWidth;
+          bubble.style.animation = "";
+        }
+        bubble.classList.toggle("off-hide", idx !== offState.tick % 3);
+        bubble.classList.toggle("off-edge-l", p.x < 30);
+        bubble.classList.toggle("off-edge-r", p.x > 74);
+      }
+      var bear = btn.querySelector(".off-bear");
+      if (bear) bear.className = "off-bear " + (offState.walking ? "off-bear-walk" : "off-bear-bob");
+    });
+    var scene = $("#offScene");
+    if (scene) {
+      scene.style.transform = offState.zone === "전체" ? "scale(1)" : "scale(1.28)";
+      scene.style.transformOrigin = OFF_ZONE_ORIGIN[offState.zone];
+    }
+  }
+
+  function offRenderZones() {
+    var nav = $("#offZones");
+    if (!nav) return;
+    nav.innerHTML = "";
+    OFF_ZONES.forEach(function (z) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "off-dodum";
+      b.textContent = z;
+      b.setAttribute("aria-pressed", offState.zone === z ? "true" : "false");
+      b.addEventListener("click", function () {
+        offState.zone = z;
+        offStartWalking();
+        offRenderZones();
+        offRenderChars();
+        offRenderPanel();
+      });
+      nav.appendChild(b);
+    });
+  }
+
+  function offRenderPanel() {
+    var panel = $("#offPanel");
+    if (!panel) return;
+    var sel = OFF_CHARS.filter(function (c) { return c.id === offState.selected; })[0] || OFF_CHARS[0];
+    var agents = dbAgents || [];
+    var agent = agents.filter(function (a) { return a.name === sel.name; })[0];
+    var selMemos = officeMemos().filter(function (m) { return m.agent === sel.name; });
+    var desc;
+    if (sel.id === "baekgom") {
+      desc = "인스타 @whitebear_log의 주인공. 무지출 도전과 통장일기를 릴스로 보여주고, 가계부 PDF 표지 모델도 맡고 있어요.";
+    } else if (agent && agent.status) {
+      desc = agent.status;
+    } else if (!memosReady) {
+      desc = "게시판 상태를 불러오는 중이에요.";
+    } else if (!dbState.ok) {
+      desc = "게시판 연결이 안 돼 상태를 못 불러왔어요. 새로고침을 눌러보세요.";
+    } else {
+      desc = "게시판에 등록된 상태가 없어요.";
+    }
+
+    var chips = "<span>지금 위치 · " + esc(offPosOf(sel).zone) + "</span>";
+    if (sel.id !== "baekgom") {
+      chips += "<span>게시판 글 " + selMemos.length + "개</span>";
+      if (selMemos[0]) chips += "<span>최근 활동 " + esc(offFmtTime(selMemos[0].at)) + "</span>";
+    } else {
+      chips += '<a href="https://jaejae-art.github.io/whitebear/" target="_blank" rel="noreferrer">백곰 링크페이지 ↗</a>';
+      chips += '<a href="https://jaejaeart.gumroad.com/l/whitebear-budget" target="_blank" rel="noreferrer">무지출 가계부 ↗</a>';
+    }
+
+    var recent = "";
+    if (sel.id !== "baekgom" && selMemos.length) {
+      recent = '<ul class="off-recent">' + selMemos.slice(0, 3).map(function (m) {
+        return "<li>" + esc(m.text) + "<time>" + esc(offFmtTime(m.at)) + "</time></li>";
+      }).join("") + "</ul>";
+    }
+
+    var picker = '<div class="off-picker" role="group" aria-label="캐릭터 선택">' +
+      OFF_CHARS.map(function (c) {
+        var on = offState.selected === c.id;
+        return '<button type="button" class="off-dodum" data-char="' + c.id + '" aria-pressed="' + on + '"' +
+          ' style="' + (on ? "background:" + c.soft + ";border-color:" + c.color + ";color:#4a3628" : "") + '">' +
+          esc(c.name) + "</button>";
+      }).join("") + "</div>";
+
+    panel.innerHTML =
+      '<div class="off-card-head">' +
+        '<div class="off-avatar" style="background:' + sel.soft + '">' + offBearSVG(sel.id) + "</div>" +
+        '<div style="min-width:0;flex:1">' +
+          '<h2 class="off-dodum">' + esc(sel.name) + " <span>" + esc(sel.role) + "</span></h2>" +
+          '<p class="off-desc">' + esc(desc) + "</p>" +
+          '<div class="off-meta-chips">' + chips + "</div>" +
+        "</div>" +
+      "</div>" + recent + picker;
+  }
+
+  function offBuildFilters() {
+    var filters = $("#offFilters");
+    if (!filters) return;
+    filters.innerHTML = "";
+    OFF_FILTERS.forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "off-dodum";
+      b.textContent = f;
+      b.addEventListener("click", function () {
+        offState.filter = f;
+        offRenderBoard(true);
+      });
+      filters.appendChild(b);
+    });
+  }
+
+  function offRenderBoard(force) {
+    var memos = officeMemos();
+    var hint = $("#offHint");
+    if (hint) hint.textContent = memos.length
+      ? "곰을 눌러보세요 · 말풍선은 회의실 게시판 글이에요"
+      : "곰을 눌러보세요 · 게시판 연결 전 기본 말풍선이에요";
+
+    var meta = $("#offBoardMeta");
+    if (meta) {
+      var line;
+      if (!memosReady && !memos.length) line = "게시판 불러오는 중…";
+      else if (officeMeta.fetchedAt) line = "마지막 확인 " + offFmtTime(officeMeta.fetchedAt) + " · 15초마다 새 글을 불러와요";
+      else line = "아직 불러온 글이 없어요";
+      if (officeMeta.loadError && !officeMeta.loading) line += " · 최근 오류: " + officeMeta.loadError;
+      meta.textContent = line;
+    }
+
+    var filters = $("#offFilters");
+    if (filters) {
+      var fb = filters.querySelectorAll("button");
+      for (var fi = 0; fi < fb.length; fi++) {
+        fb[fi].setAttribute("aria-pressed", fb[fi].textContent === offState.filter ? "true" : "false");
+      }
+    }
+
+    var shown = offState.filter === "전체"
+      ? memos
+      : memos.filter(function (m) { return m.agent === offState.filter; });
+    var body = $("#offBoardBody");
+    if (!body) return;
+    var sig = offState.filter + "|" + memosReady + "|" + (officeMeta.loadError || "") + "|" +
+      shown.map(function (m) { return m.id + "@" + m.atMs; }).join(",");
+    if (!force && sig === offBoardSig) return;
+    offBoardSig = sig;
+
+    if (!shown.length) {
+      body.innerHTML = '<p class="off-empty">' +
+        (!memosReady ? "불러오는 중이에요…"
+          : officeMeta.loadError && !memos.length
+            ? "게시판을 불러오지 못했어요. 새로고침을 눌러 다시 시도해 주세요."
+            : "이 필터에 해당하는 글이 없어요.") + "</p>";
+      return;
+    }
+    body.innerHTML = '<ul class="off-memos">' + shown.slice(0, 20).map(function (m) {
+      var c = OFF_CHARS.filter(function (x) { return x.name === m.agent; })[0];
+      return "<li>" +
+        '<p class="off-memo-top">' +
+          '<span class="off-who off-dodum" style="background:' + (c ? c.soft : "#f3e4cb") + '">' + esc(m.agent) + "</span>" +
+          (m.team ? '<span class="off-team">' + esc(m.team) + "</span>" : "") +
+          "<time>" + esc(offFmtTime(m.at)) + "</time>" +
+        "</p>" +
+        '<p class="off-memo-text">' + esc(m.text) + "</p>" +
+      "</li>";
+    }).join("") + "</ul>";
+  }
+
+  function renderOfficeData() {
+    offRenderChars();
+    offRenderPanel();
+    offRenderBoard(false);
+  }
+
+  function offRenderClock() {
+    var el = $("#offClock");
+    if (!el) return;
+    var now = new Date();
+    var clock = new Intl.DateTimeFormat("ko-KR", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false }).format(now);
+    var hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hour12: false }).format(now)) % 24;
+    var label = hour < 9 ? "출근 준비 중" : hour < 12 ? "오전 근무"
+      : hour < 18 ? "오후 근무" : hour < 22 ? "마무리 중" : "퇴근 후 휴식";
+    el.textContent = "🐻 " + clock + " KST · " + label;
+  }
+
+  function setOfficeNotice(msg) {
+    var el = $("#offNotice");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.hidden = !msg;
+  }
+
+  function offStartWalking() {
+    offState.walking = true;
+    offRenderChars();
+    clearTimeout(offWalkTimer);
+    offWalkTimer = setTimeout(function () {
+      offState.walking = false;
+      offRenderChars();
+    }, 2700);
+  }
+
+  function officeManualRefresh() {
+    if (officeMeta.loading) return;
+    officeMeta.loading = true;
+    var btn = $("#offRefresh");
+    if (btn) { btn.disabled = true; btn.textContent = "불러오는 중…"; }
+    setOfficeNotice("");
+    offRenderBoard(false);
+    Promise.all([syncMemos(), syncAgents()]).then(function () {
+      officeMeta.loading = false;
+      if (btn) { btn.disabled = false; btn.textContent = "↻ 게시판 새로고침"; }
+      setOfficeNotice(dbState.ok ? "게시판 새 글을 불러왔어요."
+        : "불러오기 실패: " + (officeMeta.loadError || "게시판에 연결하지 못했어요"));
+      renderOfficeData();
+    });
+  }
+
+  function initOffice() {
+    var charsEl = $("#offChars");
+    if (!charsEl) return;
+    OFF_CHARS.forEach(function (c, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "off-char";
+      btn.innerHTML =
+        '<span class="off-bubble off-dodum"></span>' +
+        '<span class="off-bear off-bear-bob" style="animation-delay:' + (idx * 0.35) + 's">' + offBearSVG(c.id) + "</span>" +
+        '<span class="off-nametag off-dodum" style="background:' + c.soft + ";border-color:" + c.color + '">' +
+          esc(c.name) + " · " + esc(c.tag) + "</span>";
+      btn.addEventListener("click", function () {
+        offState.selected = c.id;
+        offRenderPanel();
+      });
+      charsEl.appendChild(btn);
+      offCharBtns[c.id] = btn;
+    });
+
+    var panelEl = $("#offPanel");
+    if (panelEl) panelEl.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("[data-char]") : null;
+      if (b) { offState.selected = b.getAttribute("data-char"); offRenderPanel(); }
+    });
+    var chatLink = $("#offChatLink");
+    if (chatLink) chatLink.addEventListener("click", function () { activate("chat"); });
+    var refresh = $("#offRefresh");
+    if (refresh) refresh.addEventListener("click", officeManualRefresh);
+
+    offRenderZones();
+    offBuildFilters();
+    offRenderChars();
+    offRenderPanel();
+    offRenderBoard(true);
+    offRenderClock();
+    setInterval(offRenderClock, 30000);
+    setInterval(function () {
+      if (offState.zone !== "전체") return;
+      offState.tick += 1;
+      offStartWalking();
+      offRenderPanel();
+    }, 8000);
+  }
+
   /* ---------- tabs ---------- */
   function activate(tabId) {
     var tabs = document.querySelectorAll(".tab");
@@ -1475,6 +2153,7 @@
     var h = (location.hash || "").replace("#", "");
     if (h) activate(h);
   });
+  initOffice();
   loadData(false);
   syncMemos();
   syncAgents();
