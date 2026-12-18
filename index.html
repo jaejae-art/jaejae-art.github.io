@@ -3473,7 +3473,7 @@
         btn.innerHTML =
           '<span class="char-bubble hide" aria-hidden="true"></span>' +
           '<span class="char-sprite sp-bob">' + bearSVG(c.id) + "</span>" +
-          '<span class="char-tag"><span class="tag-dot" aria-hidden="true"></span>' + esc(c.name) + " · " + esc(c.tag) + "</span>";
+          '<span class="char-tag"><span class="tag-dot" aria-hidden="true"></span>' + esc(c.name) + (c.id === "jihae" ? "" : " · " + esc(c.tag)) + "</span>";
         btn.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
         btn.addEventListener("click", function (e) {
           e.stopPropagation();
