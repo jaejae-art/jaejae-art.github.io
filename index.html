@@ -3029,17 +3029,38 @@
     if (zone === "전체") { fitAll(true); return; }
     setCam(bboxCam(OFFICE_META.zones[zone], false), true);
   }
+  function freeArea() {
+    var sz = stageSize(), ins = hudInsets();
+    var mobile = window.innerWidth <= 900;
+    var card = $("#charCard");
+    var sr = stageEl.getBoundingClientRect();
+    var rect = (card && !card.hidden) ? card.getBoundingClientRect() : null;
+    if (mobile) {
+      var bottom = rect ? Math.max(ins.top + 100, rect.top - sr.top - 8) : (sz.h - ins.bottom);
+      return { left: 8, right: sz.w - 8, top: ins.top + 6, bottom: bottom, cx: sz.w / 2, cy: (ins.top + 6 + bottom) / 2 };
+    }
+    var left = rect ? Math.max(10, rect.right - sr.left + 10) : ins.side;
+    var right = sz.w - ins.side;
+    var top = ins.top + 6;
+    var bot = sz.h - ins.bottom;
+    return { left: left, right: right, top: top, bottom: bot, cx: left + (right - left) / 2, cy: top + (bot - top) / 2 };
+  }
   function focusChar(id, zoom) {
     var c = OFFICE_META.chars[id];
     if (!c) return;
-    var p = isoPx(c.desk[0], c.desk[1]);
+    var rt = charRts[id];
+    var pos = (id !== "jihae" && rt) ? [rt.u, rt.v] : c.desk;
+    var p = isoPx(pos[0], pos[1]);
+    var fa = freeArea();
+    var fw = Math.max(120, fa.right - fa.left), fh = Math.max(120, fa.bottom - fa.top);
     if (zoom) {
-      setCam(bboxCam([p.x - 190, p.y - 230, p.x + 190, p.y + 46], false), true);
+      var s = Math.min(fw / 300, fh / 280);
+      s = Math.min(clampScale(s), cam.fit * 2.2);
+      setCam({ s: s, tx: fa.cx - p.x * s, ty: fa.cy - (p.y - 55) * s }, true);
     } else {
-      var sz = stageSize(), ins = hudInsets();
       var sx = cam.tx + p.x * cam.s, sy = cam.ty + p.y * cam.s;
-      if (sx < 90 || sx > sz.w - 90 || sy < ins.top + 70 || sy > sz.h - 90) {
-        setCam({ s: cam.s, tx: sz.w / 2 - p.x * cam.s, ty: (ins.top + (sz.h - ins.top - ins.bottom) / 2) - (p.y - 70) * cam.s }, true);
+      if (sx < fa.left + 46 || sx > fa.right - 46 || sy < fa.top + 78 || sy > fa.bottom - 16) {
+        setCam({ s: cam.s, tx: fa.cx - p.x * cam.s, ty: fa.cy - (p.y - 55) * cam.s }, true);
       }
     }
   }
