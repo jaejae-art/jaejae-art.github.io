@@ -2905,7 +2905,7 @@
     rt.phase = "walk";
     rt.destLabel = trip.dest;
     offRenderChars();
-    offRenderPanel();
+    if (offState.selected === c.id) offRenderPanel();
   }
   function arriveTrip(c, now) {
     var rt = charRts[c.id];
@@ -2918,7 +2918,7 @@
     rt.tripIdx = (rt.tripIdx + 1) % rt.trips.length;
     rt.flip = false;
     offRenderChars();
-    offRenderPanel();
+    if (offState.selected === c.id) offRenderPanel();
   }
   function stepChar(c, now) {
     var rt = charRts[c.id];
@@ -3302,7 +3302,7 @@
       actions = '<div class="cc-actions"><button type="button" class="cc-action" data-goto-chat="1">💬 게시판에 메모 남기기</button></div>';
     }
 
-    card.innerHTML =
+    var cardHtml =
       '<div class="cc-head">' +
         '<div class="cc-av" style="background:' + sel.soft + '">' + bearSVG(sel.id) + "</div>" +
         '<div class="cc-id">' +
@@ -3314,6 +3314,10 @@
       '<p class="cc-desc">' + esc(desc) + "</p>" +
       '<div class="cc-chips">' + chips + "</div>" +
       recent + actions;
+    if (card._lastHtml !== cardHtml) {
+      card._lastHtml = cardHtml;
+      card.innerHTML = cardHtml;
+    }
   }
 
   function selectChar(id, opts) {
