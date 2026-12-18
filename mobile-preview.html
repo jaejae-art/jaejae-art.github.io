@@ -14,14 +14,21 @@
 </head>
 <body>
 <div class="bar">📱 <b>모바일 390px</b> 미리보기 · https://jaejae-art.github.io/</div>
-<div class="phone"><iframe id="f" src="/?v=mobile390"></iframe></div>
+<div class="phone"><iframe id="f"></iframe></div>
 <script>
   var f = document.getElementById("f");
   var q = new URLSearchParams(location.search);
-  var y = Number(q.get("y") || 0);
   f.addEventListener("load", function () {
-    if (y > 0) f.contentWindow.scrollTo(0, y);
+    var w = f.contentWindow;
+    var sel = q.get("sel");
+    var y = Number(q.get("y") || 0);
+    if (sel) {
+      var el = w.document.querySelector(sel);
+      if (el) y = Math.round(el.getBoundingClientRect().top + w.scrollY) - Number(q.get("off") || 0);
+    }
+    if (y > 0) w.scrollTo(0, y);
   });
+  f.src = "/?v=mobile390&r=" + Date.now();
 </script>
 </body>
 </html>
