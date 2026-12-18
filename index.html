@@ -110,7 +110,7 @@
 
   /* ---------- HUD ---------- */
   .hud-top{
-    position:absolute;top:12px;left:14px;right:14px;z-index:40;display:flex;justify-content:space-between;
+    position:absolute;top:12px;left:14px;right:14px;z-index:55;display:flex;justify-content:space-between;
     align-items:flex-start;gap:10px;pointer-events:none;flex-wrap:wrap;
   }
   .hud-left,.hud-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:auto;min-width:0}
@@ -150,14 +150,14 @@
   .mini-btn .ico{display:inline-block;transition:transform .6s}
   .mini-btn.loading .ico{animation:spin .9s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
-  .hud-bl{position:absolute;left:14px;bottom:12px;z-index:40;pointer-events:none;max-width:calc(100% - 140px)}
+  .hud-bl{position:absolute;left:14px;bottom:12px;z-index:55;pointer-events:none;max-width:calc(100% - 140px)}
   .hint-bar{
     display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;background:rgba(74,54,40,.88);color:#ffe9c9;
     border-radius:999px;padding:6px 12px;font-family:var(--dodum);font-size:11.5px;box-shadow:0 4px 10px rgba(74,54,40,.22);
     line-height:1.5;
   }
   .hint-bar b{background:rgba(255,233,201,.16);border-radius:6px;padding:1px 6px;font-weight:400;color:#fff3dd;white-space:nowrap}
-  .hud-br{position:absolute;right:14px;bottom:12px;z-index:40;display:flex;gap:6px}
+  .hud-br{position:absolute;right:14px;bottom:12px;z-index:55;display:flex;gap:6px}
   .zoom-btn{
     appearance:none;width:36px;height:36px;border-radius:12px;border:1.5px solid #d9c5a4;background:#fffaf0;
     color:#5c4633;font-size:17px;line-height:1;cursor:pointer;box-shadow:0 3px 9px rgba(74,54,40,.15);
@@ -532,7 +532,7 @@
     .memo-note{display:none}
     .hud-top{top:8px;left:10px;right:10px}
     .hint-bar{font-size:10.5px;padding:5px 10px}
-    .charcard{bottom:46px;max-height:calc(100% - 120px);width:min(300px,calc(100% - 20px));left:10px;padding:10px 12px}
+    .charcard{bottom:46px;max-height:calc(100% - 158px);width:min(300px,calc(100% - 20px));left:10px;padding:10px 12px}
     .cc-av{width:50px;height:50px;flex-basis:50px;border-radius:14px}
     .cc-id h3{font-size:16px}
   }
