@@ -1788,7 +1788,7 @@
       rightArm + "</svg>";
   }
 
-  /* 공용 DB + 내 보관함을 합친 메모 (최신순 40개) */
+  /* 공용 DB + 내 보관함을 합친 메모 (최신순) */
   function officeMemos() {
     return allMemos().map(function (m) {
       var d = new Date(m.at), ms = isNaN(d.getTime()) ? 0 : d.getTime();
@@ -1797,8 +1797,7 @@
         text: String(m.text == null ? "" : m.text), at: m.at || "", atMs: ms
       };
     }).filter(function (m) { return m.text.trim(); })
-      .sort(function (a, b) { return b.atMs - a.atMs; })
-      .slice(0, 40);
+      .sort(function (a, b) { return b.atMs - a.atMs; });
   }
 
   function offPosOf(c) {
