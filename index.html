@@ -953,6 +953,7 @@
   var anchorKey = null;        // 지금 화면에 보이는 맨 위 메모의 키
   var chatEnterPending = false;// 탭을 열었는데 아직 점프할 차례
   var autoReadBlockedUntil = 0;// 앱이 스스로 스크롤한 직후에는 자동 읽음 금지
+  var userScrolled = false;    // 사용자가 직접 스크롤했는지
 
   function loadReadPos() {
     try {
@@ -1216,6 +1217,7 @@
   }
   function markReadAtBottom() {
     if (Date.now() < autoReadBlockedUntil) return;
+    if (!userScrolled) return;   // 화면이 저절로 움직인 것만으로는 읽음 처리하지 않음
     markAllRead();
   }
 
@@ -1223,6 +1225,11 @@
     var sc = $("#chatScroll");
     if (sc) {
       var ticking = false, bottomTimer = null;
+      var markUser = function () { userScrolled = true; };
+      sc.addEventListener("wheel", markUser, { passive: true });
+      sc.addEventListener("touchmove", markUser, { passive: true });
+      sc.addEventListener("pointerdown", markUser);
+      sc.addEventListener("keydown", markUser);
       sc.addEventListener("scroll", function () {
         if (ticking) return;
         ticking = true;
@@ -1237,7 +1244,7 @@
           }
           syncJumpBtn();
           clearTimeout(bottomTimer);
-          if (sc.scrollHeight - sc.scrollTop - sc.clientHeight < 12) {
+          if (userScrolled && sc.scrollHeight - sc.scrollTop - sc.clientHeight < 12) {
             bottomTimer = setTimeout(markReadAtBottom, 700);
           }
         });
