@@ -209,6 +209,53 @@
     border-radius:16px 4px 16px 16px;color:#584470
   }
 
+  /* ---------- chat: 읽음 위치 · 스크롤 ---------- */
+  .chat-head{justify-content:space-between}
+  .chat-id{flex:1;min-width:0}
+  .read-btn{
+    appearance:none;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;flex:0 0 auto;
+    padding:8px 12px;border-radius:999px;border:1px solid rgba(190,165,235,.65);
+    background:rgba(255,255,255,.85);color:#6d5a8b;transition:.15s
+  }
+  .read-btn:hover{background:#fff;border-color:#c9aef0;transform:translateY(-1px)}
+  .read-btn:active{transform:none}
+  .chat-scroll-wrap{position:relative;margin-top:8px}
+  .chat-scroll{
+    position:relative;max-height:min(62vh,560px);overflow-y:auto;overscroll-behavior:contain;
+    padding:2px 6px 4px 2px;border-radius:18px;scrollbar-width:thin;scrollbar-color:rgba(180,160,215,.5) transparent
+  }
+  .chat-scroll::-webkit-scrollbar{width:6px}
+  .chat-scroll::-webkit-scrollbar-thumb{background:rgba(180,160,215,.45);border-radius:999px}
+  .chat-scroll:focus-visible{outline:2px solid #c9aef0;outline-offset:3px}
+  .more-wrap{display:flex;justify-content:center;padding:6px 0 4px}
+  .more-wrap[hidden]{display:none}
+  .more-btn{
+    appearance:none;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+    padding:8px 15px;border-radius:999px;border:1px dashed rgba(190,165,235,.85);
+    background:rgba(255,255,255,.88);color:#7a5fae;transition:.15s
+  }
+  .more-btn:hover{background:#fff;border-style:solid;transform:translateY(-1px)}
+  .more-btn:active{transform:none}
+  .unread-line{display:flex;align-items:center;gap:10px;margin:16px 0 8px}
+  .unread-line:before,.unread-line:after{content:"";flex:1;height:1px;background:rgba(240,162,201,.55)}
+  .unread-line span{
+    font-size:11px;font-weight:800;color:#bf5a92;background:rgba(255,236,246,.95);
+    border:1px solid rgba(240,162,201,.7);border-radius:999px;padding:5px 12px;white-space:nowrap
+  }
+  .jump-btn{
+    position:absolute;right:10px;bottom:14px;display:inline-flex;align-items:center;gap:6px;z-index:2;
+    appearance:none;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#6d5a8b;
+    padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.95);
+    background:rgba(255,255,255,.94);box-shadow:0 14px 26px -18px rgba(120,90,170,.95);transition:.15s
+  }
+  .jump-btn[hidden]{display:none}
+  .jump-btn:hover{background:#fff;transform:translateY(-1px)}
+  .jump-btn .cnt{
+    min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 5px;
+    background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:10.5px;font-weight:800
+  }
+  .jump-btn .cnt[hidden]{display:none}
+
   .composer{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(180,160,215,.45)}
   .chips-q{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
   .qchip{
@@ -380,6 +427,9 @@
     .card{padding:18px 16px 16px}
     .msg .body{max-width:84%}
     .ceo-room{grid-template-columns:1fr}
+    .chat-scroll{max-height:min(56vh,440px);padding-right:4px}
+    .read-btn{font-size:11px;padding:7px 10px}
+    .jump-btn{right:6px;bottom:12px;font-size:11.5px;padding:8px 12px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -465,14 +515,24 @@
     <section class="glass card panel" id="panel-chat" role="tabpanel" aria-label="사내 채팅방">
       <div class="chat-head">
         <div class="hash" aria-hidden="true">#</div>
-        <div>
+        <div class="chat-id">
           <div class="n">지해-스튜디오</div>
           <div class="d">대표 지해 · 비서 재재 · 3개 팀 · <span id="dbState">공용 DB 확인 중…</span></div>
         </div>
+        <button class="read-btn" id="readBtn" type="button" aria-label="지금 화면에 보이는 데까지 읽음으로 표시">✓ 여기까지 읽음</button>
       </div>
 
       <div class="turn" id="turn"></div>
-      <div class="timeline" id="timeline" aria-live="polite"></div>
+
+      <div class="chat-scroll-wrap">
+        <div class="chat-scroll" id="chatScroll" tabindex="0" role="log" aria-label="대화 기록">
+          <div class="more-wrap" id="moreWrap" hidden>
+            <button class="more-btn" id="moreBtn" type="button" aria-expanded="false">📜 이전 대화 더보기</button>
+          </div>
+          <div class="timeline" id="timeline" aria-live="polite"></div>
+        </div>
+        <button class="jump-btn" id="jumpBtn" type="button" hidden>⬇️ 최신으로<span class="cnt" id="jumpCnt" hidden></span></button>
+      </div>
 
       <div class="composer">
         <div class="chips-q" id="quickChips">
@@ -566,6 +626,7 @@
   var remoteMemos = [];             // 공용 DB에서 읽어온 메모
   var dbAgents = [];                // 공용 DB의 agents
   var dbState = { ok: null };
+  var memosReady = false;           // 메모 동기화가 한 번이라도 끝났는지
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var esc = function (v) {
@@ -664,18 +725,20 @@
     if (hint) hint.textContent = DB_ON ? "자동 새로고침 15초 · 공용 DB" : "자동 새로고침 30초";
   }
   function syncMemos() {
-    if (!DB_ON) { setDbState(false); renderTimeline(); renderStats(); return Promise.resolve(); }
+    if (!DB_ON) { setDbState(false); memosReady = true; renderTimeline(); renderStats(); return Promise.resolve(); }
     return dbGet("memos")
       .then(function (val) {
         remoteMemos = dbMemos(val);
         saveCache(remoteMemos);
         setDbState(true);
+        memosReady = true;
         renderTimeline();
         renderStats();
       })
       .catch(function () {
         remoteMemos = loadCache();
         setDbState(false);
+        memosReady = true;
         renderTimeline();
         renderStats();
       });
@@ -729,7 +792,6 @@
     };
     memos.push(item);
     saveMemos();
-    renderTimeline();
     renderStats();
     if (DB_ON) {
       dbPost("memos", { agent: "지해", team: "대표", tone: "lilac", text: t, at: item.at, source: "web" })
@@ -743,8 +805,7 @@
         .catch(function () { setDbState(false); });
     }
     toast(DB_ON ? "공용 DB에 메모를 올렸어요 🌸" : "메모를 남겼어요 🌸 (이 브라우저에만 저장)");
-    var tl = $("#timeline");
-    if (tl) tl.scrollIntoView({ behavior: "smooth", block: "end" });
+    afterSend();
   }
 
   var toastTimer = null;
@@ -874,44 +935,289 @@
       }).join("") + "</ul>";
   }
 
-  function renderTimeline() {
-    var baseMsgs = (data && data.messages) || [];
-    var items = baseMsgs.map(function (m) {
-      return { at: new Date(m.at), agent: m.agent, team: m.team, tone: m.tone, text: m.text, me: false };
-    }).concat(allMemos().map(function (m) {
+  /* ============================================================
+     채팅방 읽음 위치·스크롤
+     - 시간순(오래된 글 위 → 최신 글 아래) 유지
+     - 기본은 최근 15개만, 안 읽은 글이 더 많으면 안 읽은 글 전체 + 직전 5개
+     - 마지막으로 읽은 메모 위치를 localStorage에 기억하고 자동 점프
+     - 15초 폴링으로 다시 그릴 때는 보고 있던 위치를 그대로 지킨다
+     ============================================================ */
+  var READ_KEY = "jihae-studio-chat-read-v1";
+  var SHOW_BASE = 15;          // 기본으로 먼저 더 보여 주는 최근 메모 수
+  var SHOW_BEFORE_UNREAD = 5;  // 안 읽은 글이 많을 때 구분선 위로 더 보여 주는 수
+  var chatExpanded = false;    // 이전 대화 펼침 상태
+  var chatSig = "";            // 마지막으로 그린 내용 서명(같으면 다시 그리지 않음)
+  var anchorKey = null;        // 지금 화면에 보이는 맨 위 메모의 키
+  var chatEnterPending = false;// 탭을 열었는데 아직 점프할 차례
+
+  function loadReadPos() {
+    try {
+      var o = JSON.parse(localStorage.getItem(READ_KEY) || "null");
+      return o && typeof o === "object" ? o : null;
+    } catch (e) { return null; }
+  }
+  function saveReadPos(key, atMs) {
+    if (!key) return;
+    try { localStorage.setItem(READ_KEY, JSON.stringify({ key: key, at: atMs || 0, savedAt: Date.now() })); } catch (e) {}
+  }
+  function memoKey(atMs, agent, text) {
+    return atMs + "|" + String(agent || "") + "|" + String(text || "").slice(0, 40);
+  }
+  function chatItems() {
+    var base = ((data && data.messages) || []).map(function (m) {
+      var d = new Date(m.at), ms = isNaN(d.getTime()) ? 0 : d.getTime();
       return {
-        at: new Date(m.at), agent: m.agent || "지해", team: m.team || "대표",
-        tone: m.tone || "lilac", text: m.text, me: m.me === true
+        at: d, atMs: ms, key: memoKey(ms, m.agent, m.text),
+        agent: m.agent, team: m.team, tone: m.tone, text: m.text, me: false
       };
-    })).sort(function (a, b) { return a.at - b.at; });
+    });
+    var mine = allMemos().map(function (m) {
+      var d = new Date(m.at), ms = isNaN(d.getTime()) ? 0 : d.getTime();
+      var agent = m.agent || "지해";
+      return {
+        at: d, atMs: ms, key: memoKey(ms, agent, m.text), agent: agent,
+        team: m.team || "대표", tone: m.tone || "lilac", text: m.text, me: m.me === true
+      };
+    });
+    return base.concat(mine).sort(function (a, b) { return a.atMs - b.atMs; });
+  }
+  /* 마지막으로 읽은 메모 다음에 은 첫 안 읽은 메모 위치 (-1 = 모두 읽었거나 처음 방문) */
+  function firstUnreadIndex(items, read) {
+    if (!read) return -1;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].key === read.key) return i + 1 < items.length ? i + 1 : -1;
+    }
+    for (var j = 0; j < items.length; j++) {
+      if (items[j].atMs > (read.at || 0)) return j;
+    }
+    return -1;
+  }
+  function findMsgEl(sc, key) {
+    if (!sc || !key) return null;
+    var ms = sc.querySelectorAll(".msg[data-key]");
+    for (var i = 0; i < ms.length; i++) {
+      if (ms[i].getAttribute("data-key") === key) return ms[i];
+    }
+    return null;
+  }
+  function scrollChatTo(top, behavior) {
+    var sc = $("#chatScroll");
+    if (!sc) return;
+    if (sc.scrollTo) sc.scrollTo({ top: Math.max(0, top), behavior: behavior || "auto" });
+    else sc.scrollTop = Math.max(0, top);
+  }
+  /* 다시 그리기 전후로 보고 있던 위치를 유지 (맨 아래에 있었으면 맨 아래 유지) */
+  function withScrollKept(fn) {
+    var sc = $("#chatScroll");
+    if (!sc) { fn(); return; }
+    var atBottom = sc.scrollHeight - sc.scrollTop - sc.clientHeight < 48;
+    var prevTop = sc.scrollTop, keepKey = null, keepDelta = 0;
+    if (!atBottom) {
+      var ms = sc.querySelectorAll(".msg[data-key]");
+      for (var i = 0; i < ms.length; i++) {
+        if (ms[i].offsetTop + ms[i].offsetHeight > prevTop) {
+          keepKey = ms[i].getAttribute("data-key");
+          keepDelta = ms[i].offsetTop - prevTop;
+          break;
+        }
+      }
+    }
+    fn();
+    if (atBottom) sc.scrollTop = sc.scrollHeight;
+    else if (keepKey) {
+      var el = findMsgEl(sc, keepKey);
+      sc.scrollTop = el ? el.offsetTop - keepDelta : prevTop;
+    } else sc.scrollTop = prevTop;
+    syncJumpBtn();
+  }
+  function syncJumpBtn() {
+    var sc = $("#chatScroll"), b = $("#jumpBtn");
+    if (!sc || !b) return;
+    b.hidden = !(sc.scrollHeight - sc.scrollTop - sc.clientHeight > 64);
+    var c = $("#jumpCnt");
+    if (!c) return;
+    var items = chatItems();
+    var from = firstUnreadIndex(items, loadReadPos());
+    var unread = from >= 0 ? items.length - from : 0;
+    if (unread > 0) { c.hidden = false; c.textContent = unread > 99 ? "99+" : String(unread); }
+    else { c.hidden = true; c.textContent = ""; }
+  }
+  function updateChatMeta(total, hidden, unread) {
+    var note = $("#memoNote");
+    if (note) {
+      var n = allMemos().length;
+      var base = !DB_ON
+        ? "메모 " + n + "개 · 이 브라우저(localStorage)에만 저장돼요"
+        : (dbState.ok
+            ? "메모 " + n + "개 · 공용 DB에 저장돼 다른 AI·기기와 함께 봐요 (15초마다 갱신)"
+            : "메모 " + n + "개 · DB 연결을 다시 시도하는 중이에요 (새 메모는 이 브라우저에 보관)");
+      note.textContent = base + (unread > 0 ? " · 안 읽은 글 " + unread + "개" : "");
+    }
+    var wrap = $("#moreWrap"), btn = $("#moreBtn");
+    if (wrap && btn) {
+      if (hidden > 0) {
+        wrap.hidden = false;
+        btn.textContent = "📜 이전 대화 " + hidden + "개 더보기";
+        btn.setAttribute("aria-expanded", "false");
+      } else if (chatExpanded && total > SHOW_BASE) {
+        wrap.hidden = false;
+        btn.textContent = "📜 이전 대화 접기";
+        btn.setAttribute("aria-expanded", "true");
+      } else {
+        wrap.hidden = true;
+      }
+    }
+  }
+
+  function renderTimeline(force) {
+    var items = chatItems();
+    var unreadFrom = firstUnreadIndex(items, loadReadPos());
+    var unread = unreadFrom >= 0 ? items.length - unreadFrom : 0;
+
+    var need = SHOW_BASE;
+    if (unread > need) need = unread + SHOW_BEFORE_UNREAD;
+    var start = chatExpanded ? 0 : Math.max(0, items.length - need);
+    /* 새 글이 쌓여도 지금 보고 있는 맨 위 글은 사라지지 않게 */
+    if (!chatExpanded && anchorKey) {
+      for (var s = 0; s < start; s++) {
+        if (items[s].key === anchorKey) { start = s; break; }
+      }
+    }
+    var hidden = start;
+
+    var sig = items.length + "|" + start + "|" + unreadFrom + "|" + (chatExpanded ? 1 : 0) + "|" + unread;
+    var tl = $("#timeline");
+    if (!force && sig === chatSig && tl && tl.firstChild) {
+      updateChatMeta(items.length, hidden, unread);
+      if (chatEnterPending && memosReady && data) { chatEnterPending = false; requestAnimationFrame(enterChat); }
+      return;
+    }
+    chatSig = sig;
 
     var html = "", lastDay = "";
-    items.forEach(function (it) {
+    for (var i = start; i < items.length; i++) {
+      var it = items[i];
       var k = dayKey(it.at);
       if (k !== lastDay) {
         html += '<div class="day"><span>' + esc(dayLabel(k)) + "</span></div>";
         lastDay = k;
       }
+      if (unreadFrom >= 0 && i === unreadFrom) {
+        html += '<div class="unread-line" data-unread="1"><span>🆕 여기부터 안 읽은 대화</span></div>';
+      }
       var initial = it.me ? "지" : String(it.agent || "재").slice(0, 1);
-      html += '<div class="msg' + (it.me ? " me" : "") + '">' +
+      html += '<div class="msg' + (it.me ? " me" : "") + '" data-key="' + esc(it.key) + '" data-at="' + it.atMs + '">' +
         '<div class="av t-' + esc(it.tone || "lilac") + '" aria-hidden="true">' + esc(initial) + "</div>" +
         '<div class="body">' +
           '<div class="who"><b>' + esc(it.agent) + "</b><span>" + esc(it.team) + "</span></div>" +
           '<div class="bubble">' + esc(it.text) + "</div>" +
           '<div class="at">' + esc(timeLabel(it.at)) + "</div>" +
         "</div></div>";
-    });
-    $("#timeline").innerHTML = html || '<p class="note">아직 기록이 없어요.</p>';
-    var note = $("#memoNote");
-    if (note) {
-      var n = allMemos().length;
-      note.textContent = !DB_ON
-        ? "메모 " + n + "개 · 이 브라우저(localStorage)에만 저장돼요"
-        : (dbState.ok
-            ? "메모 " + n + "개 · 공용 DB에 저장돼 다른 AI·기기와 함께 봐요 (15초마다 갱신)"
-            : "메모 " + n + "개 · DB 연결을 다시 시도하는 중이에요 (새 메모는 이 브라우저에 보관)");
+    }
+    if (tl) {
+      withScrollKept(function () {
+        tl.innerHTML = html || '<p class="note">아직 기록이 없어요.</p>';
+      });
+    }
+    updateChatMeta(items.length, hidden, unread);
+    if (chatEnterPending && memosReady && data) { chatEnterPending = false; requestAnimationFrame(enterChat); }
+  }
+
+  /* #chat 탭을 열 때: 안 읽은 곳(구분선)으로, 모두 읽었으면 맨 아래로 */
+  function enterChat() {
+    var panel = $("#panel-chat");
+    if (panel && !panel.classList.contains("is-active")) return;
+    if (!data) return;
+    var sc = $("#chatScroll");
+    var items = chatItems();
+    if (!sc || !items.length) return;
+    var read = loadReadPos();
+    if (!read) {
+      /* 처음 방문: 모두 읽은 것으로 기억하고 맨 아래(최신)에서 시작 */
+      var last = items[items.length - 1];
+      saveReadPos(last.key, last.atMs);
+      renderTimeline(true);
+      scrollChatTo(sc.scrollHeight, "auto");
+      toast("처음 오셨어요! 최신 대화부터 보여 드릴게요 🌸");
+      return;
+    }
+    var from = firstUnreadIndex(items, read);
+    var line = from >= 0 ? sc.querySelector('[data-unread="1"]') : null;
+    if (line) {
+      scrollChatTo(line.offsetTop - 14, "smooth");
+      syncJumpBtn();
+    } else {
+      scrollChatTo(sc.scrollHeight, "smooth");
     }
   }
+
+  /* ✓ 여기까지 읽음: 지금 화면에 보이는 마지막 메모까지 읽음으로 표시 */
+  function markReadHere() {
+    var sc = $("#chatScroll");
+    if (!sc) return;
+    var ms = sc.querySelectorAll(".msg[data-key]");
+    if (!ms.length) return;
+    var bottom = sc.scrollTop + sc.clientHeight - 12;
+    var target = null;
+    for (var i = 0; i < ms.length; i++) {
+      if (ms[i].offsetTop < bottom) target = ms[i];
+    }
+    if (!target) target = ms[ms.length - 1];
+    var key = target.getAttribute("data-key");
+    var atMs = +target.getAttribute("data-at");
+    saveReadPos(key, atMs);
+    var items = chatItems(), idx = -1;
+    for (var j = 0; j < items.length; j++) { if (items[j].key === key) idx = j; }
+    var rest = idx >= 0 ? items.length - (idx + 1) : 0;
+    renderTimeline(true);
+    toast(rest > 0 ? "여기까지 읽음 ✓ · 안 읽은 글 " + rest + "개가 아래에 있어요" : "여기까지 읽음으로 표시했어요 ✓");
+  }
+
+  /* 메모를 새로 올린 뒤: 그 메모까지 읽은 것으로 두고 맨 아래로 */
+  function afterSend() {
+    var items = chatItems();
+    if (items.length) {
+      var last = items[items.length - 1];
+      saveReadPos(last.key, last.atMs);
+    }
+    renderTimeline(true);
+    var sc = $("#chatScroll");
+    if (sc) scrollChatTo(sc.scrollHeight, "smooth");
+  }
+
+  (function wireChat() {
+    var sc = $("#chatScroll");
+    if (sc) {
+      var ticking = false;
+      sc.addEventListener("scroll", function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          var ms = sc.querySelectorAll(".msg[data-key]");
+          for (var i = 0; i < ms.length; i++) {
+            if (ms[i].offsetTop + ms[i].offsetHeight > sc.scrollTop + 8) {
+              anchorKey = ms[i].getAttribute("data-key");
+              break;
+            }
+          }
+          syncJumpBtn();
+        });
+      }, { passive: true });
+    }
+    var rb = $("#readBtn");
+    if (rb) rb.addEventListener("click", markReadHere);
+    var jb = $("#jumpBtn");
+    if (jb) jb.addEventListener("click", function () {
+      var sc2 = $("#chatScroll");
+      if (sc2) scrollChatTo(sc2.scrollHeight, "smooth");
+    });
+    var mb = $("#moreBtn");
+    if (mb) mb.addEventListener("click", function () {
+      chatExpanded = !chatExpanded;
+      renderTimeline(true);
+    });
+  })();
 
   function renderContent() {
     var c = data.content || {};
@@ -1063,6 +1369,13 @@
     if (history.replaceState) history.replaceState(null, "", "#" + tabId);
     var nav = document.querySelector(".tabs");
     if (nav && nav.getBoundingClientRect().top < 0) nav.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (tabId === "chat") {
+      chatEnterPending = true;
+      if (memosReady && data) {
+        chatEnterPending = false;
+        requestAnimationFrame(enterChat);
+      }
+    }
   }
 
   document.addEventListener("click", function (ev) {
