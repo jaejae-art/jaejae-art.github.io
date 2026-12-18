@@ -494,6 +494,57 @@
   .teams-foot b{color:#8a7460}
 
   /* ============================ RESPONSIVE ============================ */
+  @media (min-width:901px) and (max-height:740px){
+    .board{margin:8px 8px 8px 0;padding:22px 8px 8px}
+    .bhead{padding:8px 12px 2px;align-items:center}
+    .bkick{display:none}
+    .bhead h1{font-size:16px}
+    .bdate{font-size:11px;padding-bottom:0}
+    .b-summary{padding:2px 10px 5px;gap:4px}
+    .sum-card{padding:4px 8px 5px;border-radius:10px}
+    .sum-card .sk{font-size:9px}
+    .sum-card .sv{font-size:15px}
+    .sum-card .ss{display:none}
+    .sum-card.wide{padding:4px 8px;gap:6px}
+    .sum-card.wide .sv{font-size:12px}
+    .sum-ico{width:22px;height:22px;flex-basis:22px;font-size:13px;border-radius:7px}
+    .sum-pill{font-size:8.5px;padding:1px 6px}
+    .b-team{padding:0 10px 4px}
+    .b-row-head{margin-bottom:2px}
+    .b-row-head h2{font-size:10.5px}
+    .team-row{gap:4px}
+    .tmem{flex-direction:row;justify-content:center;gap:5px;padding:4px 4px;border-radius:10px}
+    .tmem .tav{width:25px;height:25px;flex:0 0 25px;border-radius:8px}
+    .tmem .tn{font-size:10px}
+    .tmem .tr{display:none}
+    .btabs{padding:2px 10px 5px;gap:4px}
+    .btab{padding:5px 9px;min-height:30px;font-size:11.5px}
+    .board-topline{padding:0 10px}
+    .read-btn{padding:4px 8px;font-size:10px}
+    .filters{padding:4px 10px 0;gap:4px}
+    .filters button{min-height:23px;padding:1px 9px;font-size:10px}
+    .turn{margin:4px 10px 0;padding:5px 8px}
+    .turn .tt{font-size:10px;margin-bottom:2px}
+    .turn li{font-size:10px;margin:1px 0}
+    .chat-scroll-wrap{margin:3px 4px 0 6px}
+    .chat-scroll{min-height:70px}
+    .composer{margin:3px 8px 0;padding:5px 0 1px}
+    .chips-q{margin-bottom:4px}
+    .qchip{font-size:10px;padding:4px 8px}
+    .row-in input{padding:8px 12px;font-size:12px}
+    .send{padding:7px 14px}
+    .memo-note{display:none}
+    .hud-top{top:8px;left:10px;right:10px}
+    .hint-bar{font-size:10.5px;padding:5px 10px}
+    .charcard{bottom:46px;max-height:calc(100% - 120px);width:min(300px,calc(100% - 20px));left:10px;padding:10px 12px}
+    .cc-av{width:50px;height:50px;flex-basis:50px;border-radius:14px}
+    .cc-id h3{font-size:16px}
+  }
+  @media (min-width:901px) and (max-height:540px){
+    .turn{display:none !important}
+    .chips-q{display:none}
+    .hint-bar span.extra{display:none}
+  }
   @media (max-width:1180px){
     .app{grid-template-columns:minmax(0,1fr) 366px}
   }
@@ -2802,8 +2853,8 @@
       }
       var tag = el.querySelector(".char-tag");
       if (tag) {
-        var zoneTxt = rt.phase === "walk" ? rt.destLabel + " 이동 중" : rt.spot;
-        el.setAttribute("aria-label", c.name + " 상태 보기 (" + zoneTxt + "에 있음)");
+        var zoneTxt = rt.phase === "walk" ? (rt.destLabel + "로 이동 중") : (rt.spot + "에 있음");
+        el.setAttribute("aria-label", c.name + " 상태 보기 (" + zoneTxt + ")");
       }
     });
   }
