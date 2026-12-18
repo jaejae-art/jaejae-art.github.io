@@ -71,7 +71,7 @@
   /* ---------- characters ---------- */
   #offChars{position:absolute;left:0;top:0;width:1200px;height:800px;pointer-events:none}
   .char{
-    position:absolute;left:0;top:0;width:104px;margin:0;padding:0;border:0;background:none;cursor:pointer;
+    position:absolute;left:0;top:0;width:94px;margin:0;padding:0;border:0;background:none;cursor:pointer;
     pointer-events:auto;transform:translate(0,0) translate(-50%,-100%);transform-origin:50% 100%;
     -webkit-tap-highlight-color:transparent;
   }
@@ -494,15 +494,17 @@
     .bkick{display:none}
     .bhead h1{font-size:16px}
     .bdate{font-size:11px;padding-bottom:0}
-    .b-summary{padding:2px 10px 5px;gap:4px}
-    .sum-card{padding:4px 8px 5px;border-radius:10px}
-    .sum-card .sk{font-size:9px}
-    .sum-card .sv{font-size:15px}
+    .b-summary{padding:2px 10px 5px;gap:4px;grid-template-columns:1fr 1fr 1.16fr}
+    .sum-card{padding:4px 7px 5px;border-radius:10px}
+    .sum-card .sk{font-size:8.5px}
+    .sum-card .sv{font-size:14px}
     .sum-card .ss{display:none}
-    .sum-card.wide{padding:4px 8px;gap:6px}
-    .sum-card.wide .sv{font-size:12px}
-    .sum-ico{width:22px;height:22px;flex-basis:22px;font-size:13px;border-radius:7px}
-    .sum-pill{font-size:8.5px;padding:1px 6px}
+    .sum-card.wide{grid-column:auto;flex-direction:column;align-items:stretch;gap:1px;padding:4px 7px 5px}
+    .sum-card.wide .sv{font-size:11px;white-space:normal;line-height:1.25;letter-spacing:-.03em}
+    .sum-ico{display:none}
+    .sum-wide-txt{display:block}
+    .sum-pill{display:none}
+    .jump-btn{bottom:4px;right:4px;padding:5px 9px;font-size:10px}
     .b-team{padding:0 10px 4px}
     .b-row-head{margin-bottom:2px}
     .b-row-head h2{font-size:10.5px}
@@ -2687,19 +2689,19 @@
   /* 걷는 길 (u, v) — 업무석 책상 → 회의실 문(10.55, 8.1) → 회의실 / 탕비실 */
   var OFF_ROUTES = {
     pposong: {
-      meet: [[3.5, 12.8], [5.9, 12.5], [6.5, 9.6], [10.6, 8.6], [10.55, 8.1], [10.3, 7.2], [8.0, 6.6], [4.6, 6.35]],
+      meet: [[3.5, 12.8], [5.9, 12.5], [6.5, 9.6], [10.6, 8.6], [10.55, 8.1], [10.3, 7.2], [7.6, 6.6], [4.0, 6.45]],
       pantry: [[3.5, 12.8], [5.9, 12.5], [5.9, 13.9], [10.4, 13.6], [13.1, 10.3], [14.7, 5.6], [16.1, 2.8]]
     },
     jaejae: {
-      meet: [[8.1, 13.2], [10.2, 13.1], [11.5, 10.0], [10.9, 8.7], [10.55, 8.1], [10.4, 6.8], [8.6, 6.35]],
+      meet: [[8.1, 13.2], [10.2, 13.1], [11.5, 10.0], [10.9, 8.7], [10.55, 8.1], [10.35, 6.8], [9.0, 6.45]],
       pantry: [[8.1, 13.2], [10.4, 13.5], [12.9, 10.3], [14.7, 5.6], [18.3, 2.8]]
     },
     baekgom: {
-      meet: [[3.7, 16.4], [6.8, 16.2], [8.8, 13.8], [10.4, 11.0], [10.9, 8.7], [10.55, 8.1], [10.0, 7.0], [8.0, 6.6], [6.5, 6.4]],
+      meet: [[3.7, 16.4], [6.8, 16.2], [8.8, 13.8], [10.4, 11.0], [10.9, 8.7], [10.55, 8.1], [10.0, 7.05], [8.0, 6.65], [6.5, 6.45]],
       pantry: [[3.7, 16.4], [6.8, 16.2], [9.8, 13.9], [13.1, 10.4], [14.8, 5.6], [19.4, 6.3]]
     }
   };
-  var CHAR_START_DELAY = { pposong: 2500, jaejae: 6500, baekgom: 10500 };
+  var CHAR_START_DELAY = { pposong: 1500, jaejae: 9500, baekgom: 18500 };
   var WALK_SPEED = 1.15; // grid units per second
 
   var isoPx = function (u, v) {
@@ -2806,7 +2808,7 @@
 
   function bubbleTextFor(c) {
     var rt = charRts[c.id];
-    if (rt && rt.phase === "walk") return rt.destLabel + " 가는 길~";
+    if (rt && rt.phase === "walk") return toGoing(rt.destLabel);
     if (rt && rt.spot === "회의실") {
       var meet = ["회의실에서 안건 정리 중!", "다음 계획 짜는 중이에요", "둘이 잠깐 회의 중이에요"];
       return meet[offState.tick % meet.length];
@@ -2847,7 +2849,7 @@
       }
       var tag = el.querySelector(".char-tag");
       if (tag) {
-        var zoneTxt = rt.phase === "walk" ? (rt.destLabel + "로 이동 중") : (rt.spot + "에 있음");
+        var zoneTxt = rt.phase === "walk" ? (toLabel(rt.destLabel) + " 이동 중") : (rt.spot + "에 있음");
         el.setAttribute("aria-label", c.name + " 상태 보기 (" + zoneTxt + ")");
       }
     });
@@ -2857,8 +2859,16 @@
     var el = charEls[id], rt = charRts[id];
     if (!el) return;
     var p = isoPx(rt.u, rt.v);
+    if (rt.lastX != null && Math.abs(p.x - rt.lastX) < 0.05 && Math.abs(p.y - rt.lastY) < 0.05) return;
+    rt.lastX = p.x; rt.lastY = p.y;
     el.style.transform = "translate(" + p.x.toFixed(1) + "px," + p.y.toFixed(1) + "px) translate(-50%,-100%)";
     el.style.zIndex = String(10 + Math.round(p.y / 10));
+  }
+  function toLabel(dest) {
+    return dest === "업무석" ? "업무석으로" : dest + "로";
+  }
+  function toGoing(dest) {
+    return dest === "업무석" ? "업무석으로 가는 길~" : dest + " 가는 길~";
   }
 
   /* ---------- walking engine ---------- */
@@ -3209,7 +3219,7 @@
     if (id === "jihae") return "대표 자리 (업무석)";
     var rt = charRts[id];
     if (!rt) return "업무석";
-    if (rt.phase === "walk") return rt.destLabel + "로 이동 중";
+    if (rt.phase === "walk") return toLabel(rt.destLabel) + " 이동 중";
     return rt.spot;
   }
   function offRenderPanel() {
