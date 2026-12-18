@@ -1256,6 +1256,19 @@
     if (mb) mb.addEventListener("click", function () {
       chatExpanded = !chatExpanded;
       renderTimeline(true, true);
+      if (!chatExpanded) {
+        /* 다시 접을 때는 안 읽은 곳(없으면 맨 아래)으로 돌아가게 */
+        var sc2 = $("#chatScroll");
+        if (!sc2) return;
+        var line = sc2.querySelector('[data-unread="1"]');
+        if (line) {
+          autoReadBlockedUntil = Date.now() + 2000;
+          scrollChatTo(line.offsetTop - 14, "smooth");
+        } else {
+          autoReadBlockedUntil = Date.now() + 2000;
+          scrollChatTo(sc2.scrollHeight, "smooth");
+        }
+      }
     });
   })();
 
