@@ -3070,7 +3070,7 @@
   /* 이동 중에도 말풍선이 다른 이름표·캐릭터를 가리지 않도록 가끔 다시 확인 */
   var bubbleGuardAt = 0;
   function bubbleGuard(now) {
-    if (now - bubbleGuardAt < 180) return;
+    if (now - bubbleGuardAt < 70) return;
     bubbleGuardAt = now;
     OFF_CHARS.forEach(function (c) {
       var el = charEls[c.id];
