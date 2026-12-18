@@ -18,7 +18,7 @@
 <script>
   var f = document.getElementById("f");
   var q = new URLSearchParams(location.search);
-  f.addEventListener("load", function () {
+  function apply() {
     var w = f.contentWindow;
     var sel = q.get("sel");
     var y = Number(q.get("y") || 0);
@@ -27,6 +27,10 @@
       if (el) y = Math.round(el.getBoundingClientRect().top + w.scrollY) - Number(q.get("off") || 0);
     }
     if (y > 0) w.scrollTo(0, y);
+  }
+  f.addEventListener("load", function () {
+    apply();
+    setTimeout(apply, 1200);
   });
   f.src = "/?v=mobile390&r=" + Date.now();
 </script>
