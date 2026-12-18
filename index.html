@@ -3034,13 +3034,13 @@
     if (el) el.classList.toggle("flip", c.id && charRts[c.id].flip);
   }
   /* 캐릭터끼리 부딪힐 때 화면 기준으로 살짝 비켜 서게 함 (도착 지점은 그대로) */
-  var CROWD_W = 96, CROWD_H = 112;
+  var CROWD_W = 104, CROWD_H = 116;
   function crowdResolve() {
     var pts = OFF_CHARS.map(function (c) {
       var rt = charRts[c.id], p = isoPx(rt.u, rt.v);
       return { id: c.id, x: p.x, y: p.y, dx: 0, dy: 0 };
     });
-    for (var pass = 0; pass < 4; pass++) {
+    for (var pass = 0; pass < 5; pass++) {
       for (var i = 0; i < pts.length; i++) {
         for (var j = i + 1; j < pts.length; j++) {
           var a = pts[i], b = pts[j];
@@ -3060,7 +3060,7 @@
     }
     OFF_CHARS.forEach(function (c, k) {
       var rt = charRts[c.id], p = pts[k];
-      var tx = Math.max(-110, Math.min(110, p.dx)), ty = Math.max(-100, Math.min(100, p.dy));
+      var tx = Math.max(-120, Math.min(120, p.dx)), ty = Math.max(-110, Math.min(110, p.dy));
       rt.nx = (rt.nx || 0) + (tx - (rt.nx || 0)) * 0.9;
       rt.ny = (rt.ny || 0) + (ty - (rt.ny || 0)) * 0.9;
       if (Math.abs(rt.nx) < 0.05) rt.nx = 0;
