@@ -1046,11 +1046,9 @@
         });
       }
       dbAgents = list;
-      renderOfficePanel();
+      offRenderPanel();
       if (data) renderAgents();
-    }).catch(function (e) {
-      try { window.__jihaeAgentErr = String((e && e.stack) || e); } catch (_) {}
-    });
+    }).catch(function () {});
   }
 
   /* ---------- memos ---------- */
