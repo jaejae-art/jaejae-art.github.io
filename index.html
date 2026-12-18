@@ -952,6 +952,7 @@
   var chatSig = "";            // 마지막으로 그린 내용 서명(같으면 다시 그리지 않음)
   var anchorKey = null;        // 지금 화면에 보이는 맨 위 메모의 키
   var chatEnterPending = false;// 탭을 열었는데 아직 점프할 차례
+  var autoReadBlockedUntil = 0;// 앱이 스스로 스크롤한 직후에는 자동 읽음 금지
 
   function loadReadPos() {
     try {
@@ -1140,18 +1141,30 @@
       var last = items[items.length - 1];
       saveReadPos(last.key, last.atMs);
       renderTimeline(true);
+      autoReadBlockedUntil = Date.now() + 2000;
       scrollChatTo(sc.scrollHeight, "auto");
       toast("처음 오셨어요! 최신 대화부터 보여 드릴게요 🌸");
       return;
     }
     var from = firstUnreadIndex(items, read);
-    var line = from >= 0 ? sc.querySelector('[data-unread="1"]') : null;
-    if (line) {
-      scrollChatTo(line.offsetTop - 14, "smooth");
-      syncJumpBtn();
-    } else {
-      scrollChatTo(sc.scrollHeight, "smooth");
+    renderTimeline(true);
+    if (from >= 0) {
+      var line = sc.querySelector('[data-unread="1"]');
+      if (!line) {
+        /* 구분선이 화면 밖이라도 그 위치의 메모를 찾아 이동 */
+        var ms = sc.querySelectorAll(".msg[data-key]");
+        var offset = items.length - ms.length;
+        if (offset >= 0) line = ms[from - offset] || null;
+      }
+      if (line) {
+        autoReadBlockedUntil = Date.now() + 2000;
+        scrollChatTo(line.offsetTop - 14, "smooth");
+        syncJumpBtn();
+        return;
+      }
     }
+    autoReadBlockedUntil = Date.now() + 2000;
+    scrollChatTo(sc.scrollHeight, "smooth");
   }
 
   /* ✓ 여기까지 읽음: 지금 화면에 보이는 마지막 메모까지 읽음으로 표시 */
@@ -1185,16 +1198,23 @@
     }
     renderTimeline(true);
     var sc = $("#chatScroll");
-    if (sc) scrollChatTo(sc.scrollHeight, "smooth");
+    if (sc) {
+      autoReadBlockedUntil = Date.now() + 2000;
+      scrollChatTo(sc.scrollHeight, "smooth");
+    }
   }
 
   /* 맨 아래(최신)에 도착하면 그 위치를 읽음으로 기억 (배지가 남지 않게) */
-  function markReadAtBottom() {
+  function markAllRead() {
     var items = chatItems();
     if (!items.length || firstUnreadIndex(items, loadReadPos()) < 0) return;
     var last = items[items.length - 1];
     saveReadPos(last.key, last.atMs);
     renderTimeline(true);
+  }
+  function markReadAtBottom() {
+    if (Date.now() < autoReadBlockedUntil) return;
+    markAllRead();
   }
 
   (function wireChat() {
@@ -1226,7 +1246,9 @@
     var jb = $("#jumpBtn");
     if (jb) jb.addEventListener("click", function () {
       var sc2 = $("#chatScroll");
-      if (sc2) scrollChatTo(sc2.scrollHeight, "smooth");
+      if (!sc2) return;
+      scrollChatTo(sc2.scrollHeight, "smooth");
+      setTimeout(markAllRead, 800);   // 최신으로 이동 = 최신까지 본 것으로
     });
     var mb = $("#moreBtn");
     if (mb) mb.addEventListener("click", function () {
