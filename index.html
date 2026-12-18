@@ -1185,10 +1185,19 @@
     if (sc) scrollChatTo(sc.scrollHeight, "smooth");
   }
 
+  /* 맨 아래(최신)에 도착하면 그 위치를 읽음으로 기억 (배지가 남지 않게) */
+  function markReadAtBottom() {
+    var items = chatItems();
+    if (!items.length || firstUnreadIndex(items, loadReadPos()) < 0) return;
+    var last = items[items.length - 1];
+    saveReadPos(last.key, last.atMs);
+    renderTimeline(true);
+  }
+
   (function wireChat() {
     var sc = $("#chatScroll");
     if (sc) {
-      var ticking = false;
+      var ticking = false, bottomTimer = null;
       sc.addEventListener("scroll", function () {
         if (ticking) return;
         ticking = true;
@@ -1202,6 +1211,10 @@
             }
           }
           syncJumpBtn();
+          clearTimeout(bottomTimer);
+          if (sc.scrollHeight - sc.scrollTop - sc.clientHeight < 12) {
+            bottomTimer = setTimeout(markReadAtBottom, 700);
+          }
         });
       }, { passive: true });
     }
