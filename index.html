@@ -2684,7 +2684,7 @@
     { id: "baekgom", name: "백곰", role: "백곰이의 통장일기 주인공", tag: "주인공", color: "#d95f7e", soft: "#fde3ea",
       lines: ["무지출 성공하면 스탬프 쾅!", "통장일기 쓰는 중…", "배달비 아끼면 가계부에 적어요", "릴스 촬영 준비 중이에요"] }
   ];
-  var OFF_JIHAE = { id: "jihae", name: "지해 대표", role: "대표", tag: "대표", color: "#b07a4f", soft: "#ffeccd",
+  var OFF_JIHAE = { id: "jihae", name: "지해 대표", role: "", tag: "대표", color: "#b07a4f", soft: "#ffeccd",
     lines: ["결정은 여기서! 새 지시는 게시판으로"] };
   var OFF_ZONES = ["전체", "업무석", "회의실", "탕비실"];
   var OFF_FILTERS = ["전체", "뽀송이", "재재", "지해"];
@@ -3306,7 +3306,7 @@
       '<div class="cc-head">' +
         '<div class="cc-av" style="background:' + sel.soft + '">' + bearSVG(sel.id) + "</div>" +
         '<div class="cc-id">' +
-          '<h3>' + esc(sel.name) + " <span>" + esc(sel.role) + "</span></h3>" +
+          '<h3>' + esc(sel.name) + (sel.role ? " <span>" + esc(sel.role) + "</span>" : "") + "</h3>" +
           '<p class="cc-zone">📍 ' + esc(charZoneLabel(sel.id)) + "</p>" +
         "</div>" +
         '<button type="button" class="cc-close" data-close-card="1" aria-label="캐릭터 카드 닫기">✕</button>' +
