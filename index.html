@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>지해 스튜디오 · JIHAE STUDIO</title>
-<meta name="description" content="지해의 1인 AI 오피스 — 지해 대표와 뽀송이·재재·백곰이 일하는 풀스크린 2D 오피스와 회의실 게시판, 수익 대시보드." />
+<meta name="description" content="지해의 1인 AI 오피스 — 지해 대표와 뽀송이·재재·뽀야가 일하는 풀스크린 2D 오피스와 회의실 게시판, 수익 대시보드." />
 <meta name="theme-color" content="#f4ecdc" />
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🐻‍❄️</text></svg>' />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1688,13 +1688,13 @@
       <section class="bpanel" id="panel-teams" role="tabpanel" aria-label="팀별 업무">
         <div class="teams-head">
           <h3>🏢 팀별 업무</h3>
-          <p class="sub">백곰이 콘텐츠팀 · 재무/적립금팀 · 생활/정리팀</p>
+          <p class="sub">뽀야 콘텐츠팀 · 재무/적립금팀 · 생활/정리팀</p>
         </div>
 
         <details class="team-sec" open>
           <summary>
             <span class="tse" aria-hidden="true">🐻‍❄️</span>
-            <span class="ts-txt"><b>백곰이 콘텐츠팀</b><small>릴스 · 4컷툰 · 브이로그를 만드는 방</small></span>
+            <span class="ts-txt"><b>뽀야 콘텐츠팀</b><small>릴스 · 4컷툰 · 브이로그를 만드는 방</small></span>
             <span class="ts-badge">🎬 제작 진행 중</span>
           </summary>
           <div class="team-body">
@@ -2163,7 +2163,7 @@
     { id: "jihae",   name: "지해 대표", role: "대표",   soft: "#ffeccd", color: "#b07a4f" },
     { id: "pposong", name: "뽀송이",    role: "제작",   soft: "#d9f2e7", color: "#2f8f76" },
     { id: "jaejae",  name: "재재",      role: "운영",   soft: "#e9e2fb", color: "#7a63c9" },
-    { id: "baekgom", name: "백곰",      role: "주인공", soft: "#fde3ea", color: "#d95f7e" }
+    { id: "baekgom", name: "뽀야",      role: "주인공", soft: "#fde3ea", color: "#d95f7e" }
   ];
 
   function renderTeamRow() {
@@ -2672,7 +2672,7 @@
 
   /* ============================================================
      지해 스튜디오 2D 아이소메트릭 오피스
-     - 지해 대표·뽀송이·재재·백곰이 업무석·회의실·탕비실을 오가며 일해요
+     - 지해 대표·뽀송이·재재·뽀야가 업무석·회의실·탕비실을 오가며 일해요
      - 드래그 팬 · 휠/핀치 줌 · 구역 카메라 이동
      - 말풍선·상태 카드·회의실 게시판은 공용 DB(/memos·/agents)와 연결
      ============================================================ */
@@ -2680,10 +2680,10 @@
     { id: "jihae", name: "지해 대표", role: "", tag: "대표", color: "#b07a4f", soft: "#ffeccd",
       lines: ["결정은 여기서! 새 지시는 게시판으로", "오늘 할 일 짚어보는 중이에요", "다음 계획 세우는 중…"] },
     { id: "pposong", name: "뽀송이", role: "콘텐츠 제작", tag: "제작", color: "#2f8f76", soft: "#d9f2e7",
-      lines: ["릴스 소재 만드는 중이에요", "뽀야 표정 다듬는 중…", "백곰 릴스 편집 중이에요"] },
+      lines: ["릴스 소재 만드는 중이에요", "뽀야 표정 다듬는 중…", "뽀야 릴스 편집 중이에요"] },
     { id: "jaejae", name: "재재", role: "홍보 · 운영", tag: "운영", color: "#7a63c9", soft: "#e9e2fb",
       lines: ["대시보드 현황 정리 중이에요", "업로드 일정 점검 중…", "수익 대시보드 업데이트할게요"] },
-    { id: "baekgom", name: "백곰", role: "백곰이의 통장일기 주인공", tag: "주인공", color: "#d95f7e", soft: "#fde3ea",
+    { id: "baekgom", name: "뽀야", role: "백곰이의 통장일기 주인공", tag: "주인공", color: "#d95f7e", soft: "#fde3ea",
       lines: ["무지출 성공하면 스탬프 쾅!", "통장일기 쓰는 중…", "배달비 아끼면 가계부에 적어요", "릴스 촬영 준비 중이에요"] }
   ];
   var OFF_ZONES = ["전체", "업무석", "회의실", "탕비실"];
@@ -3445,7 +3445,7 @@
     var actions = "";
     if (sel.id === "baekgom") {
       actions = '<div class="cc-actions">' +
-        '<a class="cc-action" href="https://jaejae-art.github.io/whitebear/" target="_blank" rel="noreferrer">백곰 링크페이지 ↗</a>' +
+        '<a class="cc-action" href="https://jaejae-art.github.io/whitebear/" target="_blank" rel="noreferrer">뽀야 링크페이지 ↗</a>' +
         '<a class="cc-action" href="https://jaejaeart.gumroad.com/l/whitebear-budget" target="_blank" rel="noreferrer">무지출 가계부 ↗</a>' +
       "</div>";
     } else if (sel.id === "jihae") {

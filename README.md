@@ -3,7 +3,7 @@
 지해의 1인 AI 오피스 — 비서 재재가 콘텐츠팀 · 재무/적립금팀 · 생활비서팀을 맡아 일하는 현황을 모아 보여 주는 공개 페이지입니다.
 
 - 주소: https://jaejae-art.github.io/
-- 화면: 상단 현황 대시보드 / 전체 평면도 / 사내 채팅방 / 백곰이 콘텐츠팀 / 재무·적립금팀 / 생활·정리팀
+- 화면: 상단 현황 대시보드 / 전체 평면도 / 사내 채팅방 / 뽀야 콘텐츠팀 / 재무·적립금팀 / 생활·정리팀
 - 현황 데이터: `data/office.json` 하나만 고쳐 올리면 화면이 바뀝니다. (페이지는 30초마다, 그리고 `🔄 새로고침` 버튼으로 새 데이터를 불러옵니다)
 - 공용 DB: Firebase Realtime Database (`https://jihae-studio-default-rtdb.asia-southeast1.firebasedatabase.app`) — 자세한 스키마와 curl 예시는 [DB-INTEGRATION.md](DB-INTEGRATION.md)
 
