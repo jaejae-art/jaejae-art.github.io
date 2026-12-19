@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>뽀야의 통장일기 · @whitebear_log</title>
-<meta name="description" content="직장인 뽀야의 월급·소비·생존 일기 🐻‍❄️ 뽀야의 통장일기 무지출 가계부 PDF 6쪽 · $3 · Gumroad 판매 중! 미리보기를 한눈에 만나 보세요.">
+<meta name="description" content="직장인 뽀야의 월급·소비·생존 일기 🐻‍❄️ 무료 폰 배경화면($0)부터 무지출 가계부 PDF($3), 굿노트 스티커팩 48종($3), 할인 번들($4.5)까지 Gumroad에서 만나 보세요.">
 <meta name="theme-color" content="#FFF9F0">
 <meta name="robots" content="index, follow">
 
 <!-- 공유 카드 -->
 <meta property="og:type" content="profile">
 <meta property="og:title" content="뽀야의 통장일기 · @whitebear_log">
-<meta property="og:description" content="직장인 뽀야의 월급·소비·생존 일기 🐻‍❄️ 무지출 가계부 PDF 6쪽 · $3 · Gumroad 판매 중">
+<meta property="og:description" content="직장인 뽀야의 월급·소비·생존 일기 🐻‍❄️ 무료 폰 배경화면($0) + 가계부 PDF·굿노트 스티커팩·할인 번들 Gumroad 판매 중">
 <meta property="og:url" content="https://jaejae-art.github.io/whitebear/">
 
 <meta property="og:image" content="https://jaejae-art.github.io/whitebear/pfp.png">
@@ -223,6 +223,9 @@
   .card.book .ic{background:var(--lavender);}
   .card.pick .ic{background:#DDF1E4;}
   .card.mail .ic{background:#FFE2E6;}
+  .card.gift .ic{background:#FFE1E8;}
+  .card.bundle .ic{background:#FFE3D6;}
+  .card.sticker .ic{background:var(--lavender);}
 
   .tx{flex:1 1 auto;min-width:0;}
 
@@ -274,6 +277,10 @@
   /* 준비 중 카드 살짝 톤 다운 */
   .card.soon{background:linear-gradient(180deg,#FFFDF9 0%, #FFFCF5 100%);}
 
+  /* 가격 칩 · 번들 카드 */
+  .chip.price{background:var(--lavender);border-color:rgba(92,83,120,.18);color:#5C5378;font-weight:700;}
+  .card.bundle{background:linear-gradient(180deg,#FFFDF9 0%, #FFF6E6 100%);border-color:rgba(231,190,224,.5);}
+
   /* ── 가계부 PDF 미리보기 카드 ── */
   .card.feature{
     flex-direction:column;
@@ -307,6 +314,7 @@
   .pill.open{background:#DDF1E4;color:#2E7358;border:1px solid rgba(46,115,88,.14);}
   .pill.soon{background:var(--butter);color:#8A6520;border:1px solid rgba(216,168,82,.35);}
   .pill.buy{background:var(--lavender);color:#5C5378;border:1px solid rgba(92,83,120,.18);font-weight:700;}
+  .pill.free{background:#FFE1E8;color:#C2415D;border:1px solid rgba(226,60,110,.22);font-weight:700;}
 
   .feature-visual{
     position:relative;
@@ -354,6 +362,16 @@
     font-weight:700;
     letter-spacing:-.1px;
   }
+
+  /* 🎁 무료 나눔 배경화면 카드 (최상단 강조) */
+  .card.gift.feature{
+    background:linear-gradient(180deg,#FFFDF9 0%, #FFF2F5 100%);
+    border:1.5px solid rgba(243,150,170,.55);
+    box-shadow:0 12px 28px rgba(226,110,140,.16), 0 2px 6px rgba(146,120,84,.06);
+  }
+  .card.gift .feature-visual{border-color:rgba(243,150,170,.35);}
+  .feature-cta.free-cta{background:#F2648A;color:#FFF9F0;box-shadow:0 8px 18px rgba(226,100,138,.25);}
+  .feature-cta.free-cta .arrow{color:#FFF9F0;}
 
   /* ── 가계부 PDF 미리보기 모달 ── */
   body.modal-open{overflow:hidden;}
@@ -684,17 +702,38 @@
 
   <nav class="links" aria-label="뽀야 링크">
 
-    <!-- 1. 인스타그램 -->
-    <a class="card ig" href="https://www.instagram.com/whitebear_log/" target="_blank" rel="noopener noreferrer">
-      <span class="ic" aria-hidden="true">📸</span>
-      <span class="tx">
-        <span class="title">인스타그램 @whitebear_log</span>
-        <span class="sub">이틀마다 올라오는 뽀야 릴스 · 4컷툰 보러 가기</span>
+    <!-- 1. 🎁 무료 나눔 · 뽀야 폰 배경화면 (최상단 강조) -->
+    <a class="card gift feature" href="https://jaejaeart.gumroad.com/l/ppoya-free-wallpaper" target="_blank" rel="noopener noreferrer">
+      <span class="feature-eyebrow">
+        <span class="pill free">🎁 무료 나눔</span>
+        <span class="pill buy">🛍️ Gumroad · $0</span>
       </span>
+      <span class="feature-visual">
+        <img src="assets/ppoya-wallpaper-cover.webp" alt="뽀야 폰 무료 배경화면 — 아이폰 잠금화면에 적용한 미리보기" width="1280" height="720" loading="lazy" decoding="async">
+        <span class="feature-count">1290×2796 고화질 PNG</span>
+      </span>
+      <span class="tx feature-tx">
+        <span class="title">뽀야 폰 배경화면 · 오늘도 무지출 화이팅!</span>
+        <span class="sub">팔로우 감사 무료 나눔! 아이폰 잠금화면 시계 영역까지 맞춘 고화질 뽀야 배경화면 1종</span>
+      </span>
+      <span class="feature-cta free-cta">
+        <span>무료로 받아 가기 · $0</span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </span>
+    </a>
+
+    <!-- 2. 🔥 할인 번들 -->
+    <a class="card bundle" href="https://jaejaeart.gumroad.com/l/ppoya-bundle" target="_blank" rel="noopener noreferrer">
+      <span class="ic" aria-hidden="true">🔥</span>
+      <span class="tx">
+        <span class="title">[할인 번들] 가계부 + 스티커팩 올인원 번들</span>
+        <span class="sub">따로 사면 $6 → 번들 $4.5 · 무지출 가계부 PDF 6쪽 + 굿노트 스티커팩 48종</span>
+      </span>
+      <span class="chip price">$4.5</span>
       <span class="arrow" aria-hidden="true">›</span>
     </a>
 
-    <!-- 2. 무지출 가계부 PDF 미리보기 — 탭하면 6쪽을 크게 넘겨 볼 수 있어요. Gumroad 판매가 열려서 아래 LINKS.budget 에 판매 URL이 들어가 있고, 모달 아래에 구매 버튼이 붙습니다 -->
+    <!-- 3. 무지출 가계부 PDF 미리보기 — 탭하면 6쪽을 크게 넘겨 볼 수 있어요. Gumroad 판매가 열려서 아래 LINKS.budget 에 판매 URL이 들어가 있고, 모달 아래에 구매 버튼이 붙습니다 -->
     <button type="button" class="card book feature" data-preview="budget" aria-haspopup="dialog" aria-controls="budgetModal">
       <span class="feature-eyebrow">
         <span class="pill open">📒 미리보기 6쪽 공개</span>
@@ -714,7 +753,28 @@
       </span>
     </button>
 
-    <!-- 3. 짠테크·절약 추천템 — 링크가 생기면 LINKS.picks 에 URL만 넣으면 바로 연결됩니다 -->
+    <!-- 4. 🎨 굿노트 스티커팩 48종 -->
+    <a class="card sticker" href="https://jaejaeart.gumroad.com/l/ppoya-stickers" target="_blank" rel="noopener noreferrer">
+      <span class="ic" aria-hidden="true">🎨</span>
+      <span class="tx">
+        <span class="title">뽀야 굿노트 스티커팩 48종</span>
+        <span class="sub">일상공감 24종 + 직장인·짠테크 24종 · 투명 PNG + A4 스티커시트 PDF 2장</span>
+      </span>
+      <span class="chip price">$3</span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <!-- 5. 인스타그램 -->
+    <a class="card ig" href="https://www.instagram.com/whitebear_log/" target="_blank" rel="noopener noreferrer">
+      <span class="ic" aria-hidden="true">📸</span>
+      <span class="tx">
+        <span class="title">인스타그램 @whitebear_log</span>
+        <span class="sub">이틀마다 올라오는 뽀야 릴스 · 4컷툰 보러 가기</span>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <!-- 6. 짠테크·절약 추천템 — 링크가 생기면 LINKS.picks 에 URL만 넣으면 바로 연결됩니다 -->
     <button type="button" class="card pick soon" data-open="picks">
       <span class="ic" aria-hidden="true">🛒</span>
       <span class="tx">
@@ -724,7 +784,7 @@
       <span class="chip">준비 중</span>
     </button>
 
-    <!-- 4. 협업 · 기타 문의 -->
+    <!-- 7. 협업 · 기타 문의 -->
     <button type="button" class="card mail" data-open="mail">
       <span class="ic" aria-hidden="true">💌</span>
       <span class="tx">
@@ -803,8 +863,11 @@
      비어 있으면 지금처럼 "안내 토스트"가 뜹니다.
      ────────────────────────────────────────────── */
   const LINKS = {
-    budget: "https://jaejaeart.gumroad.com/l/whitebear-budget",   // 가계부 PDF 판매 링크 (Gumroad · $3) — 비어 있으면 "Gumroad 출시 준비 중"으로 보여요
-    picks:  ""    // 예: "https://link.coupang.com/a/..."     (짠테크·절약 추천템)
+    free:     "https://jaejaeart.gumroad.com/l/ppoya-free-wallpaper", // 🎁 무료 폰 배경화면 (Gumroad · $0 무료 나눔)
+    bundle:   "https://jaejaeart.gumroad.com/l/ppoya-bundle",         // 🔥 가계부 + 스티커팩 올인원 번들 (Gumroad · $4.5)
+    budget:   "https://jaejaeart.gumroad.com/l/whitebear-budget",     // 📒 가계부 PDF 판매 링크 (Gumroad · $3) — 비어 있으면 "Gumroad 출시 준비 중"으로 보여요
+    stickers: "https://jaejaeart.gumroad.com/l/ppoya-stickers",       // 🎨 굿노트 스티커팩 48종 (Gumroad · $3)
+    picks:    ""    // 예: "https://link.coupang.com/a/..."     (짠테크·절약 추천템)
   };
 
   const MESSAGES = {
