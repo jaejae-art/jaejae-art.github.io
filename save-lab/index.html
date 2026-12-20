@@ -237,13 +237,13 @@
     display:flex;
     justify-content:center;
     flex-wrap:wrap;
-    gap:7px;
+    gap:5px;
     margin-top:14px;
   }
   .quick-nav a{
     display:inline-flex;
     align-items:center;
-    padding:7px 12px 8px;
+    padding:7px 9px 8px;
     border-radius:999px;
     background:#FFFDF9;
     border:1.5px solid var(--line-warm);
@@ -599,15 +599,24 @@
     gap:8px;
     margin-top:13px;
   }
-  .say img{
+  .say-av{
     flex:0 0 auto;
     width:40px;
     height:40px;
+    display:block;
+    overflow:hidden;
     border-radius:50%;
-    object-fit:cover;
     background:#FFF7E6;
     border:2px solid #FFFDF9;
     box-shadow:0 4px 10px rgba(146,120,84,.2);
+  }
+  .say-av img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transform:scale(1.5);
+    transform-origin:50% 48%;
   }
   .say p{
     margin:0;
@@ -1171,7 +1180,7 @@
         </div>
 
         <div class="say">
-          <img src="../whitebear/pfp.png" alt="뽀야" width="40" height="40" loading="lazy" decoding="async">
+          <span class="say-av"><img src="../whitebear/pfp.png" alt="뽀야" width="40" height="40" loading="lazy" decoding="async"></span>
           <p id="habitSay">금액을 입력하면 뽀야가 1년 동안 얼마가 모이는지 계산해 줄게요! 🐻‍❄️</p>
         </div>
 
@@ -1245,7 +1254,7 @@
         </div>
 
         <div class="say">
-          <img src="../whitebear/pfp.png" alt="뽀야" width="40" height="40" loading="lazy" decoding="async">
+          <span class="say-av"><img src="../whitebear/pfp.png" alt="뽀야" width="40" height="40" loading="lazy" decoding="async"></span>
           <p id="zeroSay">슬라이더를 움직이면 뽀야가 바로 계산해 줄게요! 🐻‍❄️</p>
         </div>
 
@@ -1263,7 +1272,7 @@
     <div class="sec-head">
       <span class="eyebrow">CURATION</span>
       <h2 id="curationTitle">🛍️ 뽀야의 알뜰살뜰 짠테크 큐레이션</h2>
-      <p class="sec-sub">뽀야 릴스 속 절약 습관(텀블러 300원 할인 · 냉장고 파먹기 · 무지출 가계부)과<br>맞닿은 알뜰템만 모았어요. 뽀야 굿즈는 바로 연결되고, 외부 절약템은 지금은 검색 링크로 연결돼요.</p>
+      <p class="sec-sub">뽀야 릴스 속 절약 습관(텀블러 300원 할인 · 냉장고 파먹기 · 무지출 가계부)과 맞닿은 알뜰템만 모았어요. 뽀야 굿즈는 바로 연결되고, 외부 절약템은 지금은 검색 링크로 연결돼요.</p>
     </div>
 
     <div class="cur-grid" id="curationGrid"></div>

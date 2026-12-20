@@ -811,15 +811,16 @@
       <span class="arrow" aria-hidden="true">›</span>
     </a>
 
-    <!-- 9. 짠테크·절약 추천템 — 링크가 생기면 LINKS.picks 에 URL만 넣으면 바로 연결됩니다 -->
-    <button type="button" class="card pick soon" data-open="picks">
-      <span class="ic" aria-hidden="true">🛒</span>
+    <!-- 9. 🧮 짠테크 절약 계산기 & 알뜰 큐레이션 (/save-lab/) -->
+    <a class="card pick" href="../save-lab/">
+      <span class="ic" aria-hidden="true">🧮</span>
       <span class="tx">
-        <span class="title">뽀야 짠테크·절약 추천템</span>
-        <span class="sub">써 보고 남는 것만 모은 리스트</span>
+        <span class="title">뽀야 짠테크 절약 계산기 &amp; 추천템</span>
+        <span class="sub">습관 지출·무지출 계산기 + 뽀야가 고른 알뜰살뜰 큐레이션</span>
       </span>
-      <span class="chip">준비 중</span>
-    </button>
+      <span class="chip price">무료</span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
 
     <!-- 10. 협업 · 기타 문의 -->
     <button type="button" class="card mail" data-open="mail">
@@ -906,11 +907,10 @@
     stickers: "https://jaejaeart.gumroad.com/l/ppoya-stickers",       // 🎨 굿노트 스티커팩 48종 (Gumroad · $3)
     planner:  "https://jaejaeart.gumroad.com/l/ppoya-2027-planner",    // 📒 2027 뽀야 새해 플래너 PDF 한글판+영문판 (Gumroad · $4)
     fortune:  "https://jaejaeart.gumroad.com/l/ppoya-2027-fortune",    // 🔮 2027 뽀야 재물운·소비운 가이드북 PDF (Gumroad · $4)
-    picks:    ""    // 예: "https://link.coupang.com/a/..."     (짠테크·절약 추천템)
+    // 짠테크 절약 계산기·추천템 카드는 /save-lab/ 링크로 바로 연결돼요 (2026-12-20)
   };
 
   const MESSAGES = {
-    picks:  { em: "🛒",  text: "추천템 리스트 정리 중이에요!" },
     mail:   { em: "💌",  text: "협업·기타 문의는 인스타 DM @whitebear_log 로 보내 주세요!" }
   };
 
