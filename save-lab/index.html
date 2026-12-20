@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뽀야의 짠테크 절약 계산기 &amp; 알뜰 큐레이션 🐻‍❄️ | 뽀야의 통장일기</title>
+<meta name="description" content="커피 한 잔, 배달팁 3,000원이 1년이면 얼마가 될까? 습관 지출 계산기와 무지출 일수·비상금 시뮬레이터로 바로 계산하고, 뽀야가 고른 알뜰살뜰 짠테크 큐레이션까지 확인해 보세요. 입력한 금액은 서버로 전송되지 않아요.">
+<meta name="theme-color" content="#FFF9F0">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://jaejae-art.github.io/save-lab/">
+
+<!-- 공유 카드 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="뽀야의 통장일기">
+<meta property="og:title" content="뽀야의 짠테크 절약 계산기 &amp; 알뜰 큐레이션 🐻‍❄️">
+<meta property="og:description" content="하루 커피 4,500원이 1년이면 1,642,500원? 뽀야랑 3초 만에 계산하고 알뜰템도 구경해요!">
+<meta property="og:url" content="https://jaejae-art.github.io/save-lab/">
+<meta property="og:image" content="https://jaejae-art.github.io/whitebear/pfp.png">
+<meta property="og:image:alt" content="동전을 쥐고 웃는 하얀 곰 뽀야">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="뽀야의 짠테크 절약 계산기 &amp; 알뜰 큐레이션 🐻‍❄️">
+<meta name="twitter:description" content="하루 커피 4,500원이 1년이면 1,642,500원? 뽀야랑 3초 만에 계산하고 알뜰템도 구경해요!">
+<meta name="twitter:image" content="https://jaejae-art.github.io/whitebear/pfp.png">
+
+<link rel="icon" type="image/png" href="../whitebear/pfp.png">
+<link rel="apple-touch-icon" href="../whitebear/pfp.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --cream:#FFF9F0;
+    --card:#FFFDF9;
+    --brown:#5B4030;
+    --brown-deep:#4A3427;
+    --pink:#F7B8C4;
+    --pink-deep:#E2859B;
+    --pink-d:#B85D74;
+    --pink-l:#FDE4E9;
+    --pink-m:#FACDD6;
+    --butter:#FFF1C9;
+    --butter-deep:#E0A73C;
+    --butter-l:#FFF8E2;
+    --lilac:#EAE4FA;
+    --lilac-deep:#CFC4EE;
+    --lilac-d:#8B79B8;
+    --mint:#A6D6C5;
+    --mint-l:#E5F5ED;
+    --mint-deep:#5C9E8A;
+    --ink:#3A3330;
+    --ink-soft:#7A6F68;
+    --line:rgba(58,51,48,.08);
+    --line-warm:#F1E3D2;
+    --shadow:0 10px 24px rgba(146,120,84,.10), 0 2px 6px rgba(146,120,84,.06);
+    --shadow-strong:0 14px 30px rgba(146,120,84,.13), 0 3px 8px rgba(146,120,84,.07);
+    --radius:26px;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+  html,body{margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    min-height:100dvh;
+    font-family:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    background-image:
+      radial-gradient(560px 420px at 10% -6%, #FFF0D2 0%, rgba(255,240,210,0) 62%),
+      radial-gradient(540px 480px at 98% 8%, #FDE0E7 0%, rgba(253,224,231,0) 58%),
+      radial-gradient(620px 520px at 46% 108%, #EFE9FB 0%, rgba(239,233,251,0) 60%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    line-height:1.55;
+    word-break:keep-all;
+    overflow-x:hidden;
+  }
+
+  /* 배경 점선 패턴 */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:radial-gradient(rgba(58,51,48,.055) 1px, transparent 1px);
+    background-size:22px 22px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0) 72%);
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0) 72%);
+    z-index:0;
+  }
+
+  a:focus-visible, button:focus-visible{outline:3px solid #B9A6EA;outline-offset:2px;}
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:960px;
+    margin:0 auto;
+    padding:22px 18px calc(36px + env(safe-area-inset-bottom));
+    padding-top:calc(22px + env(safe-area-inset-top));
+  }
+
+  /* ── 히어로 ── */
+  .hero{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding:4px 0 2px;
+  }
+
+  .avatar{
+    position:relative;
+    width:104px;
+    height:104px;
+    flex:0 0 auto;
+    margin-top:10px;
+  }
+
+  .avatar::before{
+    content:"";
+    position:absolute;
+    inset:-8px;
+    border-radius:50%;
+    background:linear-gradient(140deg, var(--butter) 0%, #FFF7E4 45%, var(--pink-l) 100%);
+    box-shadow:0 12px 26px rgba(146,120,84,.16);
+  }
+
+  .avatar img{
+    position:absolute;
+    inset:0;
+    width:104px;
+    height:104px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #FFFDF9;
+    background:#FFFDF9;
+    display:block;
+    z-index:1;
+  }
+
+  .orbit{
+    position:absolute;
+    z-index:2;
+    width:30px;
+    height:30px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#FFFDF9;
+    border:1.5px solid var(--line-warm);
+    box-shadow:0 4px 10px rgba(146,120,84,.15);
+    font-size:15px;
+    line-height:1;
+    animation:floaty 5.5s ease-in-out infinite;
+  }
+  .orb1{left:-28px;top:2px;}
+  .orb2{right:-26px;top:-6px;animation-delay:-1.8s;}
+  .orb3{right:-16px;bottom:-4px;animation-delay:-3.4s;}
+
+  @keyframes floaty{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-5px);}
+  }
+
+  .badge{
+    margin-top:20px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 13px 6px;
+    border-radius:999px;
+    background:rgba(255,255,255,.82);
+    border:1.5px solid var(--pink-m);
+    color:var(--pink-d);
+    font-size:12.5px;
+    letter-spacing:.1px;
+    box-shadow:0 2px 8px rgba(226,133,155,.14);
+  }
+  .badge .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:#7ED0A8;
+    box-shadow:0 0 0 3px rgba(126,208,168,.22);
+  }
+
+  h1{
+    font-family:"Jua","Gowun Dodum","Apple SD Gothic Neo",system-ui,sans-serif;
+    font-size:31px;
+    line-height:1.24;
+    font-weight:400;
+    margin:13px 0 0;
+    letter-spacing:-.4px;
+    color:var(--brown-deep);
+    text-shadow:0 2px 0 rgba(255,255,255,.7);
+  }
+  h1 .sub-line{
+    display:block;
+    margin-top:2px;
+    font-size:21px;
+    color:var(--pink-d);
+    letter-spacing:-.2px;
+  }
+
+  .bio{
+    margin:10px 0 0;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.65;
+  }
+
+  .hero-chips{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:12px;
+  }
+  .hero-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:5px 10px 6px;
+    border-radius:999px;
+    background:rgba(255,255,255,.8);
+    border:1px solid var(--line-warm);
+    font-size:10.8px;
+    color:#7A6F68;
+    line-height:1.3;
+  }
+
+  .quick-nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:14px;
+  }
+  .quick-nav a{
+    display:inline-flex;
+    align-items:center;
+    padding:7px 12px 8px;
+    border-radius:999px;
+    background:#FFFDF9;
+    border:1.5px solid var(--line-warm);
+    box-shadow:0 3px 8px rgba(146,120,84,.07);
+    font-size:12px;
+    font-weight:700;
+    color:var(--brown-deep);
+    text-decoration:none;
+    transition:transform .12s ease, border-color .12s ease, background .12s ease;
+  }
+  .quick-nav a:hover{border-color:var(--pink-deep);background:#FFF8F6;}
+  .quick-nav a:active{transform:translateY(1px);}
+
+  /* ── 공통 패널 ── */
+  .panel{
+    position:relative;
+    margin-top:22px;
+    padding:19px 15px 17px;
+    border-radius:28px;
+    background:var(--card);
+    border:1.5px solid var(--line-warm);
+    box-shadow:var(--shadow-strong);
+    scroll-margin-top:14px;
+  }
+
+  .panel-head{padding:0 2px;}
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:4px 10px 5px;
+    border-radius:999px;
+    background:var(--pink-l);
+    color:var(--pink-d);
+    font-family:"Jua","Gowun Dodum",system-ui,sans-serif;
+    font-size:11px;
+    letter-spacing:1.2px;
+    line-height:1.2;
+  }
+
+  .panel h2{
+    font-family:"Jua","Gowun Dodum","Apple SD Gothic Neo",system-ui,sans-serif;
+    font-weight:400;
+    font-size:22px;
+    line-height:1.3;
+    letter-spacing:-.2px;
+    color:var(--brown-deep);
+    margin:9px 0 0;
+  }
+
+  .panel-sub{
+    margin:6px 0 0;
+    font-size:12.5px;
+    line-height:1.6;
+    color:var(--ink-soft);
+  }
+
+  .calc-body{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:0;
+    margin-top:15px;
+  }
+
+  .field-label{
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:5px;
+    margin:0 0 6px;
+    font-size:12.5px;
+    font-weight:700;
+    color:#6A5645;
+    line-height:1.35;
+  }
+  .field-label small{
+    font-weight:400;
+    font-size:10.8px;
+    color:#A0968D;
+  }
+
+  /* ── 프리셋 버튼 ── */
+  .preset-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:6px;
+  }
+
+  .preset-btn{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1px;
+    padding:8px 3px 7px;
+    border-radius:14px;
+    border:1.5px solid var(--line-warm);
+    background:#FFFDF9;
+    color:var(--ink);
+    font:inherit;
+    cursor:pointer;
+    transition:border-color .12s ease, background .12s ease, transform .12s ease, box-shadow .12s ease;
+  }
+  .preset-btn .pe{font-size:18px;line-height:1.2;}
+  .preset-btn .pl{font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap;}
+  .preset-btn .pa{font-size:10.5px;color:var(--ink-soft);line-height:1.3;}
+  .preset-btn:hover{border-color:var(--pink-m);}
+  .preset-btn.on{
+    border-color:var(--pink-deep);
+    background:var(--pink-l);
+    transform:translateY(-1px);
+    box-shadow:0 4px 10px rgba(226,133,155,.18);
+  }
+  .preset-btn.on .pa{color:var(--pink-d);font-weight:700;}
+
+  /* ── 입력 ── */
+  .field-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    margin-top:12px;
+  }
+
+  .field input, .amount-box input, .value-field input{
+    width:100%;
+    height:46px;
+    padding:0 12px;
+    border-radius:14px;
+    border:1.5px solid var(--line-warm);
+    background:#FFFDF9;
+    color:var(--ink);
+    font:inherit;
+    font-size:15px;
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .field input:focus, .amount-box input:focus, .value-field input:focus{
+    border-color:var(--pink-deep);
+    box-shadow:0 0 0 3px rgba(226,133,155,.16);
+  }
+
+  .amount-box{position:relative;}
+  .amount-box input{
+    padding-right:27px;
+    text-align:right;
+    font-family:"Jua","Gowun Dodum",system-ui,sans-serif;
+    font-size:18px;
+    letter-spacing:.2px;
+    color:var(--brown-deep);
+  }
+  .amount-box .unit{
+    position:absolute;
+    right:11px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:12px;
+    color:var(--ink-soft);
+    pointer-events:none;
+  }
+
+  /* ── 빈도 세그먼트 ── */
+  .freq-block{margin-top:13px;}
+
+  .seg{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:4px;
+    padding:4px;
+    border-radius:16px;
+    background:#FFF4E8;
+    border:1px solid var(--line-warm);
+  }
+  .seg-btn{
+    padding:9px 2px;
+    border:0;
+    border-radius:12px;
+    background:transparent;
+    color:var(--ink-soft);
+    font:inherit;
+    font-size:12.5px;
+    line-height:1.2;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .seg-btn.on{
+    background:#FFFDF9;
+    color:var(--pink-d);
+    font-weight:700;
+    box-shadow:0 2px 6px rgba(146,120,84,.14);
+  }
+
+  .hint{
+    margin:9px 0 0;
+    font-size:11px;
+    color:#A0968D;
+    line-height:1.55;
+  }
+
+  /* ── 결과 카드 ── */
+  .result-card{
+    position:relative;
+    margin-top:15px;
+    padding:14px 12px 12px;
+    border-radius:24px;
+    background:linear-gradient(170deg, #FFFDF9 0%, #FFF6F1 55%, #FFF3E2 100%);
+    border:1.5px solid #FADDE3;
+    box-shadow:0 12px 26px rgba(190,130,140,.15), 0 2px 6px rgba(146,120,84,.06);
+    overflow:hidden;
+  }
+  .result-card::before{
+    content:"";
+    position:absolute;
+    width:170px;height:170px;
+    right:-64px;top:-64px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,241,201,.9) 0%, rgba(255,241,201,0) 70%);
+    pointer-events:none;
+  }
+  .result-card > *{position:relative;}
+
+  .result-kicker{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin:0 2px 9px;
+    font-size:11.5px;
+    font-weight:700;
+    color:#8A7B69;
+    letter-spacing:.1px;
+  }
+  .result-kicker .stamp-sum{
+    font-weight:400;
+    font-size:10.5px;
+    color:#A0968D;
+    text-align:right;
+    line-height:1.4;
+  }
+
+  .sum-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:2px 8px;
+    padding:9px 12px;
+    border-radius:15px;
+    background:rgba(255,255,255,.82);
+    border:1px solid var(--line-warm);
+  }
+  .sum-row + .sum-row{margin-top:6px;}
+  .sum-row .s-label{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    flex-wrap:wrap;
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--ink-soft);
+    line-height:1.35;
+  }
+  .sum-row .s-sub{
+    margin-top:2px;
+    font-size:10.5px;
+    color:#A0968D;
+    line-height:1.4;
+  }
+  .sum-row .s-val{
+    font-family:"Jua","Gowun Dodum","Apple SD Gothic Neo",system-ui,sans-serif;
+    font-size:19px;
+    line-height:1.2;
+    letter-spacing:.1px;
+    color:var(--brown-deep);
+    text-align:right;
+  }
+  .sum-row.main{
+    padding:11px 13px;
+    background:linear-gradient(135deg, #FDE4E9 0%, #FFF3D6 100%);
+    border:1.5px solid rgba(226,133,155,.35);
+    box-shadow:0 6px 14px rgba(226,133,155,.14);
+  }
+  .sum-row.main .s-label{color:var(--pink-d);font-size:12.5px;}
+  .sum-row.main .s-val{
+    font-size:clamp(21px, 6.2vw, 28px);
+    color:var(--pink-d);
+  }
+
+  /* ── 살 수 있는 것 ── */
+  .buy-wrap{margin-top:12px;}
+  .buy-title{
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+    margin:0 2px 6px;
+    font-size:11.5px;
+    font-weight:700;
+    color:#8A7B69;
+  }
+  .buy-title small{font-weight:400;font-size:10.5px;color:#A0968D;}
+
+  .buy-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+  }
+  .buy-item{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:8px 9px;
+    border-radius:13px;
+    background:rgba(255,255,255,.8);
+    border:1px solid var(--line-warm);
+    min-width:0;
+  }
+  .buy-emo{flex:0 0 auto;font-size:18px;line-height:1;}
+  .buy-info{display:flex;flex-direction:column;min-width:0;line-height:1.3;}
+  .buy-name{
+    font-size:10.5px;
+    color:var(--ink-soft);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .buy-count{
+    font-size:12px;
+    font-weight:700;
+    color:var(--brown-deep);
+    white-space:nowrap;
+  }
+  .buy-empty{
+    grid-column:1 / -1;
+    padding:10px 12px;
+    border-radius:13px;
+    background:rgba(255,255,255,.7);
+    border:1px dashed var(--line-warm);
+    font-size:11.5px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.5;
+  }
+
+  /* ── 뽀야 한마디 ── */
+  .say{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    margin-top:13px;
+  }
+  .say img{
+    flex:0 0 auto;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    object-fit:cover;
+    background:#FFF7E6;
+    border:2px solid #FFFDF9;
+    box-shadow:0 4px 10px rgba(146,120,84,.2);
+  }
+  .say p{
+    margin:0;
+    padding:9px 12px 10px;
+    border-radius:4px 16px 16px 16px;
+    background:#FFFDF9;
+    border:1.5px solid var(--line-warm);
+    font-size:12.5px;
+    line-height:1.55;
+    color:#57493E;
+    box-shadow:0 3px 8px rgba(146,120,84,.07);
+  }
+
+  .copy-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    width:100%;
+    min-height:42px;
+    margin-top:11px;
+    padding:9px 12px;
+    border-radius:13px;
+    border:1.5px solid var(--pink-m);
+    background:#FFFDF9;
+    color:var(--pink-d);
+    font:inherit;
+    font-size:12.5px;
+    font-weight:700;
+    cursor:pointer;
+    transition:transform .12s ease, background .12s ease, border-color .12s ease;
+  }
+  .copy-btn:hover{background:#FFF8F6;border-color:var(--pink-deep);}
+  .copy-btn:active{transform:translateY(1px);}
+
+  /* ── 슬라이더 ── */
+  .slider-block + .slider-block{margin-top:16px;}
+
+  .slider-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:4px;
+  }
+  .slider-head .field-label{margin:0;}
+
+  .value-field{
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:3px;
+    height:38px;
+    padding:0 9px;
+    border-radius:12px;
+    border:1.5px solid var(--line-warm);
+    background:#FFFDF9;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .value-field:focus-within{
+    border-color:var(--pink-deep);
+    box-shadow:0 0 0 3px rgba(226,133,155,.16);
+  }
+  .value-field input{
+    width:86px;
+    height:100%;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    font-family:"Jua","Gowun Dodum",system-ui,sans-serif;
+    font-size:17px;
+    text-align:right;
+    color:var(--brown-deep);
+    box-shadow:none !important;
+  }
+  .value-field span{font-size:11.5px;color:var(--ink-soft);}
+
+  .value-big{
+    flex:0 0 auto;
+    font-family:"Jua","Gowun Dodum",system-ui,sans-serif;
+    font-weight:400;
+    font-size:21px;
+    color:var(--pink-d);
+    line-height:1.1;
+  }
+
+  input[type="range"]{
+    -webkit-appearance:none;
+    appearance:none;
+    display:block;
+    width:100%;
+    height:32px;
+    margin:0;
+    background:transparent;
+    cursor:pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track{
+    height:10px;
+    border-radius:999px;
+    background:linear-gradient(to right, #E88FA4 0%, #E88FA4 var(--fill,50%), #F1E3D2 var(--fill,50%), #F1E3D2 100%);
+  }
+  input[type="range"]::-moz-range-track{
+    height:10px;
+    border-radius:999px;
+    background:#F1E3D2;
+  }
+  input[type="range"]::-moz-range-progress{
+    height:10px;
+    border-radius:999px;
+    background:#E88FA4;
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    width:26px;
+    height:26px;
+    margin-top:-8px;
+    border-radius:50%;
+    background:#FFFDF9;
+    border:3px solid var(--pink-deep);
+    box-shadow:0 3px 8px rgba(190,120,140,.32);
+  }
+  input[type="range"]::-moz-range-thumb{
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:#FFFDF9;
+    border:3px solid var(--pink-deep);
+    box-shadow:0 3px 8px rgba(190,120,140,.32);
+  }
+  input[type="range"]:focus-visible{
+    outline:3px solid #B9A6EA;
+    outline-offset:4px;
+    border-radius:999px;
+  }
+
+  .range-scale{
+    display:flex;
+    justify-content:space-between;
+    margin-top:1px;
+    font-size:10.5px;
+    color:#A79C94;
+  }
+
+  .quick-days{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:6px;
+    margin-top:9px;
+  }
+  .quick-day{
+    padding:8px 4px;
+    border-radius:11px;
+    border:1.5px solid var(--line-warm);
+    background:#FFFDF9;
+    color:var(--ink-soft);
+    font:inherit;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:border-color .12s ease, background .12s ease, transform .12s ease;
+  }
+  .quick-day:hover{border-color:var(--pink-m);}
+  .quick-day.on{
+    border-color:var(--pink-deep);
+    background:var(--pink-l);
+    color:var(--pink-d);
+    transform:translateY(-1px);
+  }
+
+  /* ── 무지출 도장판 ── */
+  .stamp-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:5px;
+    margin:2px 0 11px;
+    padding:9px;
+    border-radius:18px;
+    background:rgba(255,255,255,.74);
+    border:1px solid var(--line-warm);
+  }
+  .stamp{
+    display:grid;
+    place-items:center;
+    aspect-ratio:1 / 1;
+    border-radius:50%;
+    background:#F7EFE3;
+    color:#B7A895;
+    font-size:10.5px;
+    font-weight:700;
+    line-height:1;
+    transition:background .15s ease, transform .15s ease, color .15s ease;
+  }
+  .stamp.on{
+    background:linear-gradient(150deg, #F9C6D1, #F2A5B6);
+    color:#FFFDF9;
+    font-family:"Jua","Gowun Dodum",system-ui,sans-serif;
+    font-size:10px;
+    font-weight:400;
+    box-shadow:0 3px 7px rgba(226,120,140,.25);
+    transform:scale(1.04);
+  }
+
+  /* ── 큐레이션 ── */
+  .curation{
+    margin-top:28px;
+    scroll-margin-top:14px;
+  }
+  .sec-head{text-align:center;padding:0 4px;}
+  .sec-head h2{
+    font-family:"Jua","Gowun Dodum","Apple SD Gothic Neo",system-ui,sans-serif;
+    font-weight:400;
+    font-size:22px;
+    line-height:1.3;
+    letter-spacing:-.2px;
+    color:var(--brown-deep);
+    margin:9px 0 0;
+  }
+  .sec-sub{
+    margin:7px 0 0;
+    font-size:12.5px;
+    line-height:1.65;
+    color:var(--ink-soft);
+  }
+
+  .cur-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+    margin-top:16px;
+  }
+
+  .cur-card{
+    display:flex;
+    flex-direction:column;
+    padding:15px 14px 14px;
+    border-radius:24px;
+    background:var(--card);
+    border:1.5px solid var(--line-warm);
+    box-shadow:var(--shadow);
+  }
+
+  .cur-top{display:flex;align-items:center;gap:8px;}
+  .cur-ic{
+    flex:0 0 auto;
+    width:44px;
+    height:44px;
+    display:grid;
+    place-items:center;
+    border-radius:15px;
+    background:var(--butter);
+    font-size:22px;
+    line-height:1;
+  }
+  .cur-card.t-mint .cur-ic{background:var(--mint-l);}
+  .cur-card.t-lilac .cur-ic{background:var(--lilac);}
+  .cur-card.t-rose .cur-ic{background:var(--pink-l);}
+
+  .cur-tag{
+    flex:0 0 auto;
+    margin-left:auto;
+    padding:4px 9px 5px;
+    border-radius:999px;
+    font-size:10.5px;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  .cur-tag.goods{
+    background:var(--pink-l);
+    color:var(--pink-d);
+    border:1px solid rgba(226,133,155,.22);
+    font-weight:700;
+  }
+  .cur-tag.soon{
+    background:var(--butter);
+    color:#8A6520;
+    border:1px solid rgba(216,168,82,.35);
+  }
+
+  .cur-title{
+    margin:11px 0 0;
+    font-size:16px;
+    font-weight:700;
+    line-height:1.38;
+    letter-spacing:-.2px;
+    color:var(--brown-deep);
+  }
+  .cur-reason{
+    margin:6px 0 0;
+    font-size:12.5px;
+    line-height:1.62;
+    color:#62564D;
+  }
+  .cur-point{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    align-self:flex-start;
+    margin-top:10px;
+    padding:5px 9px 6px;
+    border-radius:999px;
+    background:var(--butter-l);
+    border:1px solid #F3E3BD;
+    color:#8A6520;
+    font-size:11px;
+    font-weight:700;
+    line-height:1.3;
+  }
+  .cur-foot{margin-top:auto;padding-top:13px;}
+
+  .cur-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    width:100%;
+    min-height:46px;
+    padding:11px 12px;
+    border-radius:15px;
+    font-size:13.5px;
+    font-weight:700;
+    line-height:1.3;
+    text-align:center;
+    text-decoration:none;
+    transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .cur-btn:active{transform:translateY(1px);}
+  .cur-btn.goods{
+    background:linear-gradient(135deg, #E88FA4 0%, #DE7B92 100%);
+    color:#FFF9F0;
+    box-shadow:0 8px 18px rgba(226,133,155,.26);
+  }
+  .cur-btn.soon{
+    background:#FFFDF9;
+    color:var(--brown-deep);
+    border:1.5px solid var(--line-warm);
+    box-shadow:0 3px 8px rgba(146,120,84,.06);
+  }
+  .cur-btn.soon:hover{border-color:var(--pink-deep);}
+  .cur-btn.partner{
+    background:linear-gradient(135deg, #7C5842 0%, #5B4030 100%);
+    color:#FFF9F0;
+    box-shadow:0 8px 18px rgba(91,64,48,.26);
+  }
+  .cur-micro{
+    margin:6px 2px 0;
+    font-size:10.5px;
+    line-height:1.45;
+    color:#A0968D;
+    text-align:center;
+  }
+
+  .cur-disclosure{
+    margin:16px auto 0;
+    max-width:720px;
+    padding:10px 13px;
+    border-radius:14px;
+    background:#F6F2E8;
+    font-size:11px;
+    line-height:1.55;
+    color:#8A7B69;
+    text-align:center;
+  }
+
+  /* ── 푸터 ── */
+  .foot{
+    margin-top:26px;
+    text-align:center;
+    font-size:11.5px;
+    color:#A79C94;
+    line-height:1.75;
+  }
+  .foot-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:12px;
+  }
+  .foot-links a{
+    padding:6px 11px 7px;
+    border-radius:999px;
+    background:rgba(255,255,255,.78);
+    border:1px solid var(--line-warm);
+    color:#7A6F68;
+    font-size:11px;
+    font-weight:700;
+    text-decoration:none;
+  }
+  .foot-links a:hover{border-color:var(--pink-m);color:var(--pink-d);}
+  .foot p{margin:2px 0;}
+  .foot .heart{color:#F2A9B4;}
+
+  /* ── 토스트 ── */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 18px);
+    z-index:50;
+    width:min(400px, calc(100vw - 36px));
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    padding:13px 15px;
+    border-radius:18px;
+    background:rgba(58,51,48,.94);
+    color:#FFF9F0;
+    font-size:13px;
+    line-height:1.5;
+    box-shadow:0 14px 30px rgba(58,51,48,.26);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .22s ease, transform .28s cubic-bezier(.2,.8,.3,1), visibility .22s;
+  }
+  .toast.show{
+    opacity:1;
+    visibility:visible;
+    transform:translate(-50%, 0);
+  }
+  .toast .em{flex:0 0 auto;font-size:15px;line-height:1.4;}
+
+  /* ── 데스크톱 ── */
+  @media (min-width:820px){
+    .wrap{
+      padding:32px 26px calc(46px + env(safe-area-inset-bottom));
+      padding-top:calc(32px + env(safe-area-inset-top));
+    }
+    h1{font-size:39px;}
+    h1 .sub-line{font-size:26px;}
+    .bio{font-size:14.5px;}
+    .panel{
+      margin-top:26px;
+      padding:27px 26px 25px;
+      border-radius:32px;
+    }
+    .panel h2, .sec-head h2{font-size:25px;}
+    .panel-sub, .sec-sub{font-size:13.5px;}
+    .calc-body{
+      grid-template-columns:1.02fr .98fr;
+      align-items:start;
+      gap:24px;
+    }
+    .result-card{margin-top:0;}
+    .preset-grid{grid-template-columns:repeat(3,1fr);gap:7px;}
+    .preset-btn{padding:10px 4px 9px;}
+    .preset-btn .pl{font-size:12.5px;}
+    .stamp-grid{grid-template-columns:repeat(10,1fr);}
+  }
+
+  @media (min-width:640px){
+    .cur-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (min-width:960px){
+    .cur-grid{grid-template-columns:repeat(3,1fr);gap:14px;}
+  }
+  @media (max-width:560px){
+    /* 모바일에서는 도장판을 6×5로 — 위 기본값과 동일 */
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .avatar, .orbit{animation:none;}
+    .preset-btn, .seg-btn, .quick-day, .copy-btn, .cur-btn, .toast, .stamp, .quick-nav a{transition:none;}
+  }
+
+  @media (max-width:350px){
+    .wrap{padding-left:14px;padding-right:14px;}
+    h1{font-size:27px;}
+    h1 .sub-line{font-size:18px;}
+    .preset-grid{grid-template-columns:repeat(2,1fr);}
+    .field-row{grid-template-columns:1fr;}
+    .panel h2, .sec-head h2{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div class="avatar">
+      <span class="orbit orb1" aria-hidden="true">☕</span>
+      <span class="orbit orb2" aria-hidden="true">🪙</span>
+      <span class="orbit orb3" aria-hidden="true">🛍️</span>
+      <img src="../whitebear/pfp.png" alt="동전을 쥐고 웃는 뽀야" width="104" height="104" decoding="async">
+    </div>
+    <span class="badge"><span class="dot" aria-hidden="true"></span>@whitebear_log · 뽀야의 짠테크 연구소</span>
+    <h1>뽀야의 짠테크<span class="sub-line">절약 계산기 &amp; 알뜰 큐레이션 🐻‍❄️</span></h1>
+    <p class="bio">"이 정도면 그냥 쓰지 뭐" 하던 작은 돈,<br>1년으로 계산하면 뽀야도 깜짝 놀랄지도 몰라요!</p>
+    <div class="hero-chips">
+      <span class="hero-chip">🔒 입력한 금액은 서버로 전송되지 않아요</span>
+      <span class="hero-chip">⚡ 입력하면 바로 계산</span>
+    </div>
+    <nav class="quick-nav" aria-label="이 페이지 바로 가기">
+      <a href="#habitCalc">☕ 습관 지출 계산기</a>
+      <a href="#noSpendCalc">💳 무지출 시뮬레이터</a>
+      <a href="#curation">🛍️ 알뜰 큐레이션</a>
+    </nav>
+  </header>
+
+  <!-- ════════════════════════════════════════════════
+       계산기 01 · 습관 지출 → 1년 모이는 돈
+       ════════════════════════════════════════════════ -->
+  <section class="panel" id="habitCalc" aria-labelledby="habitTitle">
+    <div class="panel-head">
+      <span class="eyebrow">CALCULATOR 01</span>
+      <h2 id="habitTitle">☕ 습관 지출 → 1년 모이는 돈</h2>
+      <p class="panel-sub">매일·매주 나도 모르게 새는 돈을 넣어 보세요. 1개월·1년에 얼마가 모이는지 뽀야가 바로 계산해 줄게요!</p>
+    </div>
+
+    <div class="calc-body">
+      <div class="controls">
+        <p class="field-label" id="presetLabel">빠른 선택 <small>자주 새는 지출을 눌러 보세요</small></p>
+        <div class="preset-grid" id="habitPresets" role="group" aria-labelledby="presetLabel"></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="habitName">무엇에 쓰나요?</label>
+            <input type="text" id="habitName" maxlength="14" value="커피" placeholder="예: 커피" autocomplete="off" enterkeyhint="done">
+          </div>
+          <div class="field">
+            <label class="field-label" for="habitAmount">한 번에 얼마?</label>
+            <div class="amount-box">
+              <input type="text" id="habitAmount" inputmode="numeric" pattern="[0-9,]*" value="4,500" placeholder="0" autocomplete="off" enterkeyhint="done" aria-describedby="habitAmountHint">
+              <span class="unit" aria-hidden="true">원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="freq-block">
+          <p class="field-label" id="freqLabel">얼마나 자주? <small>빈도</small></p>
+          <div class="seg" id="habitFreq" role="group" aria-labelledby="freqLabel">
+            <button type="button" class="seg-btn on" data-freq="daily" aria-pressed="true">매일</button>
+            <button type="button" class="seg-btn" data-freq="5" aria-pressed="false">주 5일</button>
+            <button type="button" class="seg-btn" data-freq="3" aria-pressed="false">주 3일</button>
+            <button type="button" class="seg-btn" data-freq="1" aria-pressed="false">주 1회</button>
+          </div>
+        </div>
+
+        <p class="hint" id="habitAmountHint">💡 매일 = 365일, 주 N회 = N × 52주로 계산해요. 직접 입력해도 바로 바뀌어요.</p>
+      </div>
+
+      <div class="result-card" aria-label="습관 지출 절약 계산 결과">
+        <p class="result-kicker">🐻‍❄️ 뽀야가 계산했어요</p>
+
+        <div class="sum-row">
+          <span class="s-label">📅 1개월이면</span>
+          <strong class="s-val" id="habitMonth">136,875원</strong>
+        </div>
+        <div class="sum-row main">
+          <span class="s-label">✨ 1년이면</span>
+          <strong class="s-val" id="habitYear">1,642,500원</strong>
+        </div>
+
+        <div class="buy-wrap">
+          <p class="buy-title">그 돈으로 살 수 있는 것 <small>1년 모은 금액 기준 · 약</small></p>
+          <ul class="buy-list" id="habitBuys"></ul>
+        </div>
+
+        <div class="say">
+          <img src="../whitebear/pfp.png" alt="뽀야" width="40" height="40" loading="lazy" decoding="async">
+          <p id="habitSay">금액을 입력하면 뽀야가 1년 동안 얼마가 모이는지 계산해 줄게요! 🐻‍❄️</p>
+        </div>
+
+        <button type="button" class="copy-btn" id="habitCopy">📋 계산 결과 복사하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       계산기 02 · 월 목표 무지출 일수 & 비상금 시뮬레이터
+       ════════════════════════════════════════════════ -->
+  <section class="panel" id="noSpendCalc" aria-labelledby="noSpendTitle">
+    <div class="panel-head">
+      <span class="eyebrow">CALCULATOR 02</span>
+      <h2 id="noSpendTitle">💳 월 목표 무지출 일수 &amp; 비상금 시뮬레이터</h2>
+      <p class="panel-sub">하루 평균 지출과 한 달 무지출 목표 일수를 움직여 보세요. 1년에 얼마가 더 모이는지, 비상금 100만 원까지 얼마나 걸리는지 바로 나와요!</p>
+    </div>
+
+    <div class="calc-body">
+      <div class="controls">
+        <div class="slider-block">
+          <div class="slider-head">
+            <label class="field-label" for="dailySlider">하루 평균 지출 <small>변동지출 기준</small></label>
+            <div class="value-field">
+              <input type="text" id="dailyInput" inputmode="numeric" pattern="[0-9,]*" value="30,000" autocomplete="off" aria-label="하루 평균 지출 (원)">
+              <span aria-hidden="true">원</span>
+            </div>
+          </div>
+          <input type="range" id="dailySlider" min="0" max="100000" step="1000" value="30000" aria-label="하루 평균 지출 슬라이더">
+          <div class="range-scale" aria-hidden="true"><span>0원</span><span>5만 원</span><span>10만 원</span></div>
+        </div>
+
+        <div class="slider-block">
+          <div class="slider-head">
+            <label class="field-label" for="zeroSlider">한 달 무지출 목표 일수</label>
+            <strong class="value-big" id="zeroDaysValue">10일</strong>
+          </div>
+          <input type="range" id="zeroSlider" min="0" max="25" step="1" value="10" aria-label="한 달 무지출 목표 일수 슬라이더">
+          <div class="range-scale" aria-hidden="true"><span>0일</span><span>25일</span></div>
+          <div class="quick-days" id="quickDays" role="group" aria-label="무지출 일수 빠른 선택">
+            <button type="button" class="quick-day" data-days="10" aria-pressed="false">10일</button>
+            <button type="button" class="quick-day" data-days="15" aria-pressed="false">15일</button>
+            <button type="button" class="quick-day" data-days="20" aria-pressed="false">20일</button>
+          </div>
+        </div>
+
+        <p class="hint">💡 월세·통신비 같은 고정지출은 빼고, 평소 하루에 쓰는 돈을 적어 주세요. 한 달은 30일 기준이에요.</p>
+      </div>
+
+      <div class="result-card" aria-label="무지출 일수 비상금 시뮬레이션 결과">
+        <p class="result-kicker">
+          <span>🐻‍❄️ 무지출 도장판</span>
+          <span class="stamp-sum" id="stampSummary">30일 중 10일 무지출 · 20일 지출</span>
+        </p>
+        <div class="stamp-grid" id="stampGrid" aria-hidden="true"></div>
+
+        <div class="sum-row">
+          <span class="s-label">📅 한 달에 더 모으는 돈</span>
+          <strong class="s-val" id="zeroMonth">300,000원</strong>
+        </div>
+        <div class="sum-row main">
+          <span class="s-label">✨ 1년이면</span>
+          <strong class="s-val" id="zeroYear">3,600,000원</strong>
+        </div>
+        <div class="sum-row">
+          <div>
+            <div class="s-label">🐷 비상금 100만 원까지</div>
+            <div class="s-sub" id="zeroEmergency300">300만 원은 10개월</div>
+          </div>
+          <strong class="s-val" id="zeroEmergency">4개월</strong>
+        </div>
+
+        <div class="say">
+          <img src="../whitebear/pfp.png" alt="뽀야" width="40" height="40" loading="lazy" decoding="async">
+          <p id="zeroSay">슬라이더를 움직이면 뽀야가 바로 계산해 줄게요! 🐻‍❄️</p>
+        </div>
+
+        <button type="button" class="copy-btn" id="zeroCopy">📋 계산 결과 복사하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       🛍️ 뽀야의 알뜰살뜰 짠테크 큐레이션
+       카드 데이터는 아래 스크립트의 CURATED_ITEMS 배열 하나로 관리해요.
+       (외부 쇼핑몰 제휴 카드는 partnerUrl만 채우면 바로 제휴 링크로 바뀝니다)
+       ════════════════════════════════════════════════ -->
+  <section class="curation" id="curation" aria-labelledby="curationTitle">
+    <div class="sec-head">
+      <span class="eyebrow">CURATION</span>
+      <h2 id="curationTitle">🛍️ 뽀야의 알뜰살뜰 짠테크 큐레이션</h2>
+      <p class="sec-sub">뽀야 릴스 속 절약 습관(텀블러 300원 할인 · 냉장고 파먹기 · 무지출 가계부)과<br>맞닿은 알뜰템만 모았어요. 뽀야 굿즈는 바로 연결되고, 외부 절약템은 지금은 검색 링크로 연결돼요.</p>
+    </div>
+
+    <div class="cur-grid" id="curationGrid"></div>
+
+    <p class="cur-disclosure">📌 제휴 링크 안내 · 제휴 링크가 연결되면 카드에 ‘제휴 링크’라고 표시하고, 해당 링크를 통해 구매하실 때 뽀야에게 소정의 수수료가 지급될 수 있어요. 구매 가격은 똑같아요 🐻‍❄️</p>
+  </section>
+
+  <footer class="foot">
+    <nav class="foot-links" aria-label="뽀야의 다른 페이지">
+      <a href="../whitebear/">🐻‍❄️ 통장일기 링크 모음</a>
+      <a href="../fortune/">🔮 2027 재물운 운세</a>
+      <a href="https://www.instagram.com/whitebear_log/" target="_blank" rel="noopener noreferrer">📸 @whitebear_log</a>
+    </nav>
+    <p>뽀야의 통장일기 <span class="heart" aria-hidden="true">🐻‍❄️</span> @whitebear_log</p>
+    <p>계산 결과는 참고용이에요 · 실제 지출·저축과 다를 수 있어요</p>
+    <p>© 2026 whitebear_log</p>
+  </footer>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <span class="em" id="toastEm" aria-hidden="true">🐻‍❄️</span>
+  <span id="toastMsg"></span>
+</div>
+
+<noscript>
+  <p style="text-align:center;padding:16px;font-size:13px;">이 페이지의 절약 계산기는 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요 🐻‍❄️</p>
+</noscript>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ══════════════════════════════════════════════════════════════
+     🛍️ 제휴 링크 교체 가이드 (지해님이 나중에 여기만 고치면 돼요!)
+     ──────────────────────────────────────────────────────────────
+     아래 CURATED_ITEMS 배열의 외부 쇼핑몰 카드(kind: "affiliate")에서
+       partnerUrl: ""
+     큰따옴표 안에 쿠팡 파트너스 · 네이버 쇼핑 커넥트 등에서 발급받은
+     정식 제휴 URL(https://...)을 그대로 붙여넣으면, 카드 버튼이 자동으로
+     "🛍️ 제휴 링크로 보기" 로 바뀌고 태그·안내 문구도 함께 바뀌어요.
+       예) partnerUrl: "https://link.coupang.com/a/XXXXXXXX"
+     - 비어 있으면 자동으로 네이버 쇼핑 검색 링크(제휴 아님)로 연결돼요.
+     - 가짜 제휴 ID나 허위 링크는 절대 넣지 않아요.
+     - 뽀야 디지털 굿즈(kind: "goods")는 url 이 버튼 링크예요.
+     ══════════════════════════════════════════════════════════════ */
+  var CURATED_ITEMS = [
+    {
+      id: "bundle",
+      kind: "goods",
+      tone: "butter",
+      emoji: "📒",
+      tag: "뽀야 디지털 굿즈",
+      title: "뽀야 무지출 가계부 · 스티커팩 올인원 번들",
+      reason: "무지출 스탬프 31일·월 예산표·주간 지출표가 담긴 가계부 PDF(6쪽)와 굿노트 스티커팩 48종을 한 번에! 따로 사면 $6인데 번들은 $4.5예요.",
+      point: "📒 따로 사면 $6 → 번들 $4.5",
+      cta: "🛍️ Gumroad에서 보기 · $4.5",
+      url: "https://jaejaeart.gumroad.com/l/ppoya-bundle",
+      micro: "결제 즉시 다운로드 · 굿노트·태블릿 필기·A4 출력용"
+    },
+    {
+      id: "tumbler",
+      kind: "affiliate",
+      tone: "mint",
+      emoji: "🥤",
+      tag: "절약템",
+      title: "보온·보냉 텀블러",
+      reason: "카페에서 개인 텀블러를 내면 보통 300원씩 할인받아요. 하루 한 잔 커피를 텀블러로 바꾸는 것만으로 커피값과 일회용컵을 같이 아낄 수 있어요.",
+      point: "☕ 텀블러 300원 할인 · 일회용컵 절약",
+      searchQuery: "보온보냉 텀블러",
+      partnerUrl: ""
+    },
+    {
+      id: "container",
+      kind: "affiliate",
+      tone: "butter",
+      emoji: "🍱",
+      tag: "절약템",
+      title: "밀폐·소분 용기 세트",
+      reason: "냉장고에 남은 재료를 소분해 두면 냉장고 파먹기가 훨씬 쉬워져요. 장 봐 둔 재료와 남은 음식을 끝까지 먹으면 식비와 음식물 쓰레기를 같이 줄일 수 있어요.",
+      point: "🥡 냉장고 파먹기 · 소분 보관으로 식비 절약",
+      searchQuery: "밀폐용기 소분용기 세트",
+      partnerUrl: ""
+    },
+    {
+      id: "fortune",
+      kind: "goods",
+      tone: "lilac",
+      emoji: "🔮",
+      tag: "무료 체험",
+      title: "2027 뽀야 재물운 · 무지출 운세",
+      reason: "생년월일(또는 띠)과 소비 스타일 3문항만 고르면 2027년 재물운과 지갑이 새기 쉬운 달을 뽀야가 무료로 뽑아 줘요.",
+      point: "🔮 3문항 · 무료 · 결과 카드 이미지 저장",
+      cta: "🔮 무료로 운세 보러 가기",
+      url: "../fortune/",
+      micro: "재미로 보는 운세예요 · 입력한 정보는 서버로 전송되지 않아요"
+    },
+    {
+      id: "multitap",
+      kind: "affiliate",
+      tone: "lilac",
+      emoji: "🔌",
+      tag: "절약템",
+      title: "대기전력 차단 멀티탭",
+      reason: "TV·데스크톱·충전기처럼 안 쓸 때도 전원을 먹는 가전을 한 번에 끌 수 있어요. 깜빡하고 켜 둔 대기전력을 줄여 전기요금을 아끼는 현실 짠테크 아이템!",
+      point: "💡 안 쓰는 가전 전원 한 번에 끄기",
+      searchQuery: "대기전력 차단 멀티탭",
+      partnerUrl: ""
+    },
+    {
+      id: "whitebear",
+      kind: "goods",
+      tone: "rose",
+      emoji: "🐻‍❄️",
+      tag: "뽀야 디지털 굿즈",
+      title: "뽀야의 통장일기 링크 모음",
+      reason: "무료 폰 배경화면($0)부터 무지출 가계부 PDF, 2027 새해 플래너, 굿노트 스티커팩, 인스타 릴스까지 뽀야의 알뜰 굿즈를 한 페이지에 모아 뒀어요.",
+      point: "🐻‍❄️ 무료 폰 배경화면 $0부터",
+      cta: "🐻‍❄️ 뽀야 굿즈 구경 가기",
+      url: "../whitebear/",
+      micro: "가계부 PDF $3 · 스티커팩 $3 · 번들 $4.5 · 새해 플래너 $4"
+    }
+  ];
+
+  /* ──────────────────────────────────────────────
+     습관 지출 프리셋 · 살 수 있는 것 기준
+     ────────────────────────────────────────────── */
+  var HABIT_PRESETS = [
+    { id: "coffee", emoji: "☕",  label: "커피",       amount: 4500,  freq: "daily", name: "커피" },
+    { id: "tip",    emoji: "🛵",  label: "배달팁",     amount: 3000,  freq: "3",     name: "배달팁" },
+    { id: "taxi",   emoji: "🚕",  label: "택시비",     amount: 12000, freq: "1",     name: "택시비" },
+    { id: "snack",  emoji: "🍬",  label: "편의점 간식", amount: 2000,  freq: "3",     name: "편의점 간식" },
+    { id: "bubble", emoji: "🧋",  label: "버블티",     amount: 5500,  freq: "1",     name: "버블티" },
+    { id: "night",  emoji: "🍗",  label: "야식",       amount: 15000, freq: "1",     name: "야식" }
+  ];
+
+  /* 빈도별 연간 횟수 — 매일은 365일, 주 N회는 N × 52주 */
+  var FREQ = {
+    "daily": { weekly: 7, label: "매일" },
+    "5":     { weekly: 5, label: "주 5일" },
+    "3":     { weekly: 3, label: "주 3일" },
+    "1":     { weekly: 1, label: "주 1회" }
+  };
+
+  /* 살 수 있는 것 — 대략적인 시중 평균 가격 기준 (단순 비교용) */
+  var BUY_ITEMS = [
+    { emoji: "🍬", name: "편의점 사탕",     price: 500,     unit: "개" },
+    { emoji: "🚌", name: "버스 한 번",      price: 1500,    unit: "번" },
+    { emoji: "☕", name: "카페 아메리카노", price: 4500,    unit: "잔" },
+    { emoji: "🍱", name: "편의점 도시락",   price: 6000,    unit: "개" },
+    { emoji: "🎬", name: "영화 관람",       price: 15000,   unit: "번" },
+    { emoji: "🍗", name: "치킨 한 마리",    price: 24000,   unit: "마리" },
+    { emoji: "🏝️", name: "제주도 왕복 항공권", price: 120000, unit: "장" },
+    { emoji: "📱", name: "최신 스마트폰",   price: 1200000, unit: "대" }
+  ];
+
+  var MAX_AMOUNT = 10000000; /* 한 번 금액 최대 1,000만 원 */
+  var MAX_DAILY = 100000;    /* 하루 평균 지출 최대 10만 원 */
+  var MAX_DAYS = 25;         /* 한 달 무지출 목표 최대 25일 */
+
+  /* ── 공통 유틸 ── */
+  function $(id){ return document.getElementById(id); }
+  function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+  function comma(v){
+    var n = Math.round(v);
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function won(v){ return comma(v) + "원"; }
+  function digitsOnly(str){ return String(str).replace(/[^0-9]/g, ""); }
+
+  function monthsLabel(m){
+    if (m < 12) return m + "개월";
+    var y = Math.floor(m / 12);
+    var r = m % 12;
+    return y + "년" + (r ? " " + r + "개월" : "");
+  }
+
+  /* ── 토스트 ── */
+  var toastEl = $("toast"), toastEm = $("toastEm"), toastMsg = $("toastMsg"), hideTimer = null;
+  function showToast(em, text){
+    toastEm.textContent = em;
+    toastMsg.textContent = text;
+    toastEl.classList.add("show");
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2800);
+  }
+  toastEl.addEventListener("click", function(){ toastEl.classList.remove("show"); });
+
+  /* ── 복사 ── */
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function handleCopy(text){
+    copyText(text).then(function(ok){
+      if (ok) showToast("📋", "계산 결과를 복사했어요! 친구에게 자랑해 보세요 🐻‍❄️");
+      else showToast("😢", "복사가 안 됐어요. 결과를 길게 눌러 복사해 주세요 🐻‍❄️");
+    });
+  }
+
+  /* ══════════════════════════════════════════════
+     계산기 01 · 습관 지출 → 1년 모이는 돈
+     ══════════════════════════════════════════════ */
+  var habit = { name: "커피", amount: 4500, freq: "daily" };
+
+  var habitEls = {
+    presets: $("habitPresets"),
+    name: $("habitName"),
+    amount: $("habitAmount"),
+    freq: $("habitFreq"),
+    month: $("habitMonth"),
+    year: $("habitYear"),
+    buys: $("habitBuys"),
+    say: $("habitSay"),
+    copy: $("habitCopy")
+  };
+  var habitFreqBtns = Array.prototype.slice.call(habitEls.freq.querySelectorAll(".seg-btn"));
+  var presetBtns = [];
+
+  function buildPresets(){
+    HABIT_PRESETS.forEach(function(p){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "preset-btn";
+      b.setAttribute("data-preset", p.id);
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML =
+        '<span class="pe" aria-hidden="true">' + p.emoji + '</span>' +
+        '<span class="pl">' + p.label + '</span>' +
+        '<span class="pa">' + comma(p.amount) + '원</span>';
+      b.addEventListener("click", function(){ applyPreset(p); });
+      habitEls.presets.appendChild(b);
+      presetBtns.push(b);
+    });
+  }
+
+  function markPreset(id){
+    presetBtns.forEach(function(b){
+      var on = b.getAttribute("data-preset") === id;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function clearPreset(){
+    presetBtns.forEach(function(b){
+      b.classList.remove("on");
+      b.setAttribute("aria-pressed", "false");
+    });
+  }
+
+  function setFreqUI(freq){
+    habit.freq = String(freq);
+    habitFreqBtns.forEach(function(b){
+      var on = b.getAttribute("data-freq") === habit.freq;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function applyPreset(p){
+    habit.name = p.name;
+    habit.amount = p.amount;
+    habitEls.name.value = p.name;
+    habitEls.amount.value = comma(p.amount);
+    setFreqUI(p.freq);
+    markPreset(p.id);
+    updateHabit();
+  }
+
+  function habitAnnual(){
+    var f = FREQ[habit.freq] || FREQ.daily;
+    if (habit.freq === "daily") return habit.amount * 365;
+    return habit.amount * f.weekly * 52;
+  }
+
+  function habitComment(annual){
+    if (annual <= 0) return "금액을 입력하면 뽀야가 1년 동안 얼마가 모이는지 계산해 줄게요! 🐻‍❄️";
+    if (annual < 100000) return "1년이면 " + won(annual) + "이 모여요! 작아 보여도 모으면 꼭 쓸 데가 생긴답니다 ✨";
+    if (annual < 600000) return "1년이면 " + won(annual) + "! 가계부 한 달 치는 가뿐하게 챙길 수 있어요 🐻‍❄️";
+    if (annual < 1500000) return "와, 1년에 " + won(annual) + "이에요! 뽀야가 박수 쳐 줄게요, 짠테크 달인 👏";
+    if (annual < 3000000) return "1년이면 " + won(annual) + "! 이 정도면 제주도 한 번 다녀오고도 남겠는데요? ✈️";
+    return "1년에 " + won(annual) + "?! 뽀야도 깜짝 놀랐어요. 올해 알뜰왕 감이에요 🏆";
+  }
+
+  function buyItemsFor(annual){
+    return BUY_ITEMS
+      .filter(function(it){ return annual >= it.price; })
+      .sort(function(a, b){ return b.price - a.price; })
+      .slice(0, 4);
+  }
+
+  function renderBuys(annual){
+    if (annual <= 0){
+      habitEls.buys.innerHTML = '<li class="buy-empty">금액을 입력하면 그 돈으로 살 수 있는 걸 보여 줄게요! 🐻‍❄️</li>';
+      return;
+    }
+    var items = buyItemsFor(annual);
+    if (!items.length){
+      habitEls.buys.innerHTML = '<li class="buy-empty">아직은 동전 몇 닢… 조금만 더 모아 봐요! 🪙</li>';
+      return;
+    }
+    habitEls.buys.innerHTML = items.map(function(it){
+      var count = Math.floor(annual / it.price);
+      return '<li class="buy-item">' +
+        '<span class="buy-emo" aria-hidden="true">' + it.emoji + '</span>' +
+        '<span class="buy-info">' +
+          '<span class="buy-name">' + it.name + '</span>' +
+          '<span class="buy-count">약 ' + comma(count) + it.unit + '</span>' +
+        '</span>' +
+      '</li>';
+    }).join("");
+  }
+
+  function updateHabit(){
+    var annual = Math.round(habitAnnual());
+    var monthly = Math.round(annual / 12);
+    habitEls.month.textContent = won(monthly);
+    habitEls.year.textContent = won(annual);
+    renderBuys(annual);
+    habitEls.say.textContent = habitComment(annual);
+  }
+
+  function habitCopyText(){
+    var annual = Math.round(habitAnnual());
+    var monthly = Math.round(annual / 12);
+    var f = FREQ[habit.freq] || FREQ.daily;
+    var name = (habit.name || "습관 지출").trim() || "습관 지출";
+    var top = buyItemsFor(annual).slice(0, 2).map(function(it){
+      return it.name + " 약 " + comma(Math.floor(annual / it.price)) + it.unit;
+    });
+    return "🐻‍❄️ 뽀야의 짠테크 절약 계산기\n" +
+      "☕ " + name + " " + won(habit.amount) + " × " + f.label + "\n" +
+      "→ 1개월 " + won(monthly) + " · 1년 " + won(annual) + " 절약!\n" +
+      (top.length ? "그 돈으로 " + top.join(", ") + "!\n" : "") +
+      "👉 https://jaejae-art.github.io/save-lab/";
+  }
+
+  /* 습관 지출 이벤트 */
+  habitFreqBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      setFreqUI(b.getAttribute("data-freq"));
+      clearPreset();
+      updateHabit();
+    });
+  });
+
+  habitEls.name.addEventListener("input", function(){
+    habit.name = this.value.slice(0, 14);
+    clearPreset();
+    updateHabit();
+  });
+
+  habitEls.amount.addEventListener("input", function(){
+    var d = digitsOnly(this.value).slice(0, 8);
+    var n = d ? clamp(parseInt(d, 10), 0, MAX_AMOUNT) : 0;
+    habit.amount = n;
+    this.value = d ? comma(n) : "";
+    clearPreset();
+    updateHabit();
+  });
+  habitEls.amount.addEventListener("blur", function(){
+    if (!this.value) this.value = "0";
+  });
+
+  habitEls.copy.addEventListener("click", function(){
+    handleCopy(habitCopyText());
+  });
+
+  /* ══════════════════════════════════════════════
+     계산기 02 · 무지출 일수 & 비상금 시뮬레이터
+     ══════════════════════════════════════════════ */
+  var sim = { daily: 30000, zeroDays: 10 };
+
+  var simEls = {
+    dailySlider: $("dailySlider"),
+    dailyInput: $("dailyInput"),
+    zeroSlider: $("zeroSlider"),
+    zeroDaysValue: $("zeroDaysValue"),
+    quickDays: $("quickDays"),
+    stampGrid: $("stampGrid"),
+    stampSummary: $("stampSummary"),
+    month: $("zeroMonth"),
+    year: $("zeroYear"),
+    emergency: $("zeroEmergency"),
+    emergency300: $("zeroEmergency300"),
+    say: $("zeroSay"),
+    copy: $("zeroCopy")
+  };
+  var quickDayBtns = Array.prototype.slice.call(simEls.quickDays.querySelectorAll(".quick-day"));
+  var stampCells = [];
+
+  function buildStamps(){
+    var html = "";
+    for (var d = 1; d <= 30; d++){
+      html += '<span class="stamp">' + d + "</span>";
+    }
+    simEls.stampGrid.innerHTML = html;
+    stampCells = Array.prototype.slice.call(simEls.stampGrid.children);
+  }
+
+  function setFill(rangeEl){
+    var min = parseFloat(rangeEl.min) || 0;
+    var max = parseFloat(rangeEl.max) || 100;
+    var val = parseFloat(rangeEl.value) || 0;
+    var pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    rangeEl.style.setProperty("--fill", pct + "%");
+  }
+
+  function syncQuickDays(){
+    quickDayBtns.forEach(function(b){
+      var on = parseInt(b.getAttribute("data-days"), 10) === sim.zeroDays;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function updateStamps(){
+    stampCells.forEach(function(cell, i){
+      var on = i < sim.zeroDays;
+      cell.className = on ? "stamp on" : "stamp";
+      cell.textContent = on ? "0원" : String(i + 1);
+    });
+    simEls.stampSummary.textContent = "30일 중 " + sim.zeroDays + "일 무지출 · " + (30 - sim.zeroDays) + "일 지출";
+    simEls.stampGrid.setAttribute("aria-label", "30일 중 " + sim.zeroDays + "일 무지출, " + (30 - sim.zeroDays) + "일 지출");
+  }
+
+  function simComment(monthly, annual){
+    if (sim.daily <= 0) return "하루 평균 지출을 넣어 주면 뽀야가 계산해 줄게요! 🐻‍❄️";
+    if (sim.zeroDays <= 0) return "무지출 목표 일수를 1일 이상으로 올려 보세요. 핑크 도장이 하나씩 찍히는 재미가 있답니다! 🐻‍❄️";
+    var m1 = Math.ceil(1000000 / monthly);
+    if (sim.zeroDays >= 20) return "한 달에 " + sim.zeroDays + "일 무지출이라니… 진심 대단해요! 1년이면 " + won(annual) + "이 쌓여요 🏆";
+    if (annual < 300000) return "한 달 " + sim.zeroDays + "일만 참아도 1년에 " + won(annual) + "! 작은 습관 하나가 비상금의 씨앗이 돼요 🌱";
+    return "한 달 " + sim.zeroDays + "일 무지출이면 1년에 " + won(annual) + "! 이 속도면 비상금 100만 원은 " + monthsLabel(m1) + "이면 모여요 🐷";
+  }
+
+  function updateSim(){
+    var monthly = sim.daily * sim.zeroDays;
+    var annual = monthly * 12;
+
+    simEls.zeroDaysValue.textContent = sim.zeroDays + "일";
+    simEls.month.textContent = won(monthly);
+    simEls.year.textContent = won(annual);
+
+    if (monthly > 0){
+      var m1 = Math.ceil(1000000 / monthly);
+      var m3 = Math.ceil(3000000 / monthly);
+      simEls.emergency.textContent = monthsLabel(m1);
+      simEls.emergency300.textContent = "비상금 300만 원은 " + monthsLabel(m3);
+    } else {
+      simEls.emergency.textContent = "—";
+      simEls.emergency300.textContent = "지출·일수를 올리면 계산돼요";
+    }
+
+    updateStamps();
+    simEls.say.textContent = simComment(monthly, annual);
+
+    simEls.dailySlider.setAttribute("aria-valuetext", won(sim.daily));
+    simEls.zeroSlider.setAttribute("aria-valuetext", sim.zeroDays + "일");
+    syncQuickDays();
+  }
+
+  function simCopyText(){
+    var monthly = sim.daily * sim.zeroDays;
+    var annual = monthly * 12;
+    var m1 = monthly > 0 ? monthsLabel(Math.ceil(1000000 / monthly)) : null;
+    return "🐻‍❄️ 뽀야의 무지출 시뮬레이터\n" +
+      "하루 평균 지출 " + won(sim.daily) + " · 한 달 무지출 " + sim.zeroDays + "일\n" +
+      "→ 한 달 " + won(monthly) + " · 1년 " + won(annual) + " 더 모아요!" +
+      (m1 ? " 비상금 100만 원까지 " + m1 + " 🐷" : "") + "\n" +
+      "👉 https://jaejae-art.github.io/save-lab/#noSpendCalc";
+  }
+
+  /* 시뮬레이터 이벤트 */
+  simEls.dailySlider.addEventListener("input", function(){
+    sim.daily = parseInt(this.value, 10) || 0;
+    simEls.dailyInput.value = comma(sim.daily);
+    setFill(this);
+    updateSim();
+  });
+
+  simEls.dailyInput.addEventListener("input", function(){
+    var d = digitsOnly(this.value);
+    var n = d ? clamp(parseInt(d, 10), 0, MAX_DAILY) : 0;
+    sim.daily = n;
+    this.value = d ? comma(n) : "";
+    simEls.dailySlider.value = String(n);
+    setFill(simEls.dailySlider);
+    updateSim();
+  });
+  simEls.dailyInput.addEventListener("blur", function(){
+    if (!this.value) this.value = "0";
+  });
+
+  simEls.zeroSlider.addEventListener("input", function(){
+    sim.zeroDays = clamp(parseInt(this.value, 10) || 0, 0, MAX_DAYS);
+    setFill(this);
+    updateSim();
+  });
+
+  quickDayBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      sim.zeroDays = clamp(parseInt(b.getAttribute("data-days"), 10) || 0, 0, MAX_DAYS);
+      simEls.zeroSlider.value = String(sim.zeroDays);
+      setFill(simEls.zeroSlider);
+      updateSim();
+    });
+  });
+
+  simEls.copy.addEventListener("click", function(){
+    handleCopy(simCopyText());
+  });
+
+  /* ══════════════════════════════════════════════
+     🛍️ 큐레이션 카드 렌더링
+     ══════════════════════════════════════════════ */
+  function isHttpsUrl(u){
+    return typeof u === "string" && /^https:\/\/[^\s"'<>]+$/i.test(u.trim());
+  }
+
+  function renderCuration(){
+    var grid = $("curationGrid");
+    grid.innerHTML = CURATED_ITEMS.map(function(it){
+      var isGoods = it.kind === "goods";
+      var hasPartner = !isGoods && isHttpsUrl(it.partnerUrl);
+      var href, external, partner = false, search = false;
+
+      if (isGoods){
+        href = it.url;
+        external = /^https?:/i.test(href);
+      } else if (hasPartner){
+        href = it.partnerUrl.trim();
+        external = true;
+        partner = true;
+      } else {
+        var q = it.searchQuery || it.title;
+        href = "https://search.shopping.naver.com/search/all?query=" + encodeURIComponent(q);
+        external = true;
+        search = true;
+      }
+
+      var tagText = isGoods ? it.tag : (hasPartner ? "절약템 · 제휴 링크" : "절약템 · 제휴 준비 중");
+      var btnClass = isGoods ? "cur-btn goods" : (hasPartner ? "cur-btn partner" : "cur-btn soon");
+      var btnLabel = isGoods ? it.cta : (hasPartner ? "🛍️ 제휴 링크로 보기" : "🔎 네이버 쇼핑에서 검색하기");
+      var rel = partner ? "noopener noreferrer sponsored" : "noopener noreferrer";
+      var targetAttr = external ? ' target="_blank" rel="' + rel + '"' : "";
+
+      var micro;
+      if (isGoods) micro = it.micro || "";
+      else if (hasPartner) micro = "구매하실 때 뽀야에게 소정의 수수료가 지급될 수 있어요 (가격 동일)";
+      else if (search) micro = "제휴 링크 준비 중이에요 · 지금은 검색 링크로 연결돼요";
+      else micro = "";
+
+      return '<article class="cur-card t-' + it.tone + '" data-item="' + it.id + '">' +
+        '<div class="cur-top">' +
+          '<span class="cur-ic" aria-hidden="true">' + it.emoji + '</span>' +
+          '<span class="cur-tag ' + (isGoods ? "goods" : "soon") + '">' + tagText + '</span>' +
+        '</div>' +
+        '<h3 class="cur-title">' + it.title + '</h3>' +
+        '<p class="cur-reason">' + it.reason + '</p>' +
+        '<span class="cur-point">' + it.point + '</span>' +
+        '<div class="cur-foot">' +
+          '<a class="' + btnClass + '" href="' + href + '"' + targetAttr + '>' + btnLabel + ' <span aria-hidden="true">›</span></a>' +
+          (micro ? '<p class="cur-micro">' + micro + '</p>' : "") +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  /* ── 초기 실행 ── */
+  buildPresets();
+  markPreset("coffee");
+  setFreqUI("daily");
+  updateHabit();
+
+  buildStamps();
+  setFill(simEls.dailySlider);
+  setFill(simEls.zeroSlider);
+  updateSim();
+
+  renderCuration();
+
+})();
+</script>
+
+</body>
+</html>
