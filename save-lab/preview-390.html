@@ -12,7 +12,7 @@
 </style>
 </head>
 <body>
-<div class="frame"><iframe id="f" src="./index.html" title="save-lab 390px 미리보기"></iframe></div>
+<div class="frame"><iframe id="f" title="save-lab 390px 미리보기"></iframe></div>
 <div class="meta">390px 미리보기 · y=<b id="yt">0</b> · page h=<b id="ht">?</b></div>
 <script>
   var q = new URLSearchParams(location.search);
@@ -28,6 +28,7 @@
       } catch (e) {}
     }, 500);
   });
+  f.src = "./index.html?m=" + Date.now();
 </script>
 </body>
 </html>
